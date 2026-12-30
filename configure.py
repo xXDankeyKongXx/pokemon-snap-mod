@@ -214,6 +214,8 @@ def add_krabby(build):
     here, in the free space at the end of the cartridge."""
     objects = []
     for src in sorted(Path("src/krabby").glob("*.c")):
+        if src.name.endswith(".inc.c"):
+            continue  # always in memory: included by the game's own files
         objects.append(Path("build") / src.with_suffix(".o"))
         build(objects[-1], [src], "cc", variables={"flags": "-O2 "})
     parts = "".join(

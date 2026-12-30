@@ -1,4 +1,5 @@
 #include "common.h"
+#include "krabby/photos.h"
 #include "camera_check.h"
 
 extern s32 D_camera_check_80208960 = 0;
@@ -340,12 +341,13 @@ bool func_camera_check_801E04B0(UnkIndigoHalibut* arg0) {
         return false;
     }
 
-    if (func_8009BB4C(arg0->unk_08) >= 63) {
-        return true;
-    }
-
-    return false;
+    return (u32) (func_8009BB4C(arg0->unk_08) - 63) < PHOTO_SLOTS - 63; // a PKMN Sign
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_camera_check_801E04F4
+    .space 12
+)
 
 s32 func_camera_check_801E04F4(s32 arg0) {
     UNUSED s32 pad[3];

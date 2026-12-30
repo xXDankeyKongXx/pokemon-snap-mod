@@ -1,5 +1,6 @@
 #include "common.h"
 #include "camera_check.h"
+#include "krabby/photos.h"
 #include "photo_check/photo_check.h"
 #include "window/window.h"
 
@@ -12,7 +13,7 @@ s32 D_camera_check_8024A1D8;
 
 s32 func_camera_check_801E2330(s32 arg0) {
     arg0 = func_8009BB4C(arg0);
-    if (arg0 < 0 || arg0 >= 69) {
+    if (arg0 < 0 || arg0 > KRABBY_SLOT) {
         return 0;
     }
 
@@ -23,7 +24,7 @@ void func_camera_check_801E23A8(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_8009BB4C(arg0);
-    if (temp_v0 < 0 || temp_v0 >= 69) {
+    if (temp_v0 < 0 || temp_v0 > KRABBY_SLOT) {
         return;
     }
 

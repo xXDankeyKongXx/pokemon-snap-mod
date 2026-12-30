@@ -1,4 +1,5 @@
 #include "common.h"
+#include "krabby/photos.h"
 #include "app_render.h"
 #include "photo_check/photo_check.h"
 
@@ -459,7 +460,7 @@ void score_CalculateScore(ScoreData* score, PhotoData* photo, s32 id) {
             f22 = -f22;
         }
 
-        tmp4 = D_800AE744[func_8009BB4C(pkmnID)];
+        tmp4 = krabbyPoseTypes[func_8009BB4C(pkmnID)];
         tmp2 = f22 * 180.0f / PI / 15.0f;
         score->posePts = D_800AE6E4[tmp4][tmp2];
         score->totalScore += score->posePts;

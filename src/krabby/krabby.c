@@ -1,12 +1,12 @@
 #include "common.h"
 #include "app_level/app_level.h"
 #include "krabby/krabby.h"
+#include "krabby/photos.h"
 #include "assets/krabby/frames.h"
 
 // Two heaps of sand lie along the first stretch of shore, a Krabby under each. Now and then a heap trembles. A Pester Ball
 // that hits it makes it burst, and its Krabby digs itself out, claws first, and scuttles sideways about the beach.
 
-#define MOUND_ID 1040
 #define NUM_KRABBYS 2
 #define CMD_DIG_OUT POKEMON_CMD_39
 
@@ -95,7 +95,7 @@ static PokemonAnimationSetup sMoundSetup = { &sQuakeAnim, moundStart, 0, { 0 }, 
 
 static PokemonInitData sKrabbyData = {
     krabby_model, NULL, renderPokemonModelTypeIFogged, &sKrabbySetup,
-    { 3.2f, 3.2f, 3.2f }, { 0.0f, 480.0f, 0.0f }, 17.0f, 0, 0, 0, 0,
+    { 3.2f, 3.2f, 3.2f }, { 0.0f, 480.0f, 0.0f }, 17.0f, POKEMON_FLAG_4, 0, 0, 0, // 4: the camera counts him
 };
 static PokemonInitData sMoundData = {
     mound_model, NULL, renderPokemonModelTypeIFogged, &sMoundSetup,
@@ -115,8 +115,8 @@ POKEMON_FUNC(krabbyDigOut)
     ohWait(14); // the heap swells first
     Pokemon_SetAnimation(obj, &sDigAnim);
     obj->flags = 0;
+    pokemon->tangible = true; // a photo shows him from here on
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
-    pokemon->tangible = true;
     Pokemon_SetState(obj, krabbyClaws);
 }
 
@@ -252,7 +252,9 @@ POKEMON_FUNC(krabbyScuttleToTarget)
 POKEMON_FUNC(krabbyEat)
     Pokemon_StartPathProc(obj, NULL);
     pokemon->transitionGraph = NULL;
+    pokemon->poseID = 11; // "Oh! It's enjoying the food."
     Pokemon_EatApple(obj);
+    pokemon->poseID = 0;
     Pokemon_SetState(obj, krabbyClaws);
 }
 

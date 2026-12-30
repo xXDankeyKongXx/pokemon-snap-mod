@@ -1,5 +1,6 @@
 #include "common.h"
 #include "more_funcs.h"
+#include "krabby/photos.h"
 
 typedef struct Unk800E1510 {
     PhotoData* unk_0;
@@ -127,16 +128,15 @@ void func_800BF3A8_5C248(void) {
 }
 
 bool func_800BF3D4_5C274(s32 pkmnID) {
-    s32 photoIdx;
-    PhotoData* photoData;
+    PhotoData* photo = photoSlot(pkmnID);
 
-    photoIdx = func_8009BB4C(pkmnID);
-    if (photoIdx < 0 || (photoIdx >= ARRAY_COUNT(D_800C21B0_5F050->data.unk_180))) {
-        return false;
-    }
-    photoData = (D_800C21B0_5F050->data.unk_180[photoIdx].unk_04.s32 == -1) ? NULL : &D_800C21B0_5F050->data.unk_180[photoIdx];
-    return photoData != NULL;
+    return photo != NULL && photo->unk_04.s32 != -1;
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF444_5C2E4
+    .space 60
+)
 
 void func_800BF444_5C2E4(s32 arg0) {
 }
@@ -202,59 +202,69 @@ void func_800BF650_5C4F0(s32 arg0) {
 }
 
 void func_800BF690_5C530(s32 arg0, PhotoData* arg1) {
-    s32 temp_v0 = func_8009BB4C(arg0);
-    if (temp_v0 < 0 || temp_v0 >= 0x45) {
+    PhotoData* photo;
+
+    if (arg0 == PokemonID_KRABBY) {
+        krabbyKeepPhoto(arg1);
         return;
     }
-
-    D_800C21B0_5F050->data.unk_180[temp_v0] = *arg1;
+    photo = photoSlot(arg0);
+    if (photo != NULL) {
+        *photo = *arg1;
+    }
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF710_5C5B0
+    .space 8
+)
 
 PhotoData* func_800BF710_5C5B0(s32 arg0) {
-    s32 index;
-    PhotoData* ret;
+    PhotoData* photo = photoSlot(arg0);
 
-    index = func_8009BB4C(arg0);
-    if ((index < 0) || (index >= ARRAY_COUNT(D_800C21B0_5F050->data.unk_180))) {
-        return NULL;
+    if (photo != NULL && photo->unk_04.s32 == -1) {
+        photo = NULL;
     }
-
-    if (D_800C21B0_5F050->data.unk_180[index].unk_04.s32 == -1) {
-        ret = NULL;
-    } else {
-        ret = &D_800C21B0_5F050->data.unk_180[index];
-    }
-    return ret;
+    return photo;
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF780_5C620
+    .space 48
+)
 
 void func_800BF780_5C620(s32 arg0) {
-    s32 temp_v0 = func_8009BB4C(arg0);
+    PhotoData* photo = photoSlot(arg0);
 
-    if (temp_v0 < 0 || temp_v0 >= ARRAY_COUNT(D_800C21B0_5F050->data.unk_180)) {
-        return;
+    if (arg0 == PokemonID_KRABBY) {
+        krabbyForget();
+    } else if (photo != NULL) {
+        photo->unk_04.s32 = -1;
     }
-
-    D_800C21B0_5F050->data.unk_180[temp_v0].unk_04.s32 = -1;
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF7D4_5C674
+    .space 8
+)
 
 void func_800BF7D4_5C674(s32 arg0, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = func_8009BB4C(arg0);
-    if (temp_v0 >= 0 && temp_v0 < ARRAY_COUNT(D_800C21B0_5F050->data.unk_6C)) {
-        D_800C21B0_5F050->data.unk_6C[temp_v0] = arg1;
-    }
+    photoSetScore(arg0, arg1);
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF818_5C6B8
+    .space 36
+)
 
 s32 func_800BF818_5C6B8(s32 idx) {
-    idx = func_8009BB4C(idx);
-
-    if (idx < 0 || idx >= ARRAY_COUNT(D_800C21B0_5F050->data.unk_6C)) {
-        return 0;
-    }
-
-    return D_800C21B0_5F050->data.unk_6C[idx];
+    return photoScore(idx);
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF864_5C704
+    .space 44
+)
 
 s32 func_800BF864_5C704(void) {
     s32 i;
@@ -281,12 +291,17 @@ PhotoData* func_800BF8BC_5C75C(s32 arg0) {
             continue;
         }
 
-        sp28 = D_800C21B0_5F050->data.unk_180 + func_8009BB4C(i);
+        sp28 = photoSlot(i);
         break;
     }
 
     return sp28;
 }
+
+GLOBAL_ASM(
+glabel krabbyPad_func_800BF954_5C7F4
+    .space 36
+)
 
 void func_800BF954_5C7F4(s32 index, PhotoData* photo, AlbumComment* comment) {
     if (index < 0 || index >= 60) {
@@ -636,7 +651,7 @@ s32 func_800C042C_5D2CC(void) {
     func_800BF650_5C4F0(0);
     func_800BF650_5C4F0(1);
     func_800BF650_5C4F0(2);
-    func_800BF650_5C4F0(3);
+    krabbyForget(); // all four of these are empty by now
     D_800E14FC_7E39C[0] = 0;
     D_800E14FC_7E39C[1] = 0;
     D_800E14FC_7E39C[2] = 0;

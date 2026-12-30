@@ -1,9 +1,10 @@
 #include "common.h"
 #include "gallery.h"
+#include "krabby/photos.h"
 
 PhotoData* D_802308C0_A4E580[60];
 PhotoData* D_802309B0_A4E670[4];
-PhotoData* D_802309C0_A4E680[69];
+PhotoData* D_802309C0_A4E680[69]; // too short by one: krabbyGalleryList
 PhotoData* D_80230AD4_A4E794;
 UnkEmeraldCod D_80230AD8_A4E798;
 s32 D_80230ADC_A4E79C; // num album photos
@@ -23,10 +24,10 @@ PhotoData* func_801E0F88_9FEC48(s32 arg0) {
 }
 
 PhotoData* func_801E0FAC_9FEC6C(s32 arg0) {
-    if (arg0 >= 69) {
+    if (arg0 >= PHOTO_SLOTS + 1) {
         return NULL;
     }
-    return D_802309C0_A4E680[arg0];
+    return krabbyGalleryList[arg0];
 }
 
 PhotoData* func_801E0FE4_9FECA4(s32 arg0) {
@@ -56,7 +57,7 @@ void func_801E1024_9FECE4(s32 arg0, s32 arg1) {
             D_80230AD4_A4E794 = D_802309B0_A4E670[arg1];
             break;
         case 2:
-            D_80230AD4_A4E794 = D_802309C0_A4E680[arg1];
+            D_80230AD4_A4E794 = krabbyGalleryList[arg1];
             break;
         case 1:
             D_80230AD4_A4E794 = D_802308C0_A4E580[arg1];
@@ -134,14 +135,14 @@ void func_801E1384_9FF044(void) {
 
     for (count = 0, i = PokemonID_BULBASAUR; i <= POKEDEX_MAX; i++) {
         // TODO weird for this to be an if
-        if (D_802309C0_A4E680[count] = func_800BF710_5C5B0(i)) {
+        if (krabbyGalleryList[count] = func_800BF710_5C5B0(i)) {
             count++;
         }
     }
 
     for (i = PokemonID_1004; i <= PokemonID_1035; i++) {
         // TODO weird for this to be an if
-        if (D_802309C0_A4E680[count] = func_800BF710_5C5B0(i)) {
+        if (krabbyGalleryList[count] = func_800BF710_5C5B0(i)) {
             count++;
         }
     }
