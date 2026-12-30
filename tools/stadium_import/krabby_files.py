@@ -100,7 +100,7 @@ def burst(m):
             y = 250 + up * t - 6.4 * t * t
             row = rows[2 + c][f]
             row[3:6] = (300 + out * t) * math.cos(way), max(y, -400), (300 + out * t) * math.sin(way)
-            row[0:2] = 0.2 * t, 0.13 * t
+            row[0:2] = 0.02 * t, 0.13 * t
             row[6:9] = 1.0 if y > -100 else 0.05
     return rows
 

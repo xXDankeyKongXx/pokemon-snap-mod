@@ -206,7 +206,7 @@ NULL = "int"
         )
 
 
-KRABBY_VRAM = 0x80251000  # above every photo screen's code; the heaps end or begin around it
+KRABBY_VRAM = 0x80271000  # between the most the Beach heap (below) and the photo screens (above) were seen to use
 
 
 def add_krabby(build):

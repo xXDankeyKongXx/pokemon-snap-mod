@@ -27,6 +27,8 @@ extern UnkEC64Arg3 mound_model[];
 extern AnimCmd* mound_quake[];
 extern AnimCmd* mound_burst[];
 
+f32 Pokemon_WrapAngleSum(f32 angle1, f32 angle2);
+s32 Pokemon_StepWalk(GObj* obj, f32 velX, f32 velZ, u32 flags);
 void EnvSound_PlaySoundInt(GObj* obj, u8 category, s32 soundID, u8 pitchModifier, u8 hearingRange);
 
 void krabbyStart(GObj* obj);
