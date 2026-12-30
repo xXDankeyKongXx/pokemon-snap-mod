@@ -253,7 +253,11 @@ void start_scene_manager(s32 arg0) {
     func_800BFC18_5CAB8(&sp38, &sp34);
     viSetScreenOffsets(sp38, sp38, sp34, sp34);
 
+#ifdef SNAP_TEST_BEACH
+    sceneId = SCENE_BEACH; // the same size: nothing in this segment may move (tools/check_moves.py)
+#else
     sceneId = SCENE_MAIN_MENU;
+#endif
 
     while (true) {
         gtlSetIntervals(1, 1);

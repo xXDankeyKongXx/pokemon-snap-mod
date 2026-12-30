@@ -1,0 +1,131 @@
+"""Checks a converted Stadium Pokemon against Stadium's own decoder, by running the converted data the way Snap does.
+STADIUM_TOOLS=<folder>/tools_pkm  python3 -m unittest -v test_convert"""
+import math, unittest
+import numpy as np
+import convert as C
+from convert import stadium_model as S
+
+DEX = 98
+
+
+def snap_matrix(t, r, s):
+    """hal_rotate_rpy_translate_scale (src/sys/matrix.c), row vectors."""
+    sr, cr, sp, cp, sy, cy = [f(a) for a in r for f in (math.sin, math.cos)]
+    m = np.eye(4)
+    m[:3, :3] = [[cp * cy * s[0], cp * sy * s[0], -sp * s[0]],
+                 [(sr * sp * cy - cr * sy) * s[1], (sr * sp * sy + cr * cy) * s[1], sr * cp * s[1]],
+                 [(cr * sp * cy + sr * sy) * s[2], (cr * sp * sy - sr * cy) * s[2], cr * cp * s[2]]]
+    m[3, :3] = t
+    return m
+
+
+def draw(model, xform):
+    """renRenderModelNodeTypeI: a node's pre list under its parent's matrix, then its draw list under its own."""
+    cache, tris, stack = {}, [], []
+    tex = None
+    for k, n in enumerate(model.nodes):
+        stack = stack[:n.depth]
+        parent = stack[-1] if stack else np.eye(4)
+        own = snap_matrix(*xform(k)) @ parent
+        stack.append(own)
+        for ops, M in ((n.pre, parent), (n.draw, own)):
+            for op in ops:
+                if op[0] == 'tex':
+                    tex = op[1]
+                elif op[0] == 'vtx':
+                    _, first, count, at = op
+                    assert at + count <= 32
+                    for i in range(count):
+                        v = model.vtx[first + i]
+                        cache[at + i] = ((np.array([*v[0], 1.0]) @ M)[:3], v[1])
+                elif op[0] == 'tri':
+                    tris.append((np.array([cache[i][0] for i in op[1]]), [cache[i][1] for i in op[1]], tex))
+    return tris
+
+
+def play(cmds, frame):
+    """animProcessModelAnimation at whole frames: {param: value} after `frame` ticks (ANIM_TYPE_STEP, _LINEAR)."""
+    state, now = {}, 0
+    for c in cmds:
+        if now > frame:
+            break
+        if c[0] == 'wait':
+            now += c[1]
+        elif c[0] == 'set':
+            for p, v in c[1]:
+                state[p] = (now, 0, v, v)
+        else:
+            assert c[0] in ('linear', 'linear_wait')
+            for p, v in c[2]:
+                old = state[p]
+                assert now >= old[0] + old[1], 'a key starts before the last one ends'
+                state[p] = (now, c[1], old[3], v)
+            if c[0] == 'linear_wait':
+                now += c[1]
+    return {p: b if frame >= t0 + d else a + (b - a) * (frame - t0) / d for p, (t0, d, a, b) in state.items()}
+
+
+class Converted(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.s = S.load(DEX)
+        cls.m = C.convert(cls.s)
+
+    def stadium(self, anim, frame):
+        return self.s.positions(self.s.pose(anim, frame)) / self.s.bones[1].s[0]
+
+    def compare(self, tris, want, tol):
+        self.assertEqual(len(tris), len(want))
+        key = lambda t: tuple(np.round(t, 3).ravel())
+        got = np.array([tris[k][0] for k in self.m.order])
+        self.assertLess(np.abs(got - want).max(), tol)
+
+    def test_rest_pose_matches_stadium(self):
+        n = self.m.nodes
+        self.compare(draw(self.m, lambda k: (n[k].t, n[k].r, n[k].s)), self.stadium(None, 0), 0.5)
+
+    def test_every_clip_matches_stadium(self):
+        for a, anim in enumerate(self.s.anims):
+            clip = self.m.clip(a)
+            for f in range(0, anim.frames, 3):
+                def x(k):
+                    n = self.m.nodes[k]
+                    v = play(clip[k], f) if clip[k] else {}
+                    base = list(n.r) + list(n.t) + list(n.s)
+                    v = [v.get(i, base[i]) for i in range(9)]
+                    return v[3:6], v[:3], v[6:9]
+                # Krabby is about 300 units across: 6 units is 2 %
+                with self.subTest(clip=a, frame=f):
+                    self.compare(draw(self.m, x), self.stadium(a, f), 6.0)
+
+    def test_corners_show_the_same_texel(self):
+        n = self.m.nodes
+        tris = draw(self.m, lambda k: (n[k].t, n[k].r, n[k].s))
+        for k, (corners, look, _g) in zip(self.m.order, self.s.tris):
+            _p, st, tex = tris[k]
+            self.assertTrue((self.m.textures[tex].image == self.s.look_image(look)).all())
+            for c, uv in zip(corners, st):
+                want = self.s.texel_uv(look, c[2])
+                self.assertAlmostEqual(uv[0] / 32, want[0], delta=0.04)
+                self.assertAlmostEqual(uv[1] / 32, want[1], delta=0.04)
+
+    def test_textures_fit_texture_memory(self):
+        for t in self.m.textures:
+            self.assertLessEqual(t.image.shape[0] * t.image.shape[1] * 2, 4096)
+            self.assertEqual(t.image.shape[1] % 4, 0)
+
+    def test_clips_last_as_long_as_stadiums(self):
+        for a, anim in enumerate(self.s.anims):
+            want = anim.frames if anim.loops() else anim.frames - 1
+            for cmds in self.m.clip(a):
+                if cmds:
+                    self.assertEqual(sum(c[1] for c in cmds if c[0] in ('wait', 'linear_wait')), want)
+
+    def test_size(self):
+        self.assertLess(self.m.model_bytes(), 44 * 1024)
+        # the clips Krabby uses: idle, claw display, faint, hurt
+        self.assertLess(sum(self.m.clip_bytes(a) for a in (1, 2, 4, 5)), 60 * 1024)
+
+
+if __name__ == '__main__':
+    unittest.main()
