@@ -206,6 +206,36 @@ NULL = "int"
         )
 
 
+KRABBY_VRAM = 0x80251000  # above every photo screen's code; the heaps end or begin around it
+
+
+def add_krabby(build):
+    """Krabby's segment (src/krabby): splat knows only the original ROM, so its section is added to the linker script
+    here, in the free space at the end of the cartridge."""
+    objects = []
+    for src in sorted(Path("src/krabby").glob("*.c")):
+        objects.append(Path("build") / src.with_suffix(".o"))
+        build(objects[-1], [src], "cc", variables={"flags": "-O2 "})
+    parts = "".join(
+        f"        {obj}({kind});\n" for kind in (".text", ".data", ".rodata", ".bss") for obj in objects
+    )
+    section = f"""    krabby_ROM_START = __romPos;
+    krabby_VRAM = ADDR(.krabby);
+    .krabby 0x{KRABBY_VRAM:X} : AT(krabby_ROM_START) SUBALIGN(16)
+    {{
+{parts}        . = ALIGN(16);
+    }}
+    __romPos += SIZEOF(.krabby);
+    krabby_ROM_END = __romPos;
+    krabby_VRAM_END = ADDR(.krabby) + SIZEOF(.krabby);
+
+"""
+    script = Path(LD_PATH).read_text()
+    mark = "    padding_ROM_START = __romPos;"
+    assert script.count(mark) == 1
+    Path(LD_PATH).write_text(script.replace(mark, section + mark))
+
+
 def create_build_script(linker_entries: List[LinkerEntry]):
     built_objects: Set[Path] = set()
     img_incs = []
@@ -572,6 +602,8 @@ def create_build_script(linker_entries: List[LinkerEntry]):
         else:
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
+
+    add_krabby(build)
 
     ninja.build(
         ELF_PATH,

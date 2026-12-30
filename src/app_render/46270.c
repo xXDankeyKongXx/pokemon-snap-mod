@@ -5,6 +5,7 @@
 #include "volcano/volcano.h"
 
 #include "ld_addrs.h"
+#include "krabby/krabby.h"
 
 Overlay D_800ABBD0 = OVERLAY(unk_segment_AA18E0);
 Overlay overlayWindow = OVERLAY(window);
@@ -221,18 +222,17 @@ s32 func_8009B2BC(void) {
 #undef VRAM_START
 #undef VRAM_END
 
+// Loads the Beach with Krabby's segment. It takes the place, and the size, of a shop kiosk's level self-test that no
+// cartridge ever ran: nothing after it may move (tools/check_moves.py).
 void func_8009B40C(void) {
-    s32 i;
-
-    for (i = 0; i < 0x11; i++) {
-        dmaLoadOverlay(&overlayWorld);
-        dmaLoadOverlay(&D_800ABBD0);
-        if (func_801DD010_AA2050(i) != 0) {
-            PANIC();
-        }
-    }
-
-    PANIC();
+    func_8009AE0C(SCENE_BEACH);
+    osInvalICache(krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
+    osInvalDCache(krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
+    dmaReadRom(krabby_ROM_START, krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
+    // these two only bring the function to the original's size
+    osInvalDCache(krabby_VRAM, 16);
+    osInvalICache((void*) 0x80000000, 16);
+    krabbyLoaded();
 }
 
 void start_scene_manager(s32 arg0) {
@@ -276,7 +276,7 @@ void start_scene_manager(s32 arg0) {
                 break;
             case SCENE_BEACH:
                 func_800AAF20();
-                func_8009AE0C(SCENE_BEACH);
+                func_8009B40C();
                 setLevelId(SCENE_BEACH);
                 sceneId = func_beach_802C4740(sceneId);
                 break;

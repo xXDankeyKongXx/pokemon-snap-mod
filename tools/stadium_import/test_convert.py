@@ -127,5 +127,42 @@ class Converted(unittest.TestCase):
         self.assertLess(sum(self.m.clip_bytes(a) for a in (1, 2, 4, 5)), 60 * 1024)
 
 
+class HandMade(unittest.TestCase):
+    def test_every_clip_puts_back_what_a_hand_made_one_moves(self):
+        import krabby_walk
+        m = C.convert(S.load(DEX))
+        n = m.add(krabby_walk.dig(m))
+        ty = lambda a: [v for c in m.clip(a)[0] if c[0] != 'wait' for p, v in c[-1] if p == 4]
+        self.assertLess(min(ty(n)), -250)
+        self.assertEqual([round(v) for v in ty(1)], [0])
+
+
+class Written(unittest.TestCase):
+    """What emit.py writes, read back as the words the game will see."""
+
+    def test_script_words_say_the_same_as_the_commands(self):
+        import struct, emit
+        m = C.convert(S.load(DEX))
+        mask_of = lambda ps: sum(1 << [0, 1, 2, 4, 5, 6, 7, 8, 9][p] for p, _ in ps)
+        for cmds in m.clip(2):
+            if not cmds:
+                continue
+            words = emit.script_words(cmds)
+            at = 0
+            for c in cmds:
+                op, mask, n = words[at] >> 25, (words[at] >> 15) & 0x3FF, words[at] & 0x7FFF
+                at += 1
+                if c[0] == 'wait':
+                    self.assertEqual((op, mask, n), (2, 0, c[1]))
+                    continue
+                self.assertEqual(op, {'set': 11, 'linear': 4, 'linear_wait': 3}[c[0]])
+                self.assertEqual(n, 0 if c[0] == 'set' else c[1])
+                self.assertEqual(mask, mask_of(c[-1]))
+                for _p, v in sorted(c[-1]):
+                    self.assertAlmostEqual(struct.unpack('>f', struct.pack('>I', words[at]))[0], v, places=4)
+                    at += 1
+            self.assertEqual(at, len(words))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -2357,7 +2357,12 @@ GObj* initUI(void (*exitBlockCB)(WorldBlock*), void (*updateMovementCB)(s32, f32
     if (checkPlayerFlag(PFID_HAS_FLUTE) == true) {
         ProgressFlags |= PF_HAS_FLUTE;
     }
-    if (func_800BF864_5C704() >= 4) {
+#ifdef SNAP_UNLOCKED
+#define TUTORIAL_SPECIES -1 // never the first lesson, which keeps the controls; the same size as the original's 4
+#else
+#define TUTORIAL_SPECIES 4
+#endif
+    if (func_800BF864_5C704() >= TUTORIAL_SPECIES) {
         ProgressFlags |= PF_HAS_FINISHED_TUTORIAL;
     }
     if (gIdleScript != NULL) {

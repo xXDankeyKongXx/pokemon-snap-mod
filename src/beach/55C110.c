@@ -6,6 +6,7 @@
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "app_render/effect.h"
+#include "krabby/krabby.h"
 
 void beachSpawnMagikarpAtGObj(GObj* obj) {
     DObj* a0;
@@ -65,15 +66,15 @@ void func_beach_802C416C(GObj* obj, GroundResult* groundResult) {
 }
 
 void beachPokemonAdd(WorldBlock* param_1, WorldBlock* param_2) {
-    pokemonAdd(param_1, param_2, beachPokemonData);
+    krabbyPokemonAdd(param_1, param_2, krabbyBeachPokemon);
 }
 
 void func_beach_802C42F8(WorldBlock* param_1, WorldBlock* param_2) {
-    pokemonsChangeBlock(param_1, param_2, beachPokemonData);
+    pokemonsChangeBlock(param_1, param_2, krabbyBeachPokemon);
 }
 
 void func_beach_802C431C(WorldBlock* arg0) {
-    pokemonRemove(arg0, beachPokemonData);
+    pokemonRemove(arg0, krabbyBeachPokemon);
 }
 
 void func_beach_802C4340(void) {
@@ -170,7 +171,7 @@ void func_beach_802C4738(s32 arg0) {
 }
 
 s32 func_beach_802C4740(s32 sceneID) {
-    D_beach_802CC038.gtlSetup.heapSize = (uintptr_t) beach_code_VRAM - (uintptr_t) beach_assets_VRAM_END;
+    D_beach_802CC038.gtlSetup.heapSize = (uintptr_t) krabby_VRAM - (uintptr_t) beach_assets_VRAM_END;
     gtlSetIntervals(1, 2);
     gtlDisableNearClipping(1);
     omSetupScene(&D_beach_802CC038);

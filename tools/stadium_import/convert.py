@@ -214,6 +214,15 @@ class Model:
     def _params(self):
         """The parameters any clip moves away from the rest pose, for each node: every clip sets all of them."""
         self.series = [[self._series(a, n) for n in self.nodes] for a in range(len(self.s.anims))]
+        self._choose()
+
+    def add(self, rows):
+        """A clip made by hand ([rows or None] a node, as series); returns its number for clip()."""
+        self.series.append(rows)
+        self._choose()
+        return len(self.series) - 1
+
+    def _choose(self):
         self.params, self.tol = [], [tolerances(r) for r in self._reach()]
         for k, n in enumerate(self.nodes):
             rest = np.array(n.r + n.t + n.s)

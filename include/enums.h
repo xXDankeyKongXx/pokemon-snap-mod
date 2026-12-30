@@ -376,6 +376,7 @@ enum PokemonIds {
     PokemonID_SHELLDER = 90,
     PokemonID_CLOYSTER = 91,
     PokemonID_HAUNTER = 93,
+    PokemonID_KRABBY = 98,
     PokemonID_ELECTRODE = 101,
     PokemonID_KOFFING = 109,
     PokemonID_CHANSEY = 113,
