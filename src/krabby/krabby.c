@@ -2,6 +2,7 @@
 #include "app_level/app_level.h"
 #include "krabby/krabby.h"
 #include "krabby/photos.h"
+#include "krabby/voice.h"
 #include "assets/krabby/frames.h"
 
 // Two heaps of sand lie along the first stretch of shore, a Krabby under each. Now and then a heap trembles. A Pester Ball
@@ -30,6 +31,7 @@ extern AnimCmd* mound_burst[];
 f32 Pokemon_WrapAngleSum(f32 angle1, f32 angle2);
 s32 Pokemon_StepWalk(GObj* obj, f32 velX, f32 velZ, u32 flags);
 void EnvSound_PlaySoundInt(GObj* obj, u8 category, s32 soundID, u8 pitchModifier, u8 hearingRange);
+s32 EnvSound_GetSoundHandle(s32 soundId);
 
 void krabbyStart(GObj* obj);
 void krabbyDigOut(GObj* obj);
@@ -102,6 +104,10 @@ static PokemonInitData sMoundData = {
     { 1.0f, 1.0f, 1.0f }, { 0.0f, 25.0f, 0.0f }, 95.0f, 0, 0, 0, 0,
 };
 
+static void say(GObj* obj, s32 soundID, u8 pitch) {
+    EnvSound_PlaySoundInt(obj, 0, soundID, pitch, 20);
+}
+
 POKEMON_FUNC(krabbyStart)
     pokemon->tangible = false;
     obj->flags |= GOBJ_FLAG_2 | GOBJ_FLAG_HIDDEN;
@@ -114,6 +120,7 @@ POKEMON_FUNC(krabbyDigOut)
     pokemon->transitionGraph = NULL;
     ohWait(14); // the heap swells first
     Pokemon_SetAnimation(obj, &sDigAnim);
+    say(obj, KRABBY_CALL, PITCH_MOD_0);
     obj->flags = 0;
     pokemon->tangible = true; // a photo shows him from here on
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
@@ -196,6 +203,9 @@ POKEMON_FUNC(krabbyScuttle)
 POKEMON_FUNC(krabbyClaws)
     Pokemon_StartPathProc(obj, NULL);
     Pokemon_SetAnimation(obj, &sClawsAnim);
+    if (EnvSound_GetSoundHandle(KRABBY_CALL) == -1) { // still calling, just dug out
+        say(obj, KRABBY_WORD, PITCH_MOD_0);
+    }
     pokemon->transitionGraph = sAbout;
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     Pokemon_SetState(obj, krabbyIdle);
@@ -204,6 +214,7 @@ POKEMON_FUNC(krabbyClaws)
 POKEMON_FUNC(krabbyHurt)
     Pokemon_StartPathProc(obj, NULL);
     Pokemon_ForceAnimation(obj, &sHurtAnim);
+    say(obj, KRABBY_WORD, PITCH_MOD_0);
     pokemon->transitionGraph = NULL;
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     Pokemon_SetState(obj, krabbyIdle);
@@ -212,6 +223,7 @@ POKEMON_FUNC(krabbyHurt)
 POKEMON_FUNC(krabbyFaint)
     Pokemon_StartPathProc(obj, NULL);
     Pokemon_ForceAnimation(obj, &sFaintAnim);
+    say(obj, KRABBY_WORD, PITCH_MOD_1);
     pokemon->transitionGraph = NULL;
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     ohWait(60); // flat out
@@ -324,6 +336,7 @@ void krabbyLoaded(void) {
     for (i = 0; i < 3; i++) {
         krabbyBeachPokemon[BEACH_POKEMON + i] = sOurs[i];
     }
+    krabbyVoiceLoaded();
 }
 
 // In place of the Beach's call to pokemonAdd (src/beach/55C110.c): the level's own Pokemon, then ours

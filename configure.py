@@ -232,6 +232,17 @@ def add_krabby(build):
     krabby_VRAM_END = ADDR(.krabby) + SIZEOF(.krabby);
 
 """
+    voice = Path("build/assets/krabby/voice.o")  # never loaded: the sound player reads it from the cartridge as it plays
+    build(voice, [Path("assets/krabby/voice.bin")], "bin")
+    section += f"""    krabby_voice_ROM_START = __romPos;
+    .krabby_voice 0x0 : AT(krabby_voice_ROM_START) SUBALIGN(16)
+    {{
+        {voice}(.data);
+        . = ALIGN(16);
+    }}
+    __romPos += SIZEOF(.krabby_voice);
+
+"""
     script = Path(LD_PATH).read_text()
     mark = "    padding_ROM_START = __romPos;"
     assert script.count(mark) == 1
