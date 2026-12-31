@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `main`. Cubone is finished; its test ROM is number 7.
+31 December 2026, branch `main`. Cubone is finished (test ROM 7); Abra is finished, in no numbered test ROM yet.
 
 ## The goal
 
@@ -15,10 +15,11 @@ voices from the anime. The ROM has to run in Project64.
 | **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 16 MB so far. |
 | **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
 | **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture while one juggles its bone: 1000. |
+| **Abra**, Tunnel | Done: comes in beside Pikachu when a Pester Ball strikes it once Zapdos is out, looks it over from three sides, then hovers about. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
-| Since ROM 7, not in one yet | Cubone call out while they juggle. |
+| Since ROM 7, not in one yet | Cubone call out while they juggle; Abra. |
 
-All 11 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
+All 12 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
 ## Seen in the emulator
 
@@ -33,6 +34,11 @@ Vileplume, and from the far side of the hill (they stay hidden); apple; Pester B
 photos of the dance with Cubone and with Vileplume as the subject (Special 1000 while it juggles, doubled in the middle
 of the frame; none while it only stands and watches), and of a Cubone walking about (none); the report; its cry in a recording; 624 KB free late in the River.
 
+Abra: stays hidden on a normal pass, with a ball before Zapdos, a miss, and an apple that hits Pikachu after it; the ball that does call
+it; the three looks; hovering round Pikachu until the car has gone; Pester Ball near (tumbles, then teleports) and direct
+(faints, then teleports); photos, Oak's score, the album page (Course: Tunnel); its cry in a recording; 686 KB free. Each
+course has its own voices in the sound list.
+
 The review found, and these are fixed: old entries left in the report's and gallery's lists after starting a new game (a
 crash; fixed but not replayed), hidden album photos lost with room free, the neigh cut off, Krabby's eating pose impossible
 to photograph, the gallery's last page one or two short. Also fixed: Oak's lab counted 60 album places.
@@ -41,8 +47,8 @@ to photograph, the gallery's last page one or two short. Also fixed: Oak's lab c
 
 - Run it on Project64.
 - With all 54 album places full, an old save's six photos past them stay hidden and go one by one as species that keep
-  their photo there are added (now Ponyta's and Cubone's, both in place 60).
-- The next of the 85 missing Pokémon.
+  their photo there are added (now Ponyta's, Cubone's and Abra's, all in place 60).
+- The next of the 84 missing Pokémon.
 
 The user should be told with the ROM: set Project64's memory to 8 MB, and back up the Snap save first. The album holds 54
 pictures instead of 60, because its last page stores the added Pokémon's report photos.
@@ -56,8 +62,10 @@ need no asking and get no number.
 - **Pokémon Stadium (US) ROM** and the Stadium tools, `tools_pkm/`, which are not public:
   `export STADIUM_TOOLS=<folder>/tools_pkm`.
 - **The voice clips**, from the Modrinth pack `original-anime-cries-for-cobblemon` 1.0.0 (Krabby with volume 0.55; how loud each is played: `src/added/voice.c`). `tools/voice_import/voice.py` turns one into the game's format.
-- `assets/krabby/`, `assets/ponyta/` and `assets/cubone/` are generated from those and git-ignored. Make them with
-  `tools/stadium_import/krabby_files.py`, `ponyta_files.py` and `cubone_files.py` (argument: the output folder), and `voice.py`.
+- Another source of voices: **Hey You, Pikachu! (US)**, one standard sound bank (control 0x84F5F0, samples 0x860C80), 310 clips at
+  16 kHz; Pokémon are clips 115 to 247. Missing from Snap and in it: Caterpie, Dodrio, Venusaur, Abra, Oddish, Fearow.
+- `assets/krabby/`, `assets/ponyta/`, `assets/cubone/` and `assets/abra/` are generated from those and git-ignored. Make them with
+  `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py` and `abra_files.py` (argument: the output folder), and `voice.py`.
 - `uv`, `ninja`, MIPS binutils, `pigment64` (cargo), and once `uv run configure.py --setup`. For the emulator checks: mupen64plus with the angrylion-plus and cxd4 plugins.
 
 ## Building
@@ -85,6 +93,8 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
   `ninja.log`.
 - In the test ROM, items work only after `unlock.py`. Photo screens draw only with the accurate plugins (`EMU_GFX`,
   `EMU_RSP`).
+- The game has only four unused sound numbers (396 to 399), all in use. Pokémon of different courses share them: each course's
+  own `addedVoices(PokemonID_X)` puts in its own.
 - Emulator save states work only with the exact ROM that made them.
 
 ## Where things are
@@ -92,6 +102,7 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
 - `src/added/`: list of added Pokémon, photo tables, save records, voices
 - `src/ponyta/ponyta.c`: behaviour. `sBeside` is its side and distance from Rapidash, `PONYTA_SCALE` (ponyta.h) its size
 - `src/cubone/cubone.c`: behaviour. `sWays` holds the places each goes to, in the level's metres; `photo.c` has the bonus
+- `src/abra/abra.c`: behaviour. `pesteredAfterZapdos` is what calls it, `LOOKS` how many sides it looks from
 - `src/krabby/`: Krabby and his sand heaps
 - `src/sys/dma.c`, `addedLoad`: loads the new block, or asks for the Expansion Pak
 - `tools/stadium_import/`: Stadium model and animation converter, the hand-made gallop and waddle, and their tests

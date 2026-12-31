@@ -338,7 +338,7 @@ void krabbyPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
             krabbyBeachPokemon[BEACH_POKEMON + i] = sOurs[i];
         }
     }
-    addedVoices();
+    addedVoices(PokemonID_KRABBY);
     pokemonAdd(block, blockB, def);
     if (block == NULL || block->index != 0) {
         return;

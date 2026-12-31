@@ -399,7 +399,7 @@ void cubonePokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         cuboneRiverPokemon[RIVER_POKEMON] = sOurs[0];
         cuboneRiverPokemon[RIVER_POKEMON + 1] = sOurs[1];
     }
-    addedVoices();
+    addedVoices(PokemonID_CUBONE);
     addedMakeRoom();
     pokemonAdd(block, blockB, def);
     if (block == NULL || block->index != RIVER_BLOCK) {

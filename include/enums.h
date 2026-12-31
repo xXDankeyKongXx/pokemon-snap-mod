@@ -360,6 +360,7 @@ enum PokemonIds {
     PokemonID_GROWLITHE = 58,
     PokemonID_ARCANINE = 59,
     PokemonID_POLIWAG = 60,
+    PokemonID_ABRA = 63,
     PokemonID_WEEPINBELL = 70,
     PokemonID_VICTREEBEL = 71,
     PokemonID_GEODUDE = 74,

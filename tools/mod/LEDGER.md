@@ -67,3 +67,8 @@ Learned: Vileplume asleep is not a Pokemon to the camera; so in the original gam
 Asked for: the bonus only while they juggle the bone. Now the Cubone itself has to juggle if it is the subject; with Vileplume as the subject, any Cubone in sight.
 Asked for: Oak says Cubone is performing with Vileplume. His own "Wow! Isn't this" does not fit it, so this picture has a sentence of its own (addedSpecialWow/What, src/added/photos.c), then "Their performance has a value of 1000pts!".
 Asked for: they call out while they juggle. Once a juggle each (CALL_TICK, cubone.c), so about every 3 s; in no numbered test ROM yet - cost if wrong: too much chatter.
+2026-12-31 Abra. Asked for: in the "Cave", it teleports in beside Pikachu when a Pester Ball is thrown at Pikachu after it summons Zapdos, inspects it, then hovers around. Zapdos and its Pikachu are only in the Tunnel, so it is there - cost if wrong: ask.
+Ruling: only a ball that strikes Pikachu calls it, not one that lands near, nor an apple - cost if wrong: pesteredAfterZapdos in abra.c.
+Ruling: struck by a ball or apple itself, it tumbles or faints and then teleports to another place near Pikachu - cost if wrong: abraFlinch, abraFaint.
+Ruling: the anime's voice, like the others; Hey You, Pikachu! has one too (clip 135) - cost if wrong: one clip.
+Ruling: voices are put in for each course, as the four free sound numbers are used up; Abra shares 396 with Ponyta - cost if wrong: two such Pokemon in one course would say the same.

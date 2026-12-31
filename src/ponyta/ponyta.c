@@ -249,7 +249,7 @@ void ponytaPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         ponytaVolcanoPokemon[VOLCANO_POKEMON] = sOurs[0];
         ponytaVolcanoPokemon[VOLCANO_POKEMON + 1] = sOurs[1];
     }
-    addedVoices();
+    addedVoices(PokemonID_PONYTA);
     addedMakeRoom();
     pokemonAdd(block, blockB, def);
     if (block == NULL || block->index != 1) {

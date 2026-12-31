@@ -1,4 +1,5 @@
 #include "tunnel.h"
+#include "abra/abra.h"
 #include "app_render/effect.h"
 
 // .bss
@@ -264,15 +265,15 @@ void tunnel_HandleCollision(GObj* obj, GroundResult* groundResult) {
 }
 
 void tunnel_PokemonAdd(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonAdd(arg0, arg1, tunnel_PokemonDefs);
+    abraPokemonAdd(arg0, arg1, abraTunnelPokemon);
 }
 
 void tunnel_PokemonChangeBlock(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonsChangeBlock(arg0, arg1, tunnel_PokemonDefs);
+    pokemonsChangeBlock(arg0, arg1, abraTunnelPokemon);
 }
 
 void tunnel_PokemonRemove(WorldBlock* arg0) {
-    pokemonRemove(arg0, tunnel_PokemonDefs);
+    pokemonRemove(arg0, abraTunnelPokemon);
 }
 
 void tunnel_InitWorld(void) {
