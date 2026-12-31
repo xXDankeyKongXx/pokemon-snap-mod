@@ -46,6 +46,9 @@ to photograph, the gallery's last page one or two short. Also fixed: Oak's lab c
 The user should be told with the ROM: set Project64's memory to 8 MB, and back up the Snap save first. The album holds 54
 pictures instead of 60, because its last page stores the added Pokémon's report photos.
 
+**Ask the user before making a numbered test ROM to send**: they want to gather several changes in one. Builds for our own checks
+need no asking and get no number.
+
 ## What the code needs that is not in it
 
 - **Pokémon Snap (US) ROM** as `pokemonsnap.z64` in this folder. Never commit it.
