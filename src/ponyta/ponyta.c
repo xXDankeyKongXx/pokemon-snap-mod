@@ -2,6 +2,7 @@
 #include "app_level/app_level.h"
 #include "ponyta/ponyta.h"
 #include "added/voice.h"
+#include "added/photos.h"
 #include "assets/ponyta/frames.h"
 
 // A Ponyta waits beside each of two of the Volcano's Rapidash. When its Rapidash sets off along its path, it neighs and
@@ -112,6 +113,7 @@ static void waitForRapidash(GObj* obj) {
     while (!(pokemon->processFlags & POKEMON_PROCESS_FLAG_ANIMATION_ENDED)) {
         rapidash = rapidashOf(obj);
         if (rapidash == NULL || rapidash->pathParam > 0.0f) {
+            Pokemon_SetAnimation(obj, &sRunAnim); // before the call: a new clip cuts it off
             neigh(obj, PITCH_MOD_0);
             Pokemon_StartPathProc(obj, ponytaFollow);
             Pokemon_SetState(obj, ponytaRun);
@@ -248,6 +250,7 @@ void ponytaPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         ponytaVolcanoPokemon[VOLCANO_POKEMON + 1] = sOurs[1];
     }
     addedVoices();
+    addedMakeRoom();
     pokemonAdd(block, blockB, def);
     if (block == NULL || block->index != 1) {
         return;

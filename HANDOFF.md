@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `krabby`. Work was stopped part-way through "Finish Ponyta".
+31 December 2026, branch `krabby`. Ponyta is finished; its test ROM is number 4.
 
 ## The goal
 
@@ -11,27 +11,31 @@ voices from the anime. The ROM has to run in Project64.
 
 | | State |
 |---|---|
-| **Krabby**, Beach | Done and delivered (test ROM 3). His hit area has been corrected since; that fix is built but not play-tested. |
-| **Room for more** (Expansion Pak memory, 32 MB cartridge, save space) | Built. No address of the original game moved. |
-| **Ponyta**, Volcano | Runs beside Rapidash, can be photographed, is scored by Oak and counted in the report. Not finished: see below. |
-| Ponyta test ROM | **Not made or sent yet.** |
+| **Krabby**, Beach | Done. Played again from the new memory block: heap, direct hit, eating, photo, report, save. |
+| **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 16 MB so far. |
+| **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
+| Test ROM 4, everything open | Made after the review's fixes. |
 
-All 9 host test files passed on 31 December.
-Nothing has been run on Project64 or a real N64.
+All 9 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
-## Left to do for Ponyta
+## Seen in the emulator
 
-1. Rebuild the Volcano test ROM (the last build was interrupted).
-2. Look at Camera Check's "You can save N more pictures": it must now start at 54. It said 60; the fix is built but unseen.
-3. Hit Ponyta directly with an apple and a Pester Ball: see the rear and hurt clips, and their pose scores.
-4. Hear its voice in a recording of the game.
-5. See Ponyta in the report, album, gallery and credits, and after saving and starting again.
-6. Measure free memory in the Volcano late in the level.
-7. See the screen that asks for the Expansion Pak. `Core[DisableExtraMem]=1` had no effect in our emulator.
-8. Play the Beach again: Krabby, with direct hits, and his photo screens, since his code moved to the new memory block.
-9. Load an old save in the new ROM, and a new save in the original ROM. Fill the album to its limit.
-10. Build the unlocked ROM. The user asked for it with everything open, plus a screenshot and an mp3 of the in-game voice.
-11. One independent review of the whole branch (agreed with the user), after the above.
+Apple and Pester Ball, near (rears, 1200) and direct (stumbles, 800); the neigh in a recording; report, album, gallery;
+Krabby in the credits (Ponyta not waited for); save and restart; a save from the mod in the original game (the added
+Pokémon are simply missing there); an album of 60 loaded as 54, "The Album is full"; 649 KB free late in the Volcano;
+the Expansion Pak screen (needs `DisableExtraMem=1` in the ROM's own entry of a copy of `mupen64plus.ini`, `--datadir`, and
+the accurate plugins). The saves used were partly made with `tools/mod/save.py`.
+
+The review found, and these are fixed: old entries left in the report's and gallery's lists after starting a new game (a
+crash; fixed but not replayed), hidden album photos lost with room free, the neigh cut off, Krabby's eating pose impossible
+to photograph, the gallery's last page one or two short. Also fixed: Oak's lab counted 60 album places.
+
+## Left
+
+- Run it on Project64.
+- With all 54 album places full, an old save's six photos past them stay hidden and go one by one as species that keep
+  their photo there are added (now only Ponyta's: place 60).
+- The next of the 86 missing Pokémon.
 
 The user should be told with the ROM: set Project64's memory to 8 MB, and back up the Snap save first. The album holds 54
 pictures instead of 60, because its last page stores the added Pokémon's report photos.
@@ -41,10 +45,10 @@ pictures instead of 60, because its last page stores the added Pokémon's report
 - **Pokémon Snap (US) ROM** as `pokemonsnap.z64` in this folder. Never commit it.
 - **Pokémon Stadium (US) ROM** and the Stadium tools, `tools_pkm/`, which are not public:
   `export STADIUM_TOOLS=<folder>/tools_pkm`.
-- **The voice clips**, from a Modrinth sound pack. `tools/voice_import/voice.py` turns one into the game's format.
+- **The voice clips**, from the Modrinth pack `original-anime-cries-for-cobblemon` 1.0.0 (Krabby with volume 0.55). `tools/voice_import/voice.py` turns one into the game's format.
 - `assets/krabby/` and `assets/ponyta/` are generated from those and git-ignored. Make them with
   `tools/stadium_import/krabby_files.py` and `ponyta_files.py` (argument: the output folder), and `voice.py`.
-- `uv`, `ninja`, MIPS binutils. For the emulator checks: mupen64plus with the angrylion-plus and cxd4 plugins.
+- `uv`, `ninja`, MIPS binutils, `pigment64` (cargo), and once `uv run configure.py --setup`. For the emulator checks: mupen64plus with the angrylion-plus and cxd4 plugins.
 
 ## Building
 

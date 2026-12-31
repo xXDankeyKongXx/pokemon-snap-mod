@@ -133,21 +133,7 @@ void func_801E1384_9FF044(void) {
         D_802309B0_A4E670[i] = (PhotoData*) func_800BF574_5C414(i);
     }
 
-    for (count = 0, i = PokemonID_BULBASAUR; i <= POKEDEX_MAX; i++) {
-        // TODO weird for this to be an if
-        if (addedGalleryList[count] = func_800BF710_5C5B0(i)) {
-            count++;
-        }
-    }
-
-    for (i = PokemonID_1004; i <= PokemonID_1035; i++) {
-        // TODO weird for this to be an if
-        if (addedGalleryList[count] = func_800BF710_5C5B0(i)) {
-            count++;
-        }
-    }
-
-    D_80230AE0_A4E7A0 = count;
+    D_80230AE0_A4E7A0 = addedListGallery();
 
     for (i = 0, count = 0; i < 60; i++) {
         // TODO weird for this to be an if
@@ -161,6 +147,11 @@ void func_801E1384_9FF044(void) {
     D_80230AD8_A4E798.unk_00 = D_80230AD8_A4E798.unk_01 = -1;
     return;
 }
+
+GLOBAL_ASM(
+glabel addedPad_gallery
+    .space 152
+)
 
 s32 func_801E1504_9FF1C4(s32 arg0) {
     s32 spE9C;

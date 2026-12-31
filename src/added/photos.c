@@ -51,3 +51,35 @@ PhotoClips* photoClips(u32 pokemonID, PhotoClips* rows, s32 count) {
     }
     return NULL;
 }
+
+// The lists are filled again at every visit. They stay in memory between scenes, unlike the game's own, so what an earlier
+// save left in them has to go: the report draws every place that is not 0.
+void addedListReport(void) {
+    s32 count = 0;
+    s32 i;
+
+    bzero(addedReportList, sizeof(addedReportList));
+    for (i = 1; i <= POKEDEX_MAX; i++) {
+        if (func_800BF3D4_5C274(i)) {
+            addedReportList[count++] = i;
+        }
+    }
+}
+
+s32 addedListGallery(void) {
+    PhotoData* photo;
+    s32 count = 0;
+    s32 i;
+
+    bzero(addedGalleryList, sizeof(addedGalleryList));
+    for (i = PokemonID_BULBASAUR; i <= PokemonID_1035; i++) {
+        if (i > POKEDEX_MAX && i < PokemonID_1004) {
+            continue;
+        }
+        photo = func_800BF710_5C5B0(i);
+        if (photo != NULL) {
+            addedGalleryList[count++] = photo;
+        }
+    }
+    return count;
+}

@@ -262,9 +262,11 @@ POKEMON_FUNC(krabbyEat)
     Pokemon_StartPathProc(obj, NULL);
     pokemon->transitionGraph = NULL;
     pokemon->poseID = 11; // "Oh! It's enjoying the food."
+    Pokemon_SetAnimation(obj, &sClawsAnim); // time for a photo of it
+    Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     Pokemon_EatApple(obj);
     pokemon->poseID = 0;
-    Pokemon_SetState(obj, krabbyClaws);
+    Pokemon_SetState(obj, krabbyIdle);
 }
 
 POKEMON_FUNC(moundStart)

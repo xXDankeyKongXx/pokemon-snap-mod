@@ -1,6 +1,7 @@
 #include "common.h"
 #include "oaks_lab.h"
 #include "more_funcs/more_funcs.h"
+#include "added/album.h"
 
 // .bss
 void* D_80206B40_9CC360;
@@ -223,7 +224,7 @@ s32 func_800E37CC_8A8FEC(void) {
             switch (D_80206B44_9CC364[sp80].id) {
 
                 case 3:
-                    for (numPics = 0, i = 0; i < 60; i++) {
+                    for (numPics = 0, i = 0; i < ALBUM_PLACES; i++) {
                         if (getAlbumPhoto(i) != NULL) {
                             numPics++;
                         }
@@ -245,7 +246,7 @@ s32 func_800E37CC_8A8FEC(void) {
                         UIElement_SetTextPos(func_800E1B40_8A7360(), 0, 16);
                         UIElement_PrintText(func_800E1B40_8A7360(), "Space left for");
                         UIElement_SetTextPos(func_800E1B40_8A7360(), 124, 16);
-                        spaceLeft = 60 - numPics;
+                        spaceLeft = ALBUM_PLACES - numPics;
                         if (spaceLeft == 1) {
                             sprintf(sp4C, "\\i%2d\\g picture", spaceLeft);
                         } else {

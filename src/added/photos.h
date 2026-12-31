@@ -45,6 +45,7 @@ typedef struct AddedKeep {
 
 // save.c
 s32 addedLoadSave(void);
+void addedMakeRoom(void);
 PhotoData* photoSlot(s32 pokemonID);
 void photoKeep(s32 pokemonID, PhotoData* photo);
 void photoForget(s32 pokemonID);
@@ -54,6 +55,8 @@ s32 photoScore(s32 pokemonID);
 
 // photos.c
 void addedPhotosStart(void);
+void addedListReport(void);
+s32 addedListGallery(void);
 PhotoClips* photoClips(u32 pokemonID, PhotoClips* rows, s32 count);
 extern s32 addedNumClipRows;
 extern PhotoClips addedPhotoClips[];

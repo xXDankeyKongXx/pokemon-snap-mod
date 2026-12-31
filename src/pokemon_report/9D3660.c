@@ -1709,11 +1709,7 @@ void func_801E24B4_9D8E24(GObj* arg0) {
     func_801DCD78_9D36E8(0xFF);
     func_801DCD30_9D36A0(sp30, 0xFF);
 
-    for (i = 0, i2 = 0; i2 <= POKEDEX_MAX; i2++) {
-        if (func_800BF3D4_5C274(i2)) {
-            addedReportList[i++] = i2;
-        }
-    }
+    addedListReport();
 
     UILayout_ShowPanel(true);
     UILayout_SetHeaderFlags(0);
@@ -1730,6 +1726,11 @@ void func_801E24B4_9D8E24(GObj* arg0) {
         ohWait(1);
     }
 }
+
+GLOBAL_ASM(
+glabel addedPad_report
+    .space 72
+)
 
 void func_801E2790_9D9100(void) {
     GObj* gobj;

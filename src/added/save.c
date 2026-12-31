@@ -7,6 +7,7 @@
 #define SAVE (D_800C21B0_5F050)
 #define NO_PHOTO -1
 #define PLACE_RECORDS 11
+#define OTHER_KIND 1e12f // farther than anything in a level, squared
 
 typedef struct AddedPlace { // an album place
     /* 0x000 */ s32 unused;
@@ -96,16 +97,12 @@ static void keepSeal(s32 i, s32 broken) {
     osWritebackDCache(keep, sizeof(AddedKeep));
 }
 
-// The game's look at the save it has read (0: good). A photo in the album's last page moves to a free place before it; with
-// none free it stays, out of sight, until an added Pokemon's photo needs its place.
-s32 addedLoadSave(void) {
-    s32 bad = func_800BF178_5C018();
+// A photo in the album's last page moves to a free place before it; with none free it stays, out of sight, until an added
+// Pokemon's photo needs its place. At boot and as a course starts: never while Oak stores photos, who has chosen places by then.
+void addedMakeRoom(void) {
     s32 from;
     s32 to = 0;
 
-    if (bad) {
-        return bad;
-    }
     for (from = ALBUM_PLACES; from < ALBUM_ALL; from++) {
         if (SAVE->data.albumPhotos[from].photoData.unk_04.s32 == NO_PHOTO) {
             continue;
@@ -118,6 +115,15 @@ s32 addedLoadSave(void) {
             bzero(&SAVE->data.albumPhotos[from], sizeof(AlbumPhotoData));
             SAVE->data.albumPhotos[from].photoData.unk_04.s32 = NO_PHOTO;
         }
+    }
+}
+
+// The game's look at the save it has read (0: good)
+s32 addedLoadSave(void) {
+    s32 bad = func_800BF178_5C018();
+
+    if (!bad) {
+        addedMakeRoom();
     }
     return bad;
 }
@@ -143,11 +149,18 @@ PhotoData* photoSlot(s32 pokemonID) {
     return &sPhotos[i];
 }
 
+// The photo's own Pokemon and one other: the nearest of its own kind, which the score counts (Oak works the old photo's score
+// out again), or else the nearest of the rest
 static void addedKeepPhoto(s32 i, PhotoData* photo) {
     AddedKeep* keep;
-    PokemonPhotoData* to;
-    PokemonPhotoData* from;
-    s32 others;
+    PokemonPhotoData* subject = NULL;
+    PokemonPhotoData* beside = NULL;
+    PokemonPhotoData* one;
+    f32 nearest = 0.0f;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 apart;
 
     if (i != 0 && placeOf(i)->noPhoto != NO_PHOTO) { // someone's photo from before the album was shortened
         bzero(placeOf(i), sizeof(AlbumPhotoData));
@@ -156,13 +169,33 @@ static void addedKeepPhoto(s32 i, PhotoData* photo) {
     keep = keepOf(i);
     memcpy(keep->view, photo, sizeof(keep->view));
     keep->score = 0;
-    to = keep->pokemons;
-    to[1].pokemonID = -1;
-    for (others = false; others != 2; others++) {
-        for (from = photo->pokemons; from != &photo->pokemons[12]; from++) {
-            if (from->pokemonID >= 0 && (from->pokemonID != gAdded[i].pokemonID) == others && to != &keep->pokemons[2]) {
-                *to++ = *from;
+    keep->pokemons[0].pokemonID = -1;
+    keep->pokemons[1].pokemonID = -1;
+    for (one = photo->pokemons; one != &photo->pokemons[12] && subject == NULL; one++) {
+        if (one->pokemonID == gAdded[i].pokemonID) { // the first of its kind is the one in focus (makePhoto)
+            subject = one;
+        }
+    }
+    if (subject != NULL) {
+        keep->pokemons[0] = *subject;
+        for (one = photo->pokemons; one != &photo->pokemons[12]; one++) {
+            if (one->pokemonID < 0 || one == subject) {
+                continue;
             }
+            dx = one->position.x - subject->position.x;
+            dy = one->position.y - subject->position.y;
+            dz = one->position.z - subject->position.z;
+            apart = dx * dx + dy * dy + dz * dz;
+            if (one->pokemonID != subject->pokemonID) {
+                apart += OTHER_KIND;
+            }
+            if (beside == NULL || apart < nearest) {
+                beside = one;
+                nearest = apart;
+            }
+        }
+        if (beside != NULL) {
+            keep->pokemons[1] = *beside;
         }
     }
     keepSeal(i, false);

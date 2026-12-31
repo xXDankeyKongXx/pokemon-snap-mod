@@ -53,3 +53,7 @@ Fixed: green patches on Ponyta (seam vertices loaded with lighting off); emit.py
 Fixed: Camera Check offered 60 album places; now ALBUM_PLACES. Built, NOT yet seen in the emulator.
 Seen in the emulator (Volcano test ROM): both Ponytas gallop beside their Rapidash; apples stop the pair and Ponyta waits; Pester Balls burst among them (a direct hit on Ponyta and its hurt/rear clips NOT confirmed); camera check names PONYTA; Oak scores it (220 for a distant one); report 2 kinds, 1270 points.
 Learned: throws do nothing unless unlock.py has been run on the test ROM; photo screens are black or garbled without EMU_GFX/EMU_RSP (accurate plugins).
+Ruling: an added species' report photo keeps the nearest of its own kind, else the nearest other - cost if wrong: with two Ponyta in view, Rapidash is missing from the report's picture.
+Ruling: hidden album photos move to free places at boot and as the Volcano starts, not while Oak stores photos - cost if wrong: one overwritten photo.
+Fixed after the review: stale report and gallery lists, gallery limit 68, neigh cut by the new clip, Krabby's eating pose, Oak's lab counting 60 places.
+Learned: the photo goes to the Pokemon under the red dot, else to the best visible one, usually the larger: aim down at Ponyta. Not a fault of ours.

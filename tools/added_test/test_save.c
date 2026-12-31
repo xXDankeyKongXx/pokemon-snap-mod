@@ -65,6 +65,23 @@ int main(void) {
     for (i = 0; i < 0x3E0 / 4 * 59; i++) if (((s32*) &ALBUM(0))[i] != 0 && ((s32*) &ALBUM(0))[i] != -1) CHECK(!"only the last place");
     for (i = 23; i < 40; i++) CHECK(page[i] == 0); // nothing past the page
 
+    // the one beside it is kept with it: another Ponyta before any other kind (the score counts them), else the nearest
+    for (i = 0; i < 12; i++) shot.pokemons[i].pokemonID = -1;
+    shot.pokemons[0].pokemonID = PONYTA; shot.pokemons[0].position.x = 1000.0f; shot.pokemons[0].position.z = 2000.0f;
+    shot.pokemons[1].pokemonID = PONYTA; shot.pokemons[1].position.x = 4000.0f; shot.pokemons[1].position.z = 2000.0f;
+    shot.pokemons[2].pokemonID = PokemonID_VULPIX; shot.pokemons[2].position.x = 1000.0f; shot.pokemons[2].position.z = -900.0f;
+    shot.pokemons[3].pokemonID = PokemonID_RAPIDASH; shot.pokemons[3].position.x = 1120.0f; shot.pokemons[3].position.z = 2000.0f;
+    photoKeep(PONYTA, &shot);
+    CHECK(photoSlot(PONYTA)->pokemons[0].pokemonID == PONYTA && photoSlot(PONYTA)->pokemons[0].position.x == 1000.0f);
+    CHECK(photoSlot(PONYTA)->pokemons[1].pokemonID == PONYTA && photoSlot(PONYTA)->pokemons[1].position.x == 4000.0f);
+    shot.pokemons[1].pokemonID = PokemonID_CHARMANDER;
+    photoKeep(PONYTA, &shot);
+    CHECK(photoSlot(PONYTA)->pokemons[1].pokemonID == PokemonID_RAPIDASH && photoSlot(PONYTA)->pokemons[2].pokemonID == -1);
+    for (i = 1; i < 4; i++) shot.pokemons[i].pokemonID = -1; // alone
+    photoKeep(PONYTA, &shot);
+    CHECK(photoSlot(PONYTA)->pokemons[0].pokemonID == PONYTA && photoSlot(PONYTA)->pokemons[1].pokemonID == -1);
+    shot.pokemons[0].pokemonID = PokemonID_PIDGEY;
+
     photoForget(PONYTA);
     CHECK(photoSlot(PONYTA)->unk_04.s32 == -1 && photoScore(PONYTA) == 0 && photoScore(KRABBY) == 4321);
     page[7] ^= 4; // damage
@@ -96,6 +113,9 @@ int main(void) {
     for (i = 0; i < 60; i++) ALBUM(i).photoData.unk_04.s32 = 100 + i;
     CHECK(addedLoadSave() == 0 && ALBUM(59).photoData.unk_04.s32 == 159 && ALBUM(3).photoData.unk_04.s32 == 103);
     CHECK(photoSlot(PONYTA)->unk_04.s32 == -1);
+    ALBUM(3).photoData.unk_04.s32 = -1; // one deleted since: the next course start uses its place
+    addedMakeRoom();
+    CHECK(ALBUM(3).photoData.unk_04.s32 == 154 && ALBUM(54).photoData.unk_04.s32 == -1 && ALBUM(59).photoData.unk_04.s32 == 159);
     one(PONYTA, 77);
     CHECK(ALBUM(59).photoData.unk_04.s32 == -1 && ALBUM(58).photoData.unk_04.s32 == 158);
     // a save that can't be read is left to the game

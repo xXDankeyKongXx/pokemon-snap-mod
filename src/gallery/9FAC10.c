@@ -1,6 +1,7 @@
 #include "common.h"
 #include "../window/window.h"
 #include "gallery.h"
+#include "added/added.h"
 
 // .bss
 s32 D_80230810_A4E4D0;
@@ -261,7 +262,7 @@ void func_801DD8F8_9FB5B8(s32 arg0, s32 arg1) {
             D_80230888_A4E548 = arg1;
             func_801DD768_9FB428(1);
             for (i = 0, sp48 = arg1 * 6; i < ARRAY_COUNT(D_80230818_A4E4D8); sp48++, i++) {
-                if (sp48 > 68 || (func_80374714_847EC4(func_801E0FAC_9FEC6C(sp48), &D_80230818_A4E4D8[i].sobj->sprite) != 0)) {
+                if (sp48 > PHOTO_SLOTS + ADDED_COUNT - 1 || (func_80374714_847EC4(func_801E0FAC_9FEC6C(sp48), &D_80230818_A4E4D8[i].sobj->sprite) != 0)) {
                     D_80230818_A4E4D8[i].gobj->data.sobj->sprite.attr |= SP_HIDDEN;
                 } else {
                     D_80230818_A4E4D8[i].gobj->data.sobj->sprite.attr &= ~SP_HIDDEN;
