@@ -87,12 +87,7 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
 
 ## Repository
 
-Until there is a repository, the work travels as `pokemon-snap-mod.bundle` (the commits only, no ROM):
+`https://github.com/xXDankeyKongXx/pokemon-snap-mod`, branch `main`. It is **public**: never commit a ROM, anything taken
+from one (`assets/` is git-ignored), a voice clip, or a save.
 
-    git clone https://github.com/ethteck/pokemonsnap && cd pokemonsnap
-    git fetch ../pokemon-snap-mod.bundle krabby:krabby && git switch krabby
-
-
-`origin` is `ethteck/pokemonsnap`, someone else's public project. **Never push there.** The user has been offered a new
-private repository, `pokemon-snap-mod`; it did not exist when this was written. This clone is shallow, so run
-`git fetch --unshallow origin` before pushing to a new repository.
+It is built on `ethteck/pokemonsnap`, someone else's public project. **Never push there.**
