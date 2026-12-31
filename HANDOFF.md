@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `main`. Cubone is finished (test ROM 7); Abra, Beedrill and Venonat are finished, in no numbered test ROM yet.
+31 December 2026, branch `main`. Cubone, Abra, Beedrill and Venonat are finished and in test ROM 8.
 
 ## The goal
 
@@ -19,7 +19,7 @@ voices from the anime and Hey You, Pikachu!. The ROM has to run in Project64.
 | **Beedrill**, River | Done: three fly through under the Metapod as the car gets there, towards it and past, then by it again from behind and away. Struck by a Pester Ball, one falls into the water and is gone. |
 | **Venonat**, River | Done: with all three Beedrill struck, it comes out of the hollow log Pikachu hides in, near the end, and hops and somersaults before it. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
-| Since ROM 7, not in one yet | Cubone call out while they juggle; Abra; Beedrill; Venonat. |
+| Test ROM 8, everything open | Cubone call out while they juggle; Abra; Beedrill; Venonat. 32 MB. |
 
 All 15 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
