@@ -5,10 +5,10 @@
 #include "app_render/app_render.h"
 #include "river.h"
 #include "app_render/effect.h"
+#include "cubone/cubone.h"
 
 extern u8 D_802E2620_6CA400;
 extern EnvSoundData D_802E2624_6CA404[62];
-extern PokemonDef D_802E271C_6CA4FC;
 extern s32 D_802E28B4_6CA694;
 extern PokemonDef D_802E28B8_6CA698;
 extern PokemonDef D_802E28C8_6CA6A8;
@@ -23,15 +23,15 @@ extern f32 D_802E4B90_6CC970;
 extern HeightMap D_80321560_709340;
 
 void func_802D8800_6C05E0(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonAdd(arg0, arg1, &D_802E271C_6CA4FC);
+    cubonePokemonAdd(arg0, arg1, cuboneRiverPokemon);
 }
 
 void func_802D8824_6C0604(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonsChangeBlock(arg0, arg1, &D_802E271C_6CA4FC);
+    pokemonsChangeBlock(arg0, arg1, cuboneRiverPokemon);
 }
 
 void func_802D8848_6C0628(WorldBlock* arg0) {
-    pokemonRemove(arg0, &D_802E271C_6CA4FC);
+    pokemonRemove(arg0, cuboneRiverPokemon);
 }
 
 void func_802D886C_6C064C(void) {

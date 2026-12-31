@@ -16,7 +16,7 @@ PATCH = 0x14                         # bytes of a HeightMapPatch
 
 
 class Built:
-    """The sections that hold the given symbols, read as the game's memory."""
+    """The sections that hold the given symbols, read as the game's memory. (A symbol that is only an address has none: name one beside it.)"""
 
     def __init__(self, elf, names):
         run = lambda *a: subprocess.run(['mips-linux-gnu-readelf', '-W', *a, elf], capture_output=True, text=True).stdout
@@ -27,6 +27,8 @@ class Built:
             w = line.split()
             if len(w) == 8 and w[7] in names:
                 self.at[w[7]] = int(w[1], 16)
+                if w[6] == 'ABS':
+                    continue
                 va, off, size = secs[int(w[6])]
                 self.parts.append((va, data[off:off + size]))
 

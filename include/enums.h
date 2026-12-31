@@ -378,6 +378,7 @@ enum PokemonIds {
     PokemonID_HAUNTER = 93,
     PokemonID_KRABBY = 98,
     PokemonID_ELECTRODE = 101,
+    PokemonID_CUBONE = 104,
     PokemonID_KOFFING = 109,
     PokemonID_CHANSEY = 113,
     PokemonID_KANGASKHAN = 115,

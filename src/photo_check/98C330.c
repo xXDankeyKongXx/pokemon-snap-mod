@@ -939,7 +939,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIElement_PrintText(D_802290DC_9D8B4C, "\\CWow! Isn't this \n");
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
         auPlaySoundWithParams(0x60, 0x7FFF, 0x40, 0.7f, 0xA);
-        UIElement_PrintText(D_802290DC_9D8B4C, SpecialPokemonNames[photo->specialID]);
+        UIElement_PrintText(D_802290DC_9D8B4C, addedSpecialNames[photo->specialID]);
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
         UIElement_PrintText(D_802290DC_9D8B4C, "!?!");
         if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 1) == B_BUTTON) {
@@ -965,7 +965,7 @@ s32 func_801DE204_98DC74(Photo* photo) {
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        func_8037519C_84894C(D_802290DC_9D8B4C, SpecialPokemonNames[photo->specialID]);
+        func_8037519C_84894C(D_802290DC_9D8B4C, addedSpecialNames[photo->specialID]);
         UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);

@@ -67,4 +67,12 @@ extern u8 addedMarks[]; // a bit for each slot (camera_check)
 #define ADDED_MARK_BYTES 7 // past the original's 9: 128 slots
 extern PhotoData* addedGalleryList[];
 
+
+// Oak's special pictures: his own 12, then ours
+#define SPECIAL_CUBONE 13
+#define NUM_SPECIALS 14
+struct ScoreData;
+void addedScoreDone(struct ScoreData* score);
+extern char* addedSpecialNames[NUM_SPECIALS];
+
 #endif

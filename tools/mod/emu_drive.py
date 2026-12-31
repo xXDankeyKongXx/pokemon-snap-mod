@@ -27,7 +27,7 @@ env = dict(os.environ, DISPLAY=display, LIBGL_ALWAYS_SOFTWARE='1')
 if subprocess.run(['pgrep', '-f', 'Xvfb ' + display + ' '], capture_output=True).returncode:
     subprocess.Popen(['Xvfb', display, '-screen', '0', '640x480x24'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
-# EMU_AUDIO=<file>: record the game's audio (SDL's disk driver writes raw s16 stereo there) instead of no audio.
+# EMU_AUDIO=<file>: record the game's audio (SDL's disk driver writes raw s16 stereo there) instead of no audio. EMU_AUDIO_DELAY: ms a buffer; 0 may run away.
 audio = ['--audio', 'mupen64plus-audio-sdl'] if os.environ.get('EMU_AUDIO') else ['--audio', 'dummy']
 if os.environ.get('EMU_RSP'):                  # e.g. mupen64plus-rsp-z64 (low-level, with EMU_GFX=mupen64plus-video-z64)
     audio += ['--rsp', os.environ['EMU_RSP']]
@@ -38,7 +38,7 @@ if own_save_dir:
 os.makedirs(save_dir, exist_ok=True)
 save_set = ['--set', 'Core[SaveSRAMPath]=' + os.path.abspath(save_dir) + '/']
 if os.environ.get('EMU_AUDIO'):
-    env.update(SDL_AUDIODRIVER='disk', SDL_DISKAUDIOFILE=os.environ['EMU_AUDIO'], SDL_DISKAUDIODELAY='0')
+    env.update(SDL_AUDIODRIVER='disk', SDL_DISKAUDIOFILE=os.environ['EMU_AUDIO'], SDL_DISKAUDIODELAY=os.environ.get('EMU_AUDIO_DELAY', '0'))
 emu = subprocess.Popen(['/usr/games/mupen64plus', '--noosd'] + audio + ['--gfx', os.environ.get('EMU_GFX', 'mupen64plus-video-rice'),
                         '--resolution', '640x480'] + (['--emumode', os.environ['EMU_MODE']] if os.environ.get('EMU_MODE') else []) +
                        (['--cheats', os.environ['EMU_CHEATS']] if os.environ.get('EMU_CHEATS') else []) + save_set +

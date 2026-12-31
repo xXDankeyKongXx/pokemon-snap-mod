@@ -132,7 +132,8 @@ class Model:
         s, self.tex_of = self.s, {}
         for k in dict.fromkeys(look for _c, look, _g in s.tris):
             img, tile = s.look_image(k), s.looks[k]['tile']
-            assert img is not None, 'untextured surfaces are not handled'
+            if img is None:                         # one colour: a small picture of it
+                img, tile = np.full((4, 4, 4), (*s.look_colour(k), 255), np.uint8), dict(cms=0, cmt=0)
             new = Texture(stadium_model.mirror_bake(img, tile), s.looks[k]['layer'] == 4,
                           tuple(not tile[c] & 2 for c in ('cms', 'cmt')))
             key = lambda t: (t.fire, t.wrap, t.image.shape, t.image.tobytes())

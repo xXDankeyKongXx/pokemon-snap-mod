@@ -1,6 +1,8 @@
 // The added Pokemon in photos: the game's own tables, which have no room, copied with ours after them
 
 #include "added/added.h"
+#include "cubone/cubone.h"
+#include "photo_check/photo_check.h"
 
 #define MODEL_ROWS 83 // D_800ADBEC's, without the 0 that ends it
 
@@ -35,6 +37,29 @@ void addedPhotosStart(void) {
         addedPoseTypes[PHOTO_SLOTS + i] = gAdded[i].poseType;
     }
     addedNumClipRows = clips - addedPhotoClips;
+}
+
+// photo_check's SpecialPokemonNames, with ours
+char* addedSpecialNames[NUM_SPECIALS] = {
+    NULL,
+    "Surfing PIKACHU",
+    "PIKACHU on a Ball",
+    "Balloon PIKACHU",
+    "Speed PIKACHU",
+    "PIKACHU on a Stump",
+    "Flying PIKACHU",
+    "Gust-using PIDGEY",
+    "JIGGLYPUFF on Stage",
+    "GRAVELER's Group Dance",
+    "The Rare Pokεmon MEW",
+    "Fighting MAGMAR",
+    "JIGGLYPUFF TRIO on Stage",
+    "CUBONE watching a dance",
+};
+
+// The end of every photo's scoring (app_render/score.c)
+void addedScoreDone(struct ScoreData* score) {
+    cuboneScore(score);
 }
 
 // A species' row of clips

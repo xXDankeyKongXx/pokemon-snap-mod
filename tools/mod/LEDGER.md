@@ -57,3 +57,10 @@ Ruling: an added species' report photo keeps the nearest of its own kind, else t
 Ruling: hidden album photos move to free places at boot and as the Volcano starts, not while Oak stores photos - cost if wrong: one overwritten photo.
 Fixed after the review: stale report and gallery lists, gallery limit 68, neigh cut by the new clip, Krabby's eating pose, Oak's lab counting 60 places.
 Learned: the photo goes to the Pokemon under the red dot, else to the best visible one, usually the larger: aim down at Ponyta. Not a fault of ours.
+2026-12-31 Cubone + quieter Ponyta. Asked for: two come over the hill behind Vileplume when the flute is played for it, watch the dance, then walk about; also if the flute stops while they come; a bonus for a picture of them watching.
+Ruling: only a flute played from Vileplume's side (car south of z -20 m) calls them - cost if wrong: HIDDEN_FROM in cubone.c. From behind the hill they would appear out of nothing.
+Ruling: the bonus is Oak's own Special (number 13, 1000 points, "CUBONE watching a dance"), for Cubone or Vileplume as the subject, both visible, only while it dances - cost if wrong: DANCE_BONUS and cuboneScore in src/cubone/photo.c.
+Ruling: a watching Cubone's pose scores 800 or 1400 from any side: its best place to watch has its back to the car - cost if wrong: pose() in cubone.c.
+Ruling: a special picture of Cubone keeps Vileplume in the report's photo, not the other Cubone (room for two) - cost if wrong: the same-Pokemon bonus is missing when Oak compares it later.
+Learned: a sound's volume counts squared (half: -12 dB), and the hearing range changes the loudness at any distance. Ponyta: volume 110 to 70, range 30 to 22. Measure with a recording (EMU_AUDIO_DELAY=20).
+Learned: Vileplume asleep is not a Pokemon to the camera; so in the original game.

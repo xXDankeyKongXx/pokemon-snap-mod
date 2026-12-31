@@ -58,7 +58,7 @@ static PokemonInitData sData = {
 };
 
 static void neigh(GObj* obj, u8 pitch) {
-    EnvSound_PlaySoundInt(obj, 0, PONYTA_NEIGH, pitch, 30);
+    EnvSound_PlaySoundInt(obj, 0, PONYTA_NEIGH, pitch, 22);
 }
 
 // The Rapidash on its path; NULL once it has gone

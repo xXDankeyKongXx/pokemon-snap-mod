@@ -589,7 +589,7 @@ struct ScoreData* func_800A0EA4(GObj* camera, PhotoData* photo, u16* buffer, s32
         }
 
         if (D_800BE170.pokemonInFocus > 0) {
-            func_800A0E9C(&D_800BE170);
+            addedScoreDone(&D_800BE170); // for func_800A0E9C, which is empty
             return &D_800BE170;
         }
     }
@@ -613,7 +613,7 @@ struct ScoreData* func_800A0EA4(GObj* camera, PhotoData* photo, u16* buffer, s32
     func_800A007C(camera, photo, var_t0, buffer);
     if (tmp > 0 && score_PixelCountUnobstructed[0] >= 12 && score_ApproxTotalPixelCount[0] > 0 && (f32) score_PixelCountUnobstructed[0] / (f32) score_ApproxTotalPixelCount[0] >= 0.05f) {
         score_CalculateScore(&D_800BE170, photo, 0);
-        func_800A0E9C(&D_800BE170);
+        addedScoreDone(&D_800BE170); // for func_800A0E9C, which is empty
         return &D_800BE170;
     }
 
@@ -665,10 +665,10 @@ struct ScoreData* func_800A0EA4(GObj* camera, PhotoData* photo, u16* buffer, s32
     }
 
     if (sp24 == -1) {
-        func_800A0E9C(&D_800BE170);
+        addedScoreDone(&D_800BE170); // for func_800A0E9C, which is empty
     } else {
         score_CalculateScore(&D_800BE170, photo, sp24);
-        func_800A0E9C(&D_800BE170);
+        addedScoreDone(&D_800BE170); // for func_800A0E9C, which is empty
     }
 
     return &D_800BE170;

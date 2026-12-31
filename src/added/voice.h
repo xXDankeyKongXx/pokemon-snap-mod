@@ -5,6 +5,7 @@
 
 // The added Pokemon's voices from the anime, in the game's silent sounds (396 to 399 all point to one record of silence)
 #define PONYTA_NEIGH 396 // its whole call
+#define CUBONE_CALL 397  // "Cubone!"
 #define KRABBY_WORD 398  // "Krabby!"
 #define KRABBY_CALL 399  // the whole clip
 

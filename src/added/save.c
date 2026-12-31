@@ -150,7 +150,7 @@ PhotoData* photoSlot(s32 pokemonID) {
 }
 
 // The photo's own Pokemon and one other: the nearest of its own kind, which the score counts (Oak works the old photo's score
-// out again), or else the nearest of the rest
+// out again), or else the nearest of the rest. A special picture keeps what makes it special.
 static void addedKeepPhoto(s32 i, PhotoData* photo) {
     AddedKeep* keep;
     PokemonPhotoData* subject = NULL;
@@ -186,7 +186,9 @@ static void addedKeepPhoto(s32 i, PhotoData* photo) {
             dy = one->position.y - subject->position.y;
             dz = one->position.z - subject->position.z;
             apart = dx * dx + dy * dy + dz * dz;
-            if (one->pokemonID != subject->pokemonID) {
+            if (subject->specialID == SPECIAL_CUBONE && one->pokemonID == PokemonID_VILEPLUME) {
+                apart = -1.0f; // what it watches, before the other Cubone
+            } else if (one->pokemonID != subject->pokemonID) {
                 apart += OTHER_KIND;
             }
             if (beside == NULL || apart < nearest) {

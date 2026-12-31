@@ -207,7 +207,7 @@ NULL = "int"
 
 
 ADDED_VRAM = 0x80400000  # the Expansion Pak's memory, which the game itself never uses
-ADDED_DIRS = ["added", "krabby", "ponyta"]
+ADDED_DIRS = ["added", "krabby", "ponyta", "cubone"]
 
 
 def add_added(build):
