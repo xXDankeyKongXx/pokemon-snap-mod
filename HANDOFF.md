@@ -16,7 +16,7 @@ voices from the anime. The ROM has to run in Project64.
 | **Ponyta**, Volcano | Runs beside Rapidash, can be photographed, is scored by Oak and counted in the report. Not finished: see below. |
 | Ponyta test ROM | **Not made or sent yet.** |
 
-All 9 host test files passed on 31 December, except `test_vadpcm.py`, which last passed on 30 December and was not rerun.
+All 9 host test files passed on 31 December.
 Nothing has been run on Project64 or a real N64.
 
 ## Left to do for Ponyta
@@ -82,6 +82,12 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
 - `tools/mod/LEDGER.md`: every decision made so far, and what it costs if wrong
 
 ## Repository
+
+Until there is a repository, the work travels as `pokemon-snap-mod.bundle` (the commits only, no ROM):
+
+    git clone https://github.com/ethteck/pokemonsnap && cd pokemonsnap
+    git fetch ../pokemon-snap-mod.bundle krabby:krabby && git switch krabby
+
 
 `origin` is `ethteck/pokemonsnap`, someone else's public project. **Never push there.** The user has been offered a new
 private repository, `pokemon-snap-mod`; it did not exist when this was written. This clone is shallow, so run
