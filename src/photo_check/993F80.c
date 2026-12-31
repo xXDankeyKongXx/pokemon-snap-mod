@@ -1,4 +1,5 @@
 #include "common.h"
+#include "added/photos.h"
 
 #include "photo_check.h"
 
@@ -242,10 +243,10 @@ void func_801E4E04_994874(void) {
     Photo* sp28;
     Foo2* sp24;
 
-    sp30 = !!getAlbumPhoto(0x3B);
+    sp30 = !!getAlbumPhoto((ALBUM_PLACES - 1));
     sp2C = 0;
     if (sp30 == 0) {
-        for (loop_i = 0; loop_i < 0x3B; loop_i++) {
+        for (loop_i = 0; loop_i < (ALBUM_PLACES - 1); loop_i++) {
             if (getAlbumPhoto(loop_i) != 0) {
                 sp2C = loop_i + 1;
             }
@@ -270,7 +271,7 @@ void func_801E4E04_994874(void) {
         sp24 = func_800BFB50_5C9F0(loop_i);
         if (sp24->unk4_29 == 1) {
             func_800BF954_5C7F4(sp2C, sp24->var_0, 0);
-            if (sp2C == 0x3B) {
+            if (sp2C == (ALBUM_PLACES - 1)) {
                 sp30 = 1;
             }
             if (sp30 != 0) {

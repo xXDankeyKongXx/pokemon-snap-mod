@@ -1,15 +1,8 @@
-// Krabby and his heap in photos: how they are drawn again, and what each pose is worth (photos.h)
-#include "common.h"
+// Krabby and his heap in photos: how they are drawn again, and what each pose is worth (added/photos.h)
 #include "krabby/krabby.h"
-#include "krabby/photos.h"
 
 #define COUNT(clips) (sizeof(clips) / sizeof((clips)[0]))
-#define MODEL_ROWS 83 // D_800ADBEC's, without the 0 that ends it
-#define SPECIES 63    // D_800AE744's, one for each species' slot
 
-extern PhotoClips D_800AD4B8[PHOTO_CLIP_ROWS];
-extern PhotoModel D_800ADBEC[];
-extern s16 D_800AE744[];
 void renderModelTypeIFogged(GObj* obj);
 
 extern UnkEC64Arg3 krabby_model[];
@@ -39,28 +32,11 @@ static PhotoClip sMoundClips[] = {
     { 0.0f, mound_burst, NULL },
 };
 
-PhotoClips krabbyOwnClips[2] = {
+PhotoClips krabbyPhotoRows[] = {
     { PokemonID_KRABBY, sKrabbyClips, COUNT(sKrabbyClips) },
     { MOUND_ID, sMoundClips, COUNT(sMoundClips) },
 };
-static PhotoModel sOwnModels[] = {
+PhotoModel krabbyModelRows[] = {
     { PokemonID_KRABBY, 3.2f, krabby_model, NULL, renderModelTypeIFogged },
     { MOUND_ID, 1.0f, mound_model, NULL, renderModelTypeIFogged },
-    { 0, 0.0f, NULL, NULL, NULL },
 };
-
-PhotoClips krabbyPhotoClips[PHOTO_CLIP_ROWS + 2] = { { 0, NULL, 0 } };
-PhotoModel krabbyPhotoModels[MODEL_ROWS + COUNT(sOwnModels)] = { { 0, 0.0f, NULL, NULL, NULL } };
-s16 krabbyPoseTypes[KRABBY_SLOT + 1] = { 0 };
-s32 krabbyReportList[POKEDEX_MAX + 1] = { 0 };
-PhotoData* krabbyGalleryList[PHOTO_SLOTS + 2] = { NULL };
-
-// The game's own tables, which have no room, with ours after them
-void krabbyPhotosLoaded(void) {
-    memcpy(krabbyPhotoClips, D_800AD4B8, sizeof(PhotoClips) * PHOTO_CLIP_ROWS);
-    memcpy(&krabbyPhotoClips[PHOTO_CLIP_ROWS], krabbyOwnClips, sizeof(krabbyOwnClips));
-    memcpy(krabbyPhotoModels, D_800ADBEC, sizeof(PhotoModel) * MODEL_ROWS);
-    memcpy(&krabbyPhotoModels[MODEL_ROWS], sOwnModels, sizeof(sOwnModels));
-    memcpy(krabbyPoseTypes, D_800AE744, sizeof(s16) * SPECIES);
-    krabbyPoseTypes[KRABBY_SLOT] = 1; // best from the front
-}

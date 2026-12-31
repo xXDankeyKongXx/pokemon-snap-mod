@@ -1,0 +1,15 @@
+// Every added Pokemon, and what the photo screens need to know of it
+
+#include "added/added.h"
+#include "krabby/krabby.h"
+#include "ponyta/ponyta.h"
+
+AddedPokemon gAdded[ADDED_COUNT] = {
+    { PokemonID_KRABBY, 1, krabbyPhotoRows, 2, krabbyModelRows, 2 },
+    { PokemonID_PONYTA, 1, ponytaPhotoRows, 1, ponytaModelRows, 1 },
+};
+
+// Once, at boot (sys/dma.c): the segment is in memory, the game's own tables too
+void addedStart(void) {
+    addedPhotosStart();
+}

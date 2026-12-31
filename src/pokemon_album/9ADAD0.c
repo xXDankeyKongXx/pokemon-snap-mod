@@ -1,4 +1,5 @@
 #include "common.h"
+#include "added/photos.h"
 
 #include "more_funcs/more_funcs.h"
 #include "pokemon_album.h"
@@ -48,7 +49,7 @@ void album_DeleteAlbumPhoto(s32 index) {
     }
 
     if (index == album_FirstPhotoIndex) {
-        while (index < 60 && getAlbumPhoto(index) == NULL) {
+        while (index < ALBUM_PLACES && getAlbumPhoto(index) == NULL) {
             index++;
         }
         album_FirstPhotoIndex = index;
@@ -132,7 +133,7 @@ s32 func_801E3B34_9ADD84(s32 index) {
             album_LastPhotoIndex = index;
         }
         if (index == album_FirstPhotoIndex) {
-            while (index < 60 && getAlbumPhoto(index) == NULL) {
+            while (index < ALBUM_PLACES && getAlbumPhoto(index) == NULL) {
                 index++;
             }
             album_FirstPhotoIndex = index;
@@ -186,7 +187,7 @@ void func_801E4084_9AE2D4(void) {
 
     firstPhotoIndex = -1;
 
-    for (i = 0, photoCount = 0; i < 60; i++) {
+    for (i = 0, photoCount = 0; i < ALBUM_PLACES; i++) {
         if (getAlbumPhoto(i) == NULL) {
 
         } else {

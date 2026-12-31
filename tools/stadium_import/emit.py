@@ -72,15 +72,33 @@ def begin(colour=(255, 255, 255)):
         'gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON)')]
 
 
+def load(sym, t):
+    h, w = t.image.shape[:2]
+    s, u = ['G_TX_WRAP' if x else 'G_TX_CLAMP' for x in t.wrap]
+    return 'gsDPLoadTextureBlock(%s, G_IM_FMT_RGBA, G_IM_SIZ_16b, %d, %d, 0, %s, %s, %d, %d, G_TX_NOLOD, G_TX_NOLOD)' % (
+        sym, w, h, s, u, log2(w), log2(h))
+
+
+def state(t):
+    """What a surface needs that another may have changed. The model is drawn by renderModelTypeIFogged, two cycles."""
+    if t.fire:
+        return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_LIGHTING | G_CULL_BACK)',
+                'gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2)']
+    return ['gsDPPipeSync()', 'gsSPSetGeometryMode(G_LIGHTING | G_CULL_BACK)',
+            'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2)']
+
+
 def model_c(m, name):
     o = ['#include "common.h"\n#include "sys/om.h"\n#include "sys/anim.h"\n\n']
+    states = any(t.fire for t in m.textures)
+    if states:
+        o.append('extern Gfx %s_fire[];\n' % name)
     for i, t in enumerate(m.textures):
-        o.append('static u64 %s_tex_%d[] = {\n%s};\n' % (name, i, rows(rgba16(t.image), 4)))
+        if not t.fire:
+            o.append('static u64 %s_tex_%d[] = {\n%s};\n' % (name, i, rows(rgba16(t.image), 4)))
     for i, t in enumerate(m.textures):
-        h, w = t.image.shape[:2]
-        o.append('#define %s_USE_TEX_%d gsDPLoadTextureBlock(%s_tex_%d, G_IM_FMT_RGBA, G_IM_SIZ_16b, %d, %d, 0, '
-                 'G_TX_CLAMP, G_TX_CLAMP, %d, %d, G_TX_NOLOD, G_TX_NOLOD)\n'
-                 % (name.upper(), i, name, i, w, h, log2(w), log2(h)))
+        o.append('#define %s_USE_TEX_%d %s%s\n' % (name.upper(), i, ', '.join(state(t)) + ', ' if states else '',
+                 'gsSPDisplayList(%s_fire)' % name if t.fire else load('%s_tex_%d' % (name, i), t)))
     o.append('\nstatic Vtx %s_vtx[] = {\n%s};\n' % (name, ''.join(
         '    {{{ %d, %d, %d }, 0, { %d, %d }, { %d, %d, %d, 255 }}},\n' % (*p, *st, *(c & 255 for c in n[:3]))
         for p, st, n in m.vtx)))
@@ -90,6 +108,8 @@ def model_c(m, name):
         for what, ops in (('pre', n.pre), ('draw', n.draw)):
             if what == 'draw' and k == drawing[0]:
                 ops = begin() + ops
+            if what == 'draw' and k == drawing[-1] and states:
+                ops = ops + [('raw', x) for x in state(C.Texture(None))]
             if not ops:
                 pair.append('NULL')
                 continue

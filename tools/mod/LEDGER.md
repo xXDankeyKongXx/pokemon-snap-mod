@@ -1,0 +1,45 @@
+# SDD ledger — plan: reconstructed Krabby plan (original plan file was lost with the old container)
+Steps: 1 verify build, 2 test additions, 3 save room, 4 convert Krabby, 5 place on Beach, 6 voice, 7 apple/Pester Ball, 8 scoring/album/report, 9 deliver ROM; then one independent review.
+
+Ruling: work from the nine steps in the session summary — written plan/design not in container, Drive or repos — cost if wrong: details of the approved design may differ; tell the user.
+Task 1: complete (unmodified rebuild byte-identical; boots to title in mupen64plus)
+Ruling: Krabby's movement follows the anime where it can be studied (user request 2026-12-30) — Stadium has no walk clip, so a sideways walk is made by hand — cost if wrong: re-author clips.
+Movement facts from Pokedex text (search results, not episode viewing): sideways walk, pincers for balance; burrows in sand; foams when threatened.
+Open: anime video sites blocked by network policy; Krabby voice clip missing.
+Ruling: Stadium clips are kept as Krabby's main animation set; only what Stadium lacks (sideways walk) is hand-made, guided by the anime — user 2026-12-30: "Still use some of stadiums animations for them" — cost if wrong: swap clips in one table.
+Finding: Stadium's and Snap's joint matrices are the same (row vectors, scale*RPY*translate; 65536 = 2 pi), so clips convert 1:1.
+Task 4 (part): converter tools/stadium_import/convert.py + tests; clips as linear keys (cubic keys were bigger). Clip 0 = 1 (same data).
+Ruling: clips used: 1 idle, 2 claw display (happy/apple), 5 hurt (hit), 4 faint (Pester Ball); 3 (lunge) left out for size — cost if wrong: add it back, ~14 KB.
+Finding: photo screens' heaps all end at window_VRAM 0x80369F80; Beach heap 0x801B0310..0x802C40A0. Title screen attract mode plays the Beach.
+REQUIREMENT (user 2026-12-30): "have there be 2 mounds of sand along the first beach line. When you throw a [P]ester ball at them Krabby will dig itself up from the mound and begin walking around". Replaces the earlier simple Beach placement and the Pester Ball reaction while buried.
+Ruling: one Krabby under each mound (two in all) — wording fits either; two mounds each worth a throw — cost if wrong: make one mound empty.
+Ruling: only a Pester Ball digs him up; apples on a mound do nothing to it — literal reading — cost if wrong: one table row.
+Note: Pester Balls are unlocked later than the first Beach visit, so Krabby is a return-visit Pokemon.
+Task 2 (part): tools/build.sh [test] (test copy starts on the Beach), tools/finish_rom.py (+tests), tools/ram.py. Normal build still byte-identical with the switch in the source.
+Finding: Beach heap 323260 used of 1129872, steady over 20 s. 
+Ruling: Krabby's block is linked once at 0x80251000 (above every photo screen's VRAM_END, max 0x80250950); the Beach heap ends there, photo screens' heaps start after it — cost if wrong: a screen runs out of heap (PANIC); must measure each photo screen.
+CORRECTION: the 323260-byte Beach heap figure is from a frozen test run; not valid until re-measured in a running level.
+RULE (found by two crashes): no symbol of the original game may move, in any segment (raw bins hold absolute addresses, the Beach's height map too). tools/check_moves.py enforces it. New code and data live only in the Krabby segment; edits to original files must keep every function's size.
+Task 2: Beach test ROM runs (no fault). VALID heap figure: 487056 used, up to 0x802271A0, steady between 11 s and 25 s; 171 KB left under 0x80251000.
+USER 2026-12-30: when Krabby is in, send a test ROM with EVERYTHING UNLOCKED (all courses, items, dash engine).
+Ruling: a Pester Ball bursting within 150 units (1.5 m) of a heap opens it too, not only a direct hit - the heaps are small and the car moves - cost if wrong: one table row.
+2026-12-30 Task 4+5: DONE in the emulator (scratchpad r7): two heaps on the first shoreline ((-5,12) and (-10.5,21.5) m), a Pester Ball bursts one, Krabby digs out. Segment krabby at 0x80251000 (0x1AC60 bytes), 0 original symbols moved. Beach loads him through func_8009B40C (a kiosk self-test cartridges never run).
+tools: try.sh (play a script), unlock.py (all courses/items), pokemon_state.py, ground.py.
+2026-12-30: Krabby walks (two prototypes were missing: floats arrived as garbage; try.sh now fails on that IDO warning for our files).
+Ruling: Krabby's block moved to 0x80271000 (was 0x80251000: only 16,892 bytes of Beach heap left late in the level). Now 149 KB free in the Beach at its fullest seen, about 130 KB for the photo screens (779,176 seen used) - cost if wrong: PANIC when a heap runs out.
+Measured: the emulator (Rice) never writes the picture to RDRAM, so NO Pokemon is ever recognised in a photo, in the untouched original either (6 photos, 0 recognised). CORRECTED: with the accurate plugins (plugins/, EMU_GFX + EMU_RSP) recognition works, so scoring is checked in the emulator.
+Krabby and heaps have flags 0 (no POKEMON_FLAG_4): photos of him count as "no Pokemon" until step 8 (scoring) is built. STEP 8 MUST SET FLAG_4 (and look up FLAG_1/20).
+Test ROM sent: unlocked-build/snap-krabby-unlocked.z64 (build.sh unlocked -> unlock.py -> finish_rom.py). Unlock is baked into the ROM, not the save.
+2026-12-30 Step 8 (scoring, album, report, gallery, credits, save): DONE in the emulator with accurate plugins; not on Project64.
+Ruling: heaps are photo object 152, so they show in saved photos but count as no Pokemon - cost if wrong: one number.
+Ruling: the report is complete at 64 species, not 63 - cost if wrong: one number.
+Ruling: pose scores: claws up 1300, digging out 1000, hurt/faint 800, idle/walk by the game's own facing rule - cost if wrong: one table.
+Ruling: Krabby's saved report photo keeps 2 Pokemon and no thrown items/smoke (only 92 spare bytes in the save) - cost if wrong: a new save layout.
+Ruling: the kiosk printing screen (AA18E0) is not adapted: cartridges never run it - cost if wrong: Krabby missing from a printed sticker.
+Found and fixed: the credits ran out of memory with Krabby's block loaded; their 0x78000 text heap now sits below his block. Checked beside the original with a 63-slot save (tools/save.py, scene.py, threads.py).
+Checked: 0 symbols moved; report after a cold start (5 kinds, 10100); Continue; the same save in the untouched original; album; gallery; end screen. Free memory: gallery 132,800, report/album ~149,000, credits ~167,000.
+Not checked: his apple/eating pose score, a second Pester Ball's pose score, real Project64.
+2026-12-30 Step 6 (voice): DONE. Clip re-downloaded from Modrinth (user approved the hosts; sha512 checked). 34,038 bytes on the cartridge, records behind the photo buffer (permanent), sounds 398 "Krabby!" and 399 the whole clip, which were silent.
+Ruling: full call when he digs out; one "Krabby!" when he raises his claws or is hit; the same, lower, when knocked out by a Pester Ball - cost if wrong: one line each in krabby.c.
+Ruling: the clip is evened out in loudness to sit with the other cries - cost if wrong: LEVEL in krabby_voice.py.
+Checked by correlating a recording of the game with the clip: 0.60 and 0.81 with the voice, at most 0.09 without. Not listened to by a person; not on Project64.

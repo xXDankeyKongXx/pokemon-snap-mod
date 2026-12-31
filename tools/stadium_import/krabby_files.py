@@ -24,7 +24,7 @@ def sand():
     img = np.zeros((32, 32, 4), np.uint8)
     img[..., :3] = np.clip(shade[..., None] * np.array([190, 180, 172]), 0, 255)
     img[..., 3] = 255
-    return NS(image=img)
+    return C.Texture(img)
 
 
 def normal(v):

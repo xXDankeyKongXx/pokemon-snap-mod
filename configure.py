@@ -206,41 +206,41 @@ NULL = "int"
         )
 
 
-KRABBY_VRAM = 0x80271000  # between the most the Beach heap (below) and the photo screens (above) were seen to use
+ADDED_VRAM = 0x80400000  # the Expansion Pak's memory, which the game itself never uses
+ADDED_DIRS = ["added", "krabby", "ponyta"]
 
 
-def add_krabby(build):
-    """Krabby's segment (src/krabby): splat knows only the original ROM, so its section is added to the linker script
-    here, in the free space at the end of the cartridge."""
+def add_added(build):
+    """The added Pokemon (src/added, and a folder for each): splat knows only the original ROM, so their one segment is
+    added to the linker script here, in the free space at the end of the cartridge."""
     objects = []
-    for src in sorted(Path("src/krabby").glob("*.c")):
-        if src.name.endswith(".inc.c"):
-            continue  # always in memory: included by the game's own files
+    for src in sorted(p for d in ADDED_DIRS for p in Path("src", d).glob("*.c")):
         objects.append(Path("build") / src.with_suffix(".o"))
         build(objects[-1], [src], "cc", variables={"flags": "-O2 "})
     parts = "".join(
         f"        {obj}({kind});\n" for kind in (".text", ".data", ".rodata", ".bss") for obj in objects
     )
-    section = f"""    krabby_ROM_START = __romPos;
-    krabby_VRAM = ADDR(.krabby);
-    .krabby 0x{KRABBY_VRAM:X} : AT(krabby_ROM_START) SUBALIGN(16)
+    section = f"""    added_ROM_START = __romPos;
+    added_VRAM = ADDR(.added);
+    .added 0x{ADDED_VRAM:X} : AT(added_ROM_START) SUBALIGN(16)
     {{
 {parts}        . = ALIGN(16);
     }}
-    __romPos += SIZEOF(.krabby);
-    krabby_ROM_END = __romPos;
-    krabby_VRAM_END = ADDR(.krabby) + SIZEOF(.krabby);
+    __romPos += SIZEOF(.added);
+    added_ROM_END = __romPos;
+    added_VRAM_END = ADDR(.added) + SIZEOF(.added);
 
 """
-    voice = Path("build/assets/krabby/voice.o")  # never loaded: the sound player reads it from the cartridge as it plays
-    build(voice, [Path("assets/krabby/voice.bin")], "bin")
-    section += f"""    krabby_voice_ROM_START = __romPos;
-    .krabby_voice 0x0 : AT(krabby_voice_ROM_START) SUBALIGN(16)
+    for name in ADDED_DIRS[1:]:  # the voices are never loaded: the sound player reads them from the cartridge as they play
+        voice = Path(f"build/assets/{name}/voice.o")
+        build(voice, [Path(f"assets/{name}/voice.bin")], "bin")
+        section += f"""    {name}_voice_ROM_START = __romPos;
+    .{name}_voice 0x0 : AT({name}_voice_ROM_START) SUBALIGN(16)
     {{
         {voice}(.data);
         . = ALIGN(16);
     }}
-    __romPos += SIZEOF(.krabby_voice);
+    __romPos += SIZEOF(.{name}_voice);
 
 """
     script = Path(LD_PATH).read_text()
@@ -616,7 +616,7 @@ def create_build_script(linker_entries: List[LinkerEntry]):
             print(f"ERROR: Unsupported build segment type {seg.type}")
             sys.exit(1)
 
-    add_krabby(build)
+    add_added(build)
 
     ninja.build(
         ELF_PATH,

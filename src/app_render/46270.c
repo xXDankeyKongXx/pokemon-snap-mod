@@ -5,7 +5,7 @@
 #include "volcano/volcano.h"
 
 #include "ld_addrs.h"
-#include "krabby/krabby.h"
+#include "added/added.h"
 
 Overlay D_800ABBD0 = OVERLAY(unk_segment_AA18E0);
 Overlay overlayWindow = OVERLAY(window);
@@ -222,17 +222,18 @@ s32 func_8009B2BC(void) {
 #undef VRAM_START
 #undef VRAM_END
 
-// Loads the Beach with Krabby's segment. It takes the place, and the size, of a shop kiosk's level self-test that no
-// cartridge ever ran: nothing after it may move (tools/check_moves.py).
 void func_8009B40C(void) {
-    func_8009AE0C(SCENE_BEACH);
-    osInvalICache(krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
-    osInvalDCache(krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
-    dmaReadRom(krabby_ROM_START, krabby_VRAM, krabby_ROM_END - krabby_ROM_START);
-    // these two only bring the function to the original's size
-    osInvalDCache(krabby_VRAM, 16);
-    osInvalICache((void*) 0x80000000, 16);
-    krabbyLoaded();
+    s32 i;
+
+    for (i = 0; i < 0x11; i++) {
+        dmaLoadOverlay(&overlayWorld);
+        dmaLoadOverlay(&D_800ABBD0);
+        if (func_801DD010_AA2050(i) != 0) {
+            PANIC();
+        }
+    }
+
+    PANIC();
 }
 
 void start_scene_manager(s32 arg0) {
@@ -240,7 +241,7 @@ void start_scene_manager(s32 arg0) {
     s32 sp38;
     s32 sp34;
 
-    auSetReverbType(AL_FX_CUSTOM);
+    addedLoad(); // and auSetReverbType(AL_FX_CUSTOM), which was here
     func_800AAF20();
     dmaLoadOverlay(&D_800ABD14);
     dmaLoadOverlay(&D_800ABDA4);
@@ -253,8 +254,8 @@ void start_scene_manager(s32 arg0) {
     func_800BFC18_5CAB8(&sp38, &sp34);
     viSetScreenOffsets(sp38, sp38, sp34, sp34);
 
-#ifdef SNAP_TEST_BEACH
-    sceneId = SCENE_BEACH; // the same size: nothing in this segment may move (tools/check_moves.py)
+#ifdef SNAP_TEST_SCENE
+    sceneId = SNAP_TEST_SCENE; // the same size: nothing in this segment may move (tools/check_moves.py)
 #else
     sceneId = SCENE_MAIN_MENU;
 #endif
@@ -276,7 +277,7 @@ void start_scene_manager(s32 arg0) {
                 break;
             case SCENE_BEACH:
                 func_800AAF20();
-                func_8009B40C();
+                func_8009AE0C(SCENE_BEACH);
                 setLevelId(SCENE_BEACH);
                 sceneId = func_beach_802C4740(sceneId);
                 break;

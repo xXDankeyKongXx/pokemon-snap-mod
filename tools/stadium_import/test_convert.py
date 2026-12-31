@@ -66,9 +66,10 @@ def play(cmds, frame):
 
 
 class Converted(unittest.TestCase):
+    DEX, CLIPS, MODEL_KB, CLIPS_KB, OFF = DEX, (1, 2, 4, 5), 44, 60, 6.0    # OFF: units, 2 % of its size
     @classmethod
     def setUpClass(cls):
-        cls.s = S.load(DEX)
+        cls.s = S.load(cls.DEX)
         cls.m = C.convert(cls.s)
 
     def stadium(self, anim, frame):
@@ -94,16 +95,20 @@ class Converted(unittest.TestCase):
                     base = list(n.r) + list(n.t) + list(n.s)
                     v = [v.get(i, base[i]) for i in range(9)]
                     return v[3:6], v[:3], v[6:9]
-                # Krabby is about 300 units across: 6 units is 2 %
                 with self.subTest(clip=a, frame=f):
-                    self.compare(draw(self.m, x), self.stadium(a, f), 6.0)
+                    self.compare(draw(self.m, x), self.stadium(a, f), self.OFF)
 
     def test_corners_show_the_same_texel(self):
         n = self.m.nodes
         tris = draw(self.m, lambda k: (n[k].t, n[k].r, n[k].s))
         for k, (corners, look, _g) in zip(self.m.order, self.s.tris):
             _p, st, tex = tris[k]
-            self.assertTrue((self.m.textures[tex].image == self.s.look_image(look)).all())
+            lk = self.s.looks[look]
+            self.assertTrue((self.m.textures[tex].image == S.mirror_bake(self.s.look_image(look), lk['tile'])).all())
+            self.assertEqual(self.m.textures[tex].fire, lk['layer'] == 4)
+            if lk['layer'] != 4:                            # lit: its corners have normals
+                for c in corners:
+                    self.assertAlmostEqual(np.linalg.norm([(x + 128) % 256 - 128 for x in c[3][:3]]), 122, delta=8)
             for c, uv in zip(corners, st):
                 want = self.s.texel_uv(look, c[2])
                 self.assertAlmostEqual(uv[0] / 32, want[0], delta=0.04)
@@ -122,9 +127,15 @@ class Converted(unittest.TestCase):
                     self.assertEqual(sum(c[1] for c in cmds if c[0] in ('wait', 'linear_wait')), want)
 
     def test_size(self):
-        self.assertLess(self.m.model_bytes(), 44 * 1024)
-        # the clips Krabby uses: idle, claw display, faint, hurt
-        self.assertLess(sum(self.m.clip_bytes(a) for a in (1, 2, 4, 5)), 60 * 1024)
+        self.assertLess(self.m.model_bytes(), self.MODEL_KB * 1024)
+        self.assertLess(sum(self.m.clip_bytes(a) for a in self.CLIPS), self.CLIPS_KB * 1024)
+
+
+class Ponyta(Converted):
+    DEX, CLIPS, MODEL_KB, CLIPS_KB, OFF = 77, (0, 3, 5, 7), 40, 100, 10.0
+
+    def test_only_the_fire_repeats(self):
+        self.assertEqual({(t.fire, t.wrap) for t in self.m.textures}, {(True, (True, False)), (False, (False, False))})
 
 
 class HandMade(unittest.TestCase):

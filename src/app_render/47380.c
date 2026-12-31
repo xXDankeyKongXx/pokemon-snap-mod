@@ -1,5 +1,5 @@
 #include "common_structs.h"
-#include "krabby/photos.h"
+#include "added/added.h"
 #include "app_render.h"
 
 #include "beach/beach.h"
@@ -331,8 +331,8 @@ s32 func_8009BB4C(s32 pkmnID) {
     if (pkmnID == PokemonID_603) {
         pkmnID = PokemonID_SHELLDER;
     }
-    if (pkmnID == PokemonID_KRABBY) {
-        return KRABBY_SLOT;
+    if (addedSlot(pkmnID) >= 0) {
+        return addedSlot(pkmnID);
     }
     if (pkmnID > 0 && pkmnID <= POKEDEX_MAX) {
         return D_800AE4E4[pkmnID - 1];
@@ -355,7 +355,7 @@ s32 func_8009BB4C(s32 pkmnID) {
 }
 
 GLOBAL_ASM(
-glabel krabbyPad_func_8009BBF4
+glabel addedPad_func_8009BBF4
     .space 8
 )
 
@@ -438,7 +438,7 @@ s8 func_8009BD4C(s16 arg0, AnimCmd** anims, Unkfunc_8009BDDC* arg2, s32 arg3) {
 }
 
 GLOBAL_ASM(
-glabel krabbyPad_func_8009BDDC
+glabel addedPad_func_8009BDDC
     .space 8
 )
 
@@ -451,10 +451,8 @@ f32 func_8009BDDC(s16 pokemonID, s8 arg1) {
     return -1.0f;
 }
 
-#include "krabby/viewer.inc.c"
-
 GLOBAL_ASM(
-glabel krabbyPad_func_8009BF48
+glabel addedPad_func_8009BF48
     .space 16
 )
 
@@ -497,7 +495,7 @@ s32 func_8009BF48(PokemonPhotoData* arg0, GObj* arg1) {
         case PokemonID_1038:
             break;
         default:
-            if (pokemonID <= 0 || pokemonID > MOUND_ID) {
+            if (pokemonID <= 0 || pokemonID > LAST_PHOTO_ID) {
                 return false;
             }
             break;
@@ -1156,8 +1154,8 @@ GObj* func_8009D9A0(PokemonPhotoData* arg0, f32 arg1, UnkEC64Arg3* arg2, Texture
     } // TODO fake match
 
     if (arg0->pokemonID < PokemonID_1000) {
-        v00 = (Unkfunc_8009BDDC*) krabbyPhotoClips; // D_800AD4B8 and ours
-        sp6C = ARRAY_COUNT(krabbyPhotoClips);
+        v00 = (Unkfunc_8009BDDC*) addedPhotoClips; // D_800AD4B8 and ours
+        sp6C = PHOTO_CLIP_ROWS + MAX_ADDED_ROWS;
     } else {
         v00 = D_800AD9A4;
         sp6C = ARRAY_COUNT(D_800AD9A4);
@@ -1254,7 +1252,7 @@ void func_8009DEF0(PhotoData* photoData) {
         if (photoData->pokemons[i].pokemonID < 0) {
             return;
         }
-        for (it = (UnkV0*) krabbyPhotoModels; it->unk_00 != 0; it++) {
+        for (it = (UnkV0*) addedPhotoModels; it->unk_00 != 0; it++) {
             if (it->unk_00 == photoData->pokemons[i].pokemonID) {
                 gobj = func_8009D9A0(&photoData->pokemons[i], it->unk_04, it->unk_08, it->unk_0C, it->unk_10);
                 if ((photoData->pokemons[i].pokemonID > 0 && photoData->pokemons[i].pokemonID <= POKEDEX_MAX) ||
@@ -1690,7 +1688,7 @@ void func_8009FB50(u8 arg0, u8 arg1, u8 arg2) {
     D_800AC0F0 = -1;
     temp_v0 = func_800A73C0((u32) fx_img_common_ROM_START, (u32) fx_img_common_ROM_END);
     if (temp_v0 != NULL) {
-        photoViewerStart(3, temp_v0);
+        func_8009D21C(3, temp_v0);
     }
 }
 

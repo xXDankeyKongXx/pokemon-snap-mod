@@ -1,5 +1,4 @@
 #include "common.h"
-#include "krabby/photos.h"
 #include "../window/window.h"
 #include "credits.h"
 
@@ -23,8 +22,7 @@ void func_credits_801DC8C4(void) {
     } else {
         var_a1 = 0x78000;
     }
-    // the text's heap goes below Krabby's segment: with it in the general heap the credits run out of memory
-    UIMem_CreateHeap((u8*) &D_801ED020, (s32) var_a1);
+    UIMem_CreateHeap(mlHeapAlloc(&sGeneralHeap, var_a1, 8), (s32) var_a1);
     func_800AAE28();
     func_80374D40_8484F0();
     ohCreateCameraWrapper(0, 0x80000000, 0x64, 6, 0xFF);
@@ -33,11 +31,6 @@ void func_credits_801DC8C4(void) {
     func_800A7F68(0, 0x101);
     omCreateProcess(omAddGObj(0xE, NULL, 0, 0x80000000), func_credits_801DE844, 0, 1);
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_A93460_heap
-    .space 20
-)
 
 void func_credits_801DC9FC(void* arg1) {
     UIMem_Deallocate(arg1);
@@ -71,7 +64,7 @@ void func_credits_801DCAF8(SObj* arg0) {
 
 s32 func_credits_801DCB24(s32 sceneId) {
     D_credits_801ECDA0 = sceneId;
-    photoHeap(&D_credits_801DEC30);
+    D_credits_801DEC40 = (uintptr_t) &D_80369F80 - (uintptr_t) &D_801ED020;
     gtlDisableNearClipping(1);
     gtlSetIntervals(1, 2);
     osCreateMesgQueue(&D_credits_801ECC68, D_credits_801ECC40, ARRAY_COUNT(D_credits_801ECC40));
@@ -83,8 +76,3 @@ s32 func_credits_801DCB24(s32 sceneId) {
 
     return SCENE_MAIN_MENU;
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_A93460_end
-    .space 16
-)

@@ -32,14 +32,14 @@ def chain(m, bone):
 
 
 def base_rows(m):
-    """The first frame of the idle, a row a node."""
-    return [None if s is None else s[0].copy() for s in m.series[1]]
+    """The standing pose, a row a node: the first frame of the idle (Krabby's is clip 1)."""
+    return [None if s is None else s[0].copy() for s in m.series[getattr(m, 'idle', 1)]]
 
 
 def tip(m, leg):
     """The foot: the lowest corner of the leg's last joint in the standing pose, in that joint's own space."""
-    M = place(m, base_rows(m), leg[2])
-    pts = {c[1] for t in m.s.tris for c in t[0] if c[0] == leg[2]}
+    M = place(m, base_rows(m), leg[-1])
+    pts = {c[1] for t in m.s.tris for c in t[0] if c[0] == leg[-1]}
     return np.array(min(pts, key=lambda p: (np.array([*p, 1.0]) @ M)[1]) + (1.0,))
 
 
@@ -51,11 +51,11 @@ def place(m, rows, bone):
 
 
 def rest_foot(m, leg):
-    return (tip(m, leg) @ place(m, base_rows(m), leg[2]))[:3]
+    return (tip(m, leg) @ place(m, base_rows(m), leg[-1]))[:3]
 
 
 def foot(m, rows, f, leg):
-    return (tip(m, leg) @ place(m, [None if r is None else r[f] for r in rows], leg[2]))[:3]
+    return (tip(m, leg) @ place(m, [None if r is None else r[f] for r in rows], leg[-1]))[:3]
 
 
 def phase(leg, f):

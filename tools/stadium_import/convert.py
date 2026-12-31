@@ -20,8 +20,10 @@ TURN = 2 * math.pi
 
 
 class Texture:
-    def __init__(self, image):
-        self.image = image
+    """An image and how it is drawn. fire: cut out by its own alpha, both sides, unshaded, and moving (emit.py leaves its
+    pictures to the Pokemon's code); everything else is lit. wrap: repeats along s, t."""
+    def __init__(self, image, fire=False, wrap=(False, False)):
+        self.image, self.fire, self.wrap = image, fire, wrap
 
 
 class Node:
@@ -127,17 +129,20 @@ class Model:
             self.nodes.append(Node(depth, i, list(map(float, b.t)), radians(b.r), list(map(float, b.s)), b.chan))
 
     def _textures(self):
-        self.tex_of = {}
-        for k in range(len(self.s.looks)):
-            img = self.s.look_image(k)
+        s, self.tex_of = self.s, {}
+        for k in dict.fromkeys(look for _c, look, _g in s.tris):
+            img, tile = s.look_image(k), s.looks[k]['tile']
             assert img is not None, 'untextured surfaces are not handled'
+            new = Texture(stadium_model.mirror_bake(img, tile), s.looks[k]['layer'] == 4,
+                          tuple(not tile[c] & 2 for c in ('cms', 'cmt')))
+            key = lambda t: (t.fire, t.wrap, t.image.shape, t.image.tobytes())
             for i, t in enumerate(self.textures):
-                if t.image.shape == img.shape and (t.image == img).all():
+                if key(t) == key(new):
                     self.tex_of[k] = i
                     break
             else:
                 self.tex_of[k] = len(self.textures)
-                self.textures.append(Texture(img))
+                self.textures.append(new)
 
     def _vertex(self, look, c):
         uv = [int(round(a * 32)) for a in self.s.texel_uv(look, c[2])]

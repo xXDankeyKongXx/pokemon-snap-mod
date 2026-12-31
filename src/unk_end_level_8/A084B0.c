@@ -1,5 +1,4 @@
 #include "common.h"
-#include "krabby/photos.h"
 #include "ld_addrs.h"
 
 #include "../window/window.h"
@@ -251,14 +250,9 @@ s32 func_801DD09C_A08C8C(s32 arg0) {
     D_801DD250_A08E40 = 0x10000000;
     D_801DD24C_A08E3C = 0;
     D_800AF3C0 = SCENE_GALLERY_2;
-    photoHeap(&D_801DD14C_A08D3C);
+    D_801DD14C_A08D3C.gtlSetup.heapSize = (uintptr_t) window_VRAM - (uintptr_t) unk_end_level_8_VRAM_END;
     gtlDisableNearClipping(1);
     omSetupScene(&D_801DD14C_A08D3C);
 
     return D_800AF3C0;
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_A084B0_end
-    .space 16
-)

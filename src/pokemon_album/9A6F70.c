@@ -1,4 +1,5 @@
 #include "common.h"
+#include "added/photos.h"
 #include "window/window.h"
 #include "pokemon_album.h"
 #include "photo_check/photo_check.h"
@@ -1265,7 +1266,7 @@ void album_CreateCoverPage(void) {
     UIElement_SetTextPos(sp4C, 10, 0);
     func_8037519C_84894C(sp4C, "\\i%2d \\gTaken", album_GetPhotoCount());
     UIElement_SetTextPos(sp4C, 10, 9);
-    func_8037519C_84894C(sp4C, "\\i%2d \\gLeft", 60 - album_GetPhotoCount());
+    func_8037519C_84894C(sp4C, "\\i%2d \\gLeft", ALBUM_PLACES - album_GetPhotoCount());
     UIElement_SetState(sp4C, UI_HIDDEN);
     album_UiAlbumStats = sp4C;
 
@@ -1595,7 +1596,7 @@ void album_CreateAlbumUI(GObj* arg0) {
     UIElement_SetTextPos(sp64, 10, 0);
     func_8037519C_84894C(sp64, "\\i%2d \\gTaken", album_GetPhotoCount());
     UIElement_SetTextPos(sp64, 10, 9);
-    func_8037519C_84894C(sp64, "\\i%2d \\gLeft", 60 - album_GetPhotoCount());
+    func_8037519C_84894C(sp64, "\\i%2d \\gLeft", ALBUM_PLACES - album_GetPhotoCount());
     UIElement_SetState(sp64, UI_HIDDEN);
     ohWait(1);
     album_UiAlbumStats = sp64;

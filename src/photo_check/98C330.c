@@ -1,5 +1,5 @@
 #include "common.h"
-#include "krabby/photos.h"
+#include "added/added.h"
 
 #include "gbi.h"
 #include "string.h"
@@ -395,16 +395,11 @@ s32 func_801DCC74_98C6E4(s32 arg0) {
     UNUSED s32 pad[3];
 
     viApplyScreenSettings(&D_801E5410_994E80);
-    photoHeap(&D_801E542C_994E9C);
+    D_801E543C_994EAC = (s32) &D_80369F80 - (s32) &D_80229840;
     gtlDisableNearClipping(1);
     omSetupScene(&D_801E542C_994E9C);
     return D_800AF3C0;
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_func_801DCCE0_98C750
-    .space 16
-)
 
 // split here?
 
@@ -2204,7 +2199,7 @@ void func_801E2ED4_992944(s32 arg0) {
     auPlaySound(0x4E);
     func_801E2AE8_992558(sp44, sp48, sp30 ? 0 : -1);
 
-    if (checkPlayerFlag(PFID_14) == 0 && sp44 > 63) {
+    if (checkPlayerFlag(PFID_14) == 0 && sp44 > 62 + ADDED_COUNT) {
         D_801F3E28_9A3898 |= 0x40;
     }
     if (func_800BF3D4_5C274(PokemonID_1004) &&
@@ -2268,7 +2263,7 @@ void func_801E2ED4_992944(s32 arg0) {
     } else if (checkPlayerFlag(PFID_14) != 0) {
         func_8037519C_84894C(D_802290DC_9D8B4C, "The Report is complete,\nisn't it, %s?", getPlayerName());
     } else if (func_800BF3D4_5C274(PokemonID_MEW)) {
-        func_8037519C_84894C(D_802290DC_9D8B4C, "You need \\h%s\\p\nmore Pokεmon to\ncomplete the PKMN Report!", func_8037501C_8487CC("%2d", 0x40 - sp44));
+        func_8037519C_84894C(D_802290DC_9D8B4C, "You need \\h%s\\p\nmore Pokεmon to\ncomplete the PKMN Report!", func_8037501C_8487CC("%2d", 0x3F + ADDED_COUNT - sp44));
     } else if (func_800BFC5C_5CAFC() == 6) {
         func_8037519C_84894C(D_802290DC_9D8B4C, "Take pictures of Pokεmon\nthat live on the Rainbow Cloud!");
     } else if (func_800BFC5C_5CAFC() == 5) {

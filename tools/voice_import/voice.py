@@ -1,4 +1,4 @@
-"""krabby_voice.py <cry.ogg> <out dir>: Krabby's anime voice as an N64 sound: voice.bin (the samples, read from the cartridge
+"""voice.py <cry.ogg> <out dir> <NAME> [seconds of the first word]: an anime voice as an N64 sound: voice.bin (the samples, read from the cartridge
 while they play), voice.inc.c (its book) and voice.wav (what the N64 will play)."""
 import array
 import math
@@ -11,10 +11,9 @@ import vadpcm
 RATE = 32000            # the game's own output rate: its sounds are stored at it
 PEAK = 28000            # as the game's own cries
 LEVEL = 'acompressor=threshold=-26dB:ratio=3:attack=2:release=80'  # the clip's peaks stand far above the rest: as loud as they are
-FIRST_WORD = 0.55       # "Krabby!", up to the pause after it
 
 
-def main(src, out):
+def main(src, out, name, first=None):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-af', LEVEL, '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-'], capture_output=True, check=True).stdout
     x = array.array('h', raw)
     top = max(map(abs, x))
@@ -22,17 +21,15 @@ def main(src, out):
     book = vadpcm.design(x)
     data = vadpcm.encode(x, book)
     y = vadpcm.decode(data, book)
-    word = round(FIRST_WORD * RATE / vadpcm.FRAME) * 9
     open(out + '/voice.bin', 'wb').write(data + bytes(-len(data) % 16))
     with open(out + '/voice.inc.c', 'w') as f:
-        f.write('// made by tools/voice_import/krabby_voice.py\n')
-        f.write('#define KRABBY_VOICE_BYTES %d\n#define KRABBY_VOICE_TIME %d // microseconds\n' % (len(data), len(x) * 1000000 // RATE))
-        f.write('#define KRABBY_WORD_BYTES %d\n#define KRABBY_WORD_TIME %d\n' % (word, word // 9 * 16 * 1000000 // RATE))
-        f.write('static s16 sVoiceBook[%d] = {\n' % (len(book) * 16))
-        for p in book:
-            for row in p:
-                f.write('    ' + ', '.join(map(str, row)) + ',\n')
-        f.write('};\n')
+        f.write('// made by tools/voice_import/voice.py\n')
+        f.write('#define %s_VOICE_BYTES %d\n#define %s_VOICE_TIME %d // microseconds\n' % (name, len(data), name, len(x) * 1000000 // RATE))
+        if first:
+            word = round(float(first) * RATE / vadpcm.FRAME) * 9
+            f.write('#define %s_WORD_BYTES %d\n#define %s_WORD_TIME %d\n' % (name, word, name, word // 9 * 16 * 1000000 // RATE))
+        f.write('#define %s_VOICE_BOOK \\\n' % name)
+        f.write(', \\\n'.join('    ' + ', '.join(map(str, row)) for p in book for row in p) + '\n')
     with wave.open(out + '/voice.wav', 'wb') as w:
         w.setnchannels(1), w.setsampwidth(2), w.setframerate(RATE)
         w.writeframes(array.array('h', y[:len(x)]).tobytes())

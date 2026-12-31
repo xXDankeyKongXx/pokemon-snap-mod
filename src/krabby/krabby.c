@@ -1,8 +1,7 @@
 #include "common.h"
 #include "app_level/app_level.h"
 #include "krabby/krabby.h"
-#include "krabby/photos.h"
-#include "krabby/voice.h"
+#include "added/voice.h"
 #include "assets/krabby/frames.h"
 
 // Two heaps of sand lie along the first stretch of shore, a Krabby under each. Now and then a heap trembles. A Pester Ball
@@ -30,8 +29,6 @@ extern AnimCmd* mound_burst[];
 
 f32 Pokemon_WrapAngleSum(f32 angle1, f32 angle2);
 s32 Pokemon_StepWalk(GObj* obj, f32 velX, f32 velZ, u32 flags);
-void EnvSound_PlaySoundInt(GObj* obj, u8 category, s32 soundID, u8 pitchModifier, u8 hearingRange);
-s32 EnvSound_GetSoundHandle(s32 soundId);
 
 void krabbyStart(GObj* obj);
 void krabbyDigOut(GObj* obj);
@@ -97,7 +94,7 @@ static PokemonAnimationSetup sMoundSetup = { &sQuakeAnim, moundStart, 0, { 0 }, 
 
 static PokemonInitData sKrabbyData = {
     krabby_model, NULL, renderPokemonModelTypeIFogged, &sKrabbySetup,
-    { 3.2f, 3.2f, 3.2f }, { 0.0f, 480.0f, 0.0f }, 17.0f, POKEMON_FLAG_4, 0, 0, 0, // 4: the camera counts him
+    { 3.2f, 3.2f, 3.2f }, { 0.0f, 45.0f * 3.2f, 0.0f }, 17.0f, POKEMON_FLAG_4, 0, 0, 0, // 4: the camera counts him
 };
 static PokemonInitData sMoundData = {
     mound_model, NULL, renderPokemonModelTypeIFogged, &sMoundSetup,
@@ -326,24 +323,20 @@ static ObjectSpawn sSpawns[NUM_KRABBYS] = {
     { PokemonID_KRABBY, 1, { -10.5f, 0.0f, 21.5f }, { 0.0f, 2.2f, 0.0f }, { 1.0f, 1.0f, 1.0f }, NULL },
 };
 
-// Called once the level and this segment are in memory (func_8009B40C)
-void krabbyLoaded(void) {
-    s32 i;
-
-    for (i = 0; i < BEACH_POKEMON; i++) {
-        krabbyBeachPokemon[i] = beachPokemonData[i];
-    }
-    for (i = 0; i < 3; i++) {
-        krabbyBeachPokemon[BEACH_POKEMON + i] = sOurs[i];
-    }
-    krabbyVoiceLoaded();
-}
-
 // In place of the Beach's call to pokemonAdd (src/beach/55C110.c): the level's own Pokemon, then ours
 void krabbyPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
     ObjectSpawn mound;
     s32 i;
 
+    if (krabbyBeachPokemon[0].id == 0) {
+        for (i = 0; i < BEACH_POKEMON; i++) {
+            krabbyBeachPokemon[i] = beachPokemonData[i];
+        }
+        for (i = 0; i < 3; i++) {
+            krabbyBeachPokemon[BEACH_POKEMON + i] = sOurs[i];
+        }
+    }
+    addedVoices();
     pokemonAdd(block, blockB, def);
     if (block == NULL || block->index != 0) {
         return;

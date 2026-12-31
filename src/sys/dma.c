@@ -2,6 +2,8 @@
 
 #include "sys/dma.h"
 #include "sys/sched.h"
+#include "sys/vi.h"
+#include "added/added.h"
 
 typedef struct HuffmanTreeNode {
     /* 0x00 */ struct HuffmanTreeNode* left;
@@ -298,8 +300,50 @@ void dmaReadVPK0(u32* rom, u32 ram) {
     dmaReadVPK0ToBuffer((u32) rom, ram, &buf, sizeof(buf));
 }
 
-// An unpacker nothing in the game calls was here. Its room, 0x54C bytes, holds a photo of Krabby (krabby/photos.h).
+// An unpacker nothing in the game calls was here (func_80003530). In its room, 0x54C bytes: the added Pokemon's segment is
+// loaded, once, into the Expansion Pak; without one, the screen says so and the game goes no further.
+
+#define NO_PAK_SCREEN ((u16*) 0x80300000)
+
+extern const char addedNoPak1[];
+extern const char addedNoPak2[];
+void error_framebufPrintf(s32 x, s32 y, char* fmt, ...);
+
+static void addedNoPak(void) {
+    s32 i;
+
+    osSetThreadPri(NULL, 200); // above the scheduler, which owns the screen
+    viScreenWidth = SCREEN_WIDTH;
+    for (i = 0; i < SCREEN_WIDTH * SCREEN_HEIGHT; i++) {
+        NO_PAK_SCREEN[i] = GPACK_RGBA5551(0, 0, 0, 1);
+    }
+    osViSwapBuffer(NO_PAK_SCREEN);
+    osViBlack(false);
+    while (true) { // the picture changes at the next retrace, and the text goes to the one shown
+        if (osViGetCurrentFramebuffer() == NO_PAK_SCREEN) {
+            error_framebufPrintf(60, 100, (char*) addedNoPak1);
+            error_framebufPrintf(60, 120, (char*) addedNoPak2);
+            osWritebackDCacheAll();
+        }
+    }
+}
+
+void addedLoad(void) {
+    auSetReverbType(AL_FX_CUSTOM);
+    if (osMemSize < 0x800000) {
+        addedNoPak();
+    }
+    osInvalICache(added_VRAM, added_VRAM_END - added_VRAM);
+    osInvalDCache(added_VRAM, added_VRAM_END - added_VRAM);
+    dmaReadRom(added_ROM_START, added_VRAM, added_ROM_END - added_ROM_START);
+    addedStart();
+}
+
 GLOBAL_ASM(
-glabel func_80003530
-    .space 1356
+glabel addedNoPak1
+    .word 0x54484953, 0x204D4F44, 0x204E4545, 0x44532054, 0x48452045, 0x5850414E, 0x53494F4E, 0x2050414B, 0
+glabel addedNoPak2
+    .word 0x50524F4A, 0x45435436, 0x343A204D, 0x454D4F52, 0x59205349, 0x5A452038, 0x204D4200, 0
+glabel addedPad_dma
+    .space 1000
 )

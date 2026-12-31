@@ -1,5 +1,4 @@
 #include "common.h"
-#include "krabby/photos.h"
 #include "ld_addrs.h"
 #include "camera_check.h"
 
@@ -123,12 +122,7 @@ s32 func_camera_check_801DCACC(s32 arg0) {
     gtlDisableNearClipping(1);
     gtlSetIntervals(1, 2);
     viApplyScreenSettings(&D_camera_check_801E4060);
-    photoHeap(&D_camera_check_801E407C);
+    D_camera_check_801E407C.gtlSetup.heapSize = (uintptr_t) window_VRAM - (uintptr_t) camera_check_VRAM_END;
     omSetupScene(&D_camera_check_801E407C);
     return D_800AF3C0;
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_87A0B0_end
-    .space 12
-)

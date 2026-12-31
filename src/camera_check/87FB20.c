@@ -1,37 +1,37 @@
 #include "common.h"
 #include "camera_check.h"
-#include "krabby/photos.h"
+#include "added/added.h"
 #include "photo_check/photo_check.h"
 #include "window/window.h"
 
 UnkIndigoHalibut D_camera_check_80249B30[60];
 s32 D_camera_check_8024A1C0;
 s32 D_camera_check_8024A1C4;
-u8 D_camera_check_8024A1C8[9];
+u8 D_camera_check_8024A1C8[9]; // 72 marks at most: addedMarks
 s32 D_camera_check_8024A1D4;
 s32 D_camera_check_8024A1D8;
 
 s32 func_camera_check_801E2330(s32 arg0) {
     arg0 = func_8009BB4C(arg0);
-    if (arg0 < 0 || arg0 > KRABBY_SLOT) {
+    if (arg0 < 0 || arg0 >= PHOTO_SLOTS + ADDED_COUNT) {
         return 0;
     }
 
-    return (D_camera_check_8024A1C8[arg0 / 8] & (1 << (arg0 % 8))) != 0;
+    return (addedMarks[arg0 / 8] & (1 << (arg0 % 8))) != 0;
 }
 
 void func_camera_check_801E23A8(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_8009BB4C(arg0);
-    if (temp_v0 < 0 || temp_v0 > KRABBY_SLOT) {
+    if (temp_v0 < 0 || temp_v0 >= PHOTO_SLOTS + ADDED_COUNT) {
         return;
     }
 
     if (arg1) {
-        D_camera_check_8024A1C8[temp_v0 / 8] |= 1 << (temp_v0 % 8);
+        addedMarks[temp_v0 / 8] |= 1 << (temp_v0 % 8);
     } else {
-        D_camera_check_8024A1C8[temp_v0 / 8] &= ~(1 << (temp_v0 % 8));
+        addedMarks[temp_v0 / 8] &= ~(1 << (temp_v0 % 8));
     }
 }
 
@@ -805,8 +805,8 @@ void func_camera_check_801E3EEC(void (*arg0)(s32)) {
     D_camera_check_8024A1D4 = 0;
     D_camera_check_8024A1D8 = 0;
 
-    for (i = 0; i < 9U;) {
-        D_camera_check_8024A1C8[i++] = 0;
+    for (i = 0; i < 9U + ADDED_MARK_BYTES;) {
+        addedMarks[i++] = 0;
     }
 
     for (it = D_camera_check_80249B30, i = 0; i < temp_v0; i++, it++) {

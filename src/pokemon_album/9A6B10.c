@@ -1,5 +1,4 @@
 #include "common.h"
-#include "krabby/photos.h"
 #include "ld_addrs.h"
 #include "window/window.h"
 
@@ -146,15 +145,10 @@ s32 album_Start(s32 sceneId) {
     UNUSED s32 pad[3];
 
     viApplyScreenSettings(&album_ScreenSettings);
-    photoHeap(&album_SceneSetup);
+    album_SceneSetup.gtlSetup.heapSize = (uintptr_t) window_VRAM - (uintptr_t) pokemon_album_VRAM_END;
     gtlDisableNearClipping(1);
     omSetupScene(&album_SceneSetup);
     func_800AAED0(0x100000);
 
     return D_800AF3C0;
 }
-
-GLOBAL_ASM(
-glabel krabbyPad_9A6B10_end
-    .space 16
-)

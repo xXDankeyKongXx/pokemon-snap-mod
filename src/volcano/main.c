@@ -1,5 +1,6 @@
 #include "volcano.h"
 #include "app_render/effect.h"
+#include "ponyta/ponyta.h"
 
 __ALIGNER2
 
@@ -298,15 +299,15 @@ void volcano_HandleCollision(GObj* obj, GroundResult* groundResult) {
 }
 
 void volcano_PokemonAdd(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonAdd(arg0, arg1, volcano_PokemonDefs);
+    ponytaPokemonAdd(arg0, arg1, ponytaVolcanoPokemon);
 }
 
 void volcano_PokemonChangeBlock(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonsChangeBlock(arg0, arg1, volcano_PokemonDefs);
+    pokemonsChangeBlock(arg0, arg1, ponytaVolcanoPokemon);
 }
 
 void volcano_PokemonRemove(WorldBlock* arg0) {
-    pokemonRemove(arg0, volcano_PokemonDefs);
+    pokemonRemove(arg0, ponytaVolcanoPokemon);
 }
 
 void volcano_InitWorld(void) {

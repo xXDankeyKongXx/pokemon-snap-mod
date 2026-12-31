@@ -3,7 +3,7 @@
 #include "photo_check/photo_check.h"
 #include "window/window.h"
 #include "pokemon_report.h"
-#include "krabby/photos.h"
+#include "added/photos.h"
 
 typedef struct UnkTriple {
     /* 0x00 */ GObj* unk_00;
@@ -60,7 +60,7 @@ Unk803A6C18* D_80230C78_A275E8;
 UIElement* D_80230C80_A275F0[10];
 s32 D_80230CA8_A27618;
 s32 D_80230CAC_A2761C;
-s32 D_80230CB0_A27620[63]; // too short by one: krabbyReportList
+s32 D_80230CB0_A27620[63]; // too short: addedReportList
 s32 D_80230DAC_A2771C;
 s32 D_80230DB0_A27720;
 s32 D_80230DB4_A27724;
@@ -293,7 +293,7 @@ void func_801DD164_9D3AD4(s32 arg0, s32 arg1) {
             UIElement_PrintText(D_80230C30_A275A0, "むきタイプ"); // muki type
             UIElement_SetTextPos(D_80230C30_A275A0, 90, 36);
 
-            switch (krabbyPoseTypes[func_8009BB4C(D_80230C20_A27590->score.pokemonInFocus)]) {
+            switch (addedPoseTypes[func_8009BB4C(D_80230C20_A27590->score.pokemonInFocus)]) {
                 case 1:
                     UIElement_PrintText(D_80230C30_A275A0, "            Ａ");
                     break;
@@ -337,7 +337,7 @@ void func_801DDD58_9D46C8(void) {
 
     i = 0;
     for (i = 0; i < ARRAY_COUNT(D_80230C80_A275F0); i++) {
-        sp48 = krabbyReportList[i + D_80230CA8_A27618];
+        sp48 = addedReportList[i + D_80230CA8_A27618];
         if (sp48 == 0) {
 
         } else {
@@ -497,25 +497,25 @@ void func_801DE5A8_9D4F18(s32 arg0) {
 
     switch (arg0) {
         case 13:
-            qsort2(krabbyReportList, func_800BF864_5C704(), 4, func_801DE118_9D4A88);
+            qsort2(addedReportList, func_800BF864_5C704(), 4, func_801DE118_9D4A88);
             if (func_801DE118_9D4A88 != D_80202D2C_9F969C) {
                 D_80202D2C_9F969C = func_801DE118_9D4A88;
             }
             break;
         case 14:
-            qsort2(krabbyReportList, func_800BF864_5C704(), 4, func_801DE18C_9D4AFC);
+            qsort2(addedReportList, func_800BF864_5C704(), 4, func_801DE18C_9D4AFC);
             if (func_801DE18C_9D4AFC != D_80202D2C_9F969C) {
                 D_80202D2C_9F969C = func_801DE18C_9D4AFC;
             }
             break;
         case 15:
-            qsort2(krabbyReportList, func_800BF864_5C704(), 4, func_801DE204_9D4B74);
+            qsort2(addedReportList, func_800BF864_5C704(), 4, func_801DE204_9D4B74);
             if (func_801DE204_9D4B74 != D_80202D2C_9F969C) {
                 D_80202D2C_9F969C = func_801DE204_9D4B74;
             }
             break;
         case 16:
-            qsort2(krabbyReportList, func_800BF864_5C704(), 4, func_801DE318_9D4C88);
+            qsort2(addedReportList, func_800BF864_5C704(), 4, func_801DE318_9D4C88);
             if (func_801DE318_9D4C88 != D_80202D2C_9F969C) {
                 D_80202D2C_9F969C = func_801DE318_9D4C88;
             }
@@ -527,11 +527,11 @@ void func_801DE5A8_9D4F18(s32 arg0) {
 void func_801DE7F8_9D5168(s32 arg0) {
     if (arg0 == 0) {
         func_801DCEA8_9D3818(0);
-        func_801DD164_9D3AD4(arg0, krabbyReportList[D_80230DB4_A27724]);
+        func_801DD164_9D3AD4(arg0, addedReportList[D_80230DB4_A27724]);
     } else {
         func_801DCEA8_9D3818(1);
         D_80230C48_A275B8[0]->sprite.attr |= SP_HIDDEN;
-        func_801DD164_9D3AD4(arg0, krabbyReportList[D_80230DB4_A27724]);
+        func_801DD164_9D3AD4(arg0, addedReportList[D_80230DB4_A27724]);
     }
 }
 
@@ -557,7 +557,7 @@ void func_801DE898_9D5208(s32 arg0) {
         }
         func_801DDD58_9D46C8();
     } else {
-        func_80374714_847EC4(func_800BF710_5C5B0(krabbyReportList[D_80230DB4_A27724]), &D_80230C14_A27584->sprite);
+        func_80374714_847EC4(func_800BF710_5C5B0(addedReportList[D_80230DB4_A27724]), &D_80230C14_A27584->sprite);
         UILayout_HideHeaderElement(HEADER_PREV | HEADER_NEXT);
         UILayout_CreateButtons(func_801E28A0_9D9210(1));
         UILayout_WaitPanelTransitionComplete();
@@ -643,7 +643,7 @@ s32 func_801DEC60_9D55D0(s32 arg0, s32 arg1) {
     }
 
     if (arg1 != 0) {
-        func_80374714_847EC4(func_800BF710_5C5B0(krabbyReportList[D_80230DB4_A27724]), &D_80230C14_A27584->sprite);
+        func_80374714_847EC4(func_800BF710_5C5B0(addedReportList[D_80230DB4_A27724]), &D_80230C14_A27584->sprite);
     }
     func_801DFBD0_9D6540(1);
     func_801DE7F8_9D5168(arg0);
@@ -744,7 +744,7 @@ s32 func_801DF020_9D5990(s32 arg0) {
 }
 
 s32 func_801DF47C_9D5DEC(s32 arg0) {
-    return krabbyReportList[D_80230CA8_A27618 + arg0];
+    return addedReportList[D_80230CA8_A27618 + arg0];
 }
 
 GObj* func_801DF4AC_9D5E1C(s32 arg0) {
@@ -983,15 +983,15 @@ s32 func_801E00E0_9D6A50(s32 arg0) {
     sp18 = func_800BF864_5C704();
 
     for (i = 0, lowest = -1; i < sp18; i++) {
-        if (lowest < func_800BF818_5C6B8(krabbyReportList[i])) {
-            lowest = func_800BF818_5C6B8(krabbyReportList[i]);
+        if (lowest < func_800BF818_5C6B8(addedReportList[i])) {
+            lowest = func_800BF818_5C6B8(addedReportList[i]);
             sp20 = i;
         }
     }
 
     func_801DCEA8_9D3818(arg0);
-    func_801DD164_9D3AD4(arg0, krabbyReportList[sp20]);
-    return krabbyReportList[sp20];
+    func_801DD164_9D3AD4(arg0, addedReportList[sp20]);
+    return addedReportList[sp20];
 }
 
 void func_801E01C4_9D6B34(void) {
@@ -1711,7 +1711,7 @@ void func_801E24B4_9D8E24(GObj* arg0) {
 
     for (i = 0, i2 = 0; i2 <= POKEDEX_MAX; i2++) {
         if (func_800BF3D4_5C274(i2)) {
-            krabbyReportList[i++] = i2;
+            addedReportList[i++] = i2;
         }
     }
 
