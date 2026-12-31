@@ -5,7 +5,8 @@
 #include "volcano/volcano.h"
 
 #include "ld_addrs.h"
-#include "added/added.h"
+
+void addedLoad(s32 reverb); // sys/dma.c
 
 Overlay D_800ABBD0 = OVERLAY(unk_segment_AA18E0);
 Overlay overlayWindow = OVERLAY(window);
@@ -241,7 +242,7 @@ void start_scene_manager(s32 arg0) {
     s32 sp38;
     s32 sp34;
 
-    addedLoad(); // and auSetReverbType(AL_FX_CUSTOM), which was here
+    addedLoad(AL_FX_CUSTOM); // and auSetReverbType, which was here
     func_800AAF20();
     dmaLoadOverlay(&D_800ABD14);
     dmaLoadOverlay(&D_800ABDA4);

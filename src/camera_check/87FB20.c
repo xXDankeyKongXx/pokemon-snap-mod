@@ -1,6 +1,7 @@
 #include "common.h"
 #include "camera_check.h"
 #include "added/added.h"
+#include "added/album.h"
 #include "photo_check/photo_check.h"
 #include "window/window.h"
 
@@ -294,7 +295,7 @@ s32 func_camera_check_801E2E04(void) {
     s32 ret;
 
     ret = 0;
-    for (i = 0; i < 60; i++) { // TODO: PHOTOS_COUNT ?
+    for (i = 0; i < ALBUM_PLACES; i++) {
         if (getAlbumPhoto(i) == 0) {
             ret++;
         }

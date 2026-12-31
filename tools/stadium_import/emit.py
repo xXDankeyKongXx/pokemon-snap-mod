@@ -81,8 +81,8 @@ def load(sym, t):
 
 def state(t):
     """What a surface needs that another may have changed. The model is drawn by renderModelTypeIFogged, two cycles."""
-    if t.fire:
-        return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_LIGHTING | G_CULL_BACK)',
+    if t.fire:  # the lights stay on: they don't show on it, and vertices loaded meanwhile may be the body's
+        return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)',
                 'gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2)']
     return ['gsDPPipeSync()', 'gsSPSetGeometryMode(G_LIGHTING | G_CULL_BACK)',
             'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2)']

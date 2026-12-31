@@ -9,7 +9,7 @@ void osWritebackDCache(void* a, s32 n) { sLow = (u8*) a - (u8*) sSave; sHigh = s
 void* memcpy(void* a, const void* b, unsigned n) { char* x = a; const char* y = b; while (n--) *x++ = *y++; return a; }
 void bzero(void* a, int n) { char* x = a; while (n--) *x++ = 0; }
 s32 func_800BF178_5C018(void) { return sLoads; }
-s32 func_8009BB4C(s32 id) { return addedIndex(id) >= 0 ? addedSlot(id) : id == 1 ? 0 : id == PokemonID_1035 ? 68 : -1; }
+s8 D_800AE4E4[POKEDEX_MAX]; // filled in main: species 1 at 0, the rest nowhere
 #include "added/save.c"
 
 static int sBad;
@@ -46,6 +46,8 @@ static void one(s32 id, s32 score) { // everything a photo of one of ours goes t
 }
 
 int main(void) {
+    memset(D_800AE4E4, -1, sizeof(D_800AE4E4));
+    D_800AE4E4[0] = 0;
     s32 i, *page = (s32*) ((u8*) sSave + sizeof(UnkBigBoy)), *place;
     CHECK(sizeof(UnkBigBoy) == 0x1F2A4 && sizeof(UnkBigBoy) + sizeof(AddedKeep) <= 0x1F300 && sizeof(ALBUM(0)) == 0x3E0);
     CHECK(addedIndex(KRABBY) == 0 && addedIndex(PONYTA) == 1 && addedIndex(1) == -1 && addedSlot(PONYTA) == 70 && addedSlot(1) == -1);

@@ -27,10 +27,11 @@ typedef struct AddedPokemon {
 
 extern AddedPokemon gAdded[ADDED_COUNT];
 
-void addedLoad(void);    // sys/dma.c: in the main segment
+void addedLoad(s32 reverb); // sys/dma.c: in the main segment
 void addedStart(void);
 
 s32 addedIndex(s32 pokemonID);
 s32 addedSlot(s32 pokemonID);
+s32 addedPhotoSlot(s32 pokemonID);
 
 #endif

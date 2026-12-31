@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "more_funcs/more_funcs.h"
+#include "added/album.h"
 
 typedef struct PhotoModel { // a row of D_800ADBEC
     /* 0x00 */ u32 pokemonID;
@@ -33,10 +34,6 @@ typedef struct PhotoClips { // a row of D_800AD4B8
 #define LAST_PHOTO_ID MOUND_ID
 #define MAX_ADDED_ROWS 16   // clip and model rows of the added Pokemon
 
-// The album has nine of its ten pages. The last page's six places hold the added Pokemon's report photos, eleven a place
-// (save.c); to the original game such a place is an empty one.
-#define ALBUM_ALL 60
-#define ALBUM_PLACES 54
 
 // The report's photo of an added Pokemon: the camera, the Pokemon itself and one more; not the items and the smoke
 typedef struct AddedKeep {

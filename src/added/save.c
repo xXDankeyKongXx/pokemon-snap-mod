@@ -15,7 +15,7 @@ typedef struct AddedPlace { // an album place
 } AddedPlace; // size = 0x3D0, a place has 0x3E0
 
 extern UnkBigBoy* D_800C21B0_5F050;
-s32 func_8009BB4C(s32 pkmnID);
+extern s8 D_800AE4E4[]; // one for each species: its place, or -1
 s32 func_800BF178_5C018(void);
 
 static PhotoData sPhotos[ADDED_COUNT] = { { 0 } }; // every page can be up at once, in the gallery
@@ -35,6 +35,34 @@ s32 addedSlot(s32 pokemonID) {
     s32 i = addedIndex(pokemonID);
 
     return i < 0 ? -1 : PHOTO_SLOTS + i;
+}
+
+// The report's place of a species, or of a special object: the game's own func_8009BB4C (app_render/47380.c) and ours
+s32 addedPhotoSlot(s32 pokemonID) {
+    if (pokemonID == PokemonID_603) {
+        pokemonID = PokemonID_SHELLDER;
+    }
+    if (addedSlot(pokemonID) >= 0) {
+        return addedSlot(pokemonID);
+    }
+    if (pokemonID > 0 && pokemonID <= POKEDEX_MAX) {
+        return D_800AE4E4[pokemonID - 1];
+    }
+    switch (pokemonID) { // after the last species' slot, 62
+        case PokemonID_1004:
+            return 63;
+        case PokemonID_1010:
+            return 64;
+        case PokemonID_KOFFING_SMOKE:
+            return 65;
+        case PokemonID_1022:
+            return 66;
+        case PokemonID_1018:
+            return 67;
+        case PokemonID_1035:
+            return 68;
+    }
+    return -1;
 }
 
 static AddedPlace* placeOf(s32 i) {
@@ -96,7 +124,7 @@ s32 addedLoadSave(void) {
 
 // The report's photo of a species: NULL if it has no page, unk_04 is -1 if the page is empty
 PhotoData* photoSlot(s32 pokemonID) {
-    s32 slot = func_8009BB4C(pokemonID);
+    s32 slot = addedPhotoSlot(pokemonID);
     s32 i = slot - PHOTO_SLOTS;
     s32* word;
 
@@ -179,7 +207,7 @@ void addedForgetAll(void) {
 }
 
 void photoSetScore(s32 pokemonID, s32 score) {
-    s32 slot = func_8009BB4C(pokemonID);
+    s32 slot = addedPhotoSlot(pokemonID);
 
     if (slot >= PHOTO_SLOTS) {
         if (isKept(slot - PHOTO_SLOTS)) {
@@ -192,7 +220,7 @@ void photoSetScore(s32 pokemonID, s32 score) {
 }
 
 s32 photoScore(s32 pokemonID) {
-    s32 slot = func_8009BB4C(pokemonID);
+    s32 slot = addedPhotoSlot(pokemonID);
 
     if (slot >= PHOTO_SLOTS) {
         return isKept(slot - PHOTO_SLOTS) ? keepOf(slot - PHOTO_SLOTS)->score : 0;

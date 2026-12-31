@@ -327,36 +327,16 @@ char* getPokemonName(s32 pkmnID) {
     }
 }
 
+// where that function's jump table was
+const u32 addedPad_jumps[32] = { 0 };
+
 s32 func_8009BB4C(s32 pkmnID) {
-    if (pkmnID == PokemonID_603) {
-        pkmnID = PokemonID_SHELLDER;
-    }
-    if (addedSlot(pkmnID) >= 0) {
-        return addedSlot(pkmnID);
-    }
-    if (pkmnID > 0 && pkmnID <= POKEDEX_MAX) {
-        return D_800AE4E4[pkmnID - 1];
-    }
-    switch (pkmnID) { // after the last species' slot, 62
-        case PokemonID_1004:
-            return 63;
-        case PokemonID_1010:
-            return 64;
-        case PokemonID_KOFFING_SMOKE:
-            return 65;
-        case PokemonID_1022:
-            return 66;
-        case PokemonID_1018:
-            return 67;
-        case PokemonID_1035:
-            return 68;
-    }
-    return -1;
+    return addedPhotoSlot(pkmnID);
 }
 
 GLOBAL_ASM(
 glabel addedPad_func_8009BBF4
-    .space 8
+    .space 136
 )
 
 s32 func_8009BBF4(void) {
@@ -453,7 +433,7 @@ f32 func_8009BDDC(s16 pokemonID, s8 arg1) {
 
 GLOBAL_ASM(
 glabel addedPad_func_8009BF48
-    .space 16
+    .space 264
 )
 
 s32 func_8009BF48(PokemonPhotoData* arg0, GObj* arg1) {

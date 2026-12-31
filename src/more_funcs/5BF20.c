@@ -207,7 +207,7 @@ void func_800BF690_5C530(s32 arg0, PhotoData* arg1) {
 
 GLOBAL_ASM(
 glabel addedPad_func_800BF710_5C5B0
-    .space 8
+    .space 96
 )
 
 PhotoData* func_800BF710_5C5B0(s32 arg0) {
@@ -230,7 +230,7 @@ void func_800BF780_5C620(s32 arg0) {
 
 GLOBAL_ASM(
 glabel addedPad_func_800BF7D4_5C674
-    .space 8
+    .space 52
 )
 
 void func_800BF7D4_5C674(s32 arg0, s32 arg1) {

@@ -328,8 +328,8 @@ static void addedNoPak(void) {
     }
 }
 
-void addedLoad(void) {
-    auSetReverbType(AL_FX_CUSTOM);
+void addedLoad(s32 reverb) {
+    auSetReverbType(reverb);
     if (osMemSize < 0x800000) {
         addedNoPak();
     }
@@ -345,5 +345,5 @@ glabel addedNoPak1
 glabel addedNoPak2
     .word 0x50524F4A, 0x45435436, 0x343A204D, 0x454D4F52, 0x59205349, 0x5A452038, 0x204D4200, 0
 glabel addedPad_dma
-    .space 1000
+    .space 904
 )

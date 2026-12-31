@@ -8,7 +8,6 @@
 // gallops with it, side by side, waiting when the Rapidash is stopped and catching up when it was stopped itself.
 
 #define NUM_PONYTAS 2
-#define BESIDE 170.0f      // to the side of the Rapidash's path
 #define PATH_SPEED 0.15f   // the Rapidash's own (rapidash_MoveRunAlongPath)
 #define GALLOP_SPEED 0.86f // of the clip's: a stride is 253 units at its size, the path about 13.6 a tick
 
@@ -22,6 +21,7 @@ extern InterpData volcano_rapidash_path1;
 extern InterpData volcano_rapidash_path2;
 
 void func_80361FBC_5023CC(Vec3f* pos, InterpData* path, f32 param);
+f32 Pokemon_GetGroundAt(f32 x, f32 z);
 
 void ponytaStart(GObj* obj);
 void ponytaWait(GObj* obj);
@@ -31,6 +31,8 @@ void ponytaFollow(GObj* obj);
 void ponytaHurt(GObj* obj);
 void ponytaRear(GObj* obj);
 
+// How far to the side of the Rapidash's path: where there are no rocks to climb (tools/mod/test_ponyta_path.py)
+static f32 sBeside[NUM_PONYTAS] = { -120.0f, 120.0f };
 static u8 sHolding[NUM_PONYTAS] = { false, false }; // standing by, its Rapidash was stopped
 
 static AnimationHeader sIdleAnim = { 0.6f, PONYTA_FRAMES_IDLE, ponyta_idle, NULL, NULL };
@@ -84,8 +86,8 @@ static void standBeside(GObj* obj, f32 param, Vec3f* was) {
         yaw += TAU;
     }
     func_80361FBC_5023CC(&at, pokemon->path, param);
-    at.x = at.x * 100.0f + cosf(yaw) * BESIDE;
-    at.z = at.z * 100.0f - sinf(yaw) * BESIDE;
+    at.x = at.x * 100.0f + cosf(yaw) * sBeside[pokemon->behavior];
+    at.z = at.z * 100.0f - sinf(yaw) * sBeside[pokemon->behavior];
     transform->pos.v.x += at.x - was->x;
     transform->pos.v.z += at.z - was->z;
     transform->pos.v.y = Pokemon_GetGroundAt(transform->pos.v.x, transform->pos.v.z);

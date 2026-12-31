@@ -43,3 +43,13 @@ Not checked: his apple/eating pose score, a second Pester Ball's pose score, rea
 Ruling: full call when he digs out; one "Krabby!" when he raises his claws or is hit; the same, lower, when knocked out by a Pester Ball - cost if wrong: one line each in krabby.c.
 Ruling: the clip is evened out in loudness to sit with the other cries - cost if wrong: LEVEL in krabby_voice.py.
 Checked by correlating a recording of the game with the clip: 0.60 and 0.81 with the voice, at most 0.09 without. Not listened to by a person; not on Project64.
+2026-12-31 Ponyta + room for more: added Pokemon live in one block at 0x80400000 (Expansion Pak), loaded once at boot by addedLoad (src/sys/dma.c, in the room of a dead unpacker). Cartridge 32 MB. 0 original symbols moved.
+Ruling: without the Expansion Pak a message screen stops the game - cost if wrong: the mod can't run on 4 MB. THE SCREEN HAS NOT BEEN SEEN: mupen64plus ignored Core[DisableExtraMem]=1 here.
+Ruling: added species' report photos take the album's last page (11 a place; Krabby stays at 0x1F2A4), so the album holds 54, not 60 - cost if wrong: a new save layout.
+Ruling: check_moves.py ignores func_80003530, which nothing calls and whose room addedLoad has - cost if wrong: a crash in whatever calls it.
+Ruling: Ponyta runs 120 units left of its Rapidash on path 1 and 120 right on path 2 (tools/test_ponyta_path.py, limit 80 units above the Rapidash's ground) - cost if wrong: two numbers, sBeside in ponyta.c.
+Ruling: Ponyta scale 2.3, drawn with fog, two of them, never faints, ignores the flute - cost if wrong: a line each in ponyta.c.
+Fixed: green patches on Ponyta (seam vertices loaded with lighting off); emit.py leaves lighting on. Test in test_convert.py.
+Fixed: Camera Check offered 60 album places; now ALBUM_PLACES. Built, NOT yet seen in the emulator.
+Seen in the emulator (Volcano test ROM): both Ponytas gallop beside their Rapidash; apples stop the pair and Ponyta waits; Pester Balls burst among them (a direct hit on Ponyta and its hurt/rear clips NOT confirmed); camera check names PONYTA; Oak scores it (220 for a distant one); report 2 kinds, 1270 points.
+Learned: throws do nothing unless unlock.py has been run on the test ROM; photo screens are black or garbled without EMU_GFX/EMU_RSP (accurate plugins).

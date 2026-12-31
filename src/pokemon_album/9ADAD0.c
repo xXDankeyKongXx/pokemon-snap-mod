@@ -1,5 +1,5 @@
 #include "common.h"
-#include "added/photos.h"
+#include "added/album.h"
 
 #include "more_funcs/more_funcs.h"
 #include "pokemon_album.h"

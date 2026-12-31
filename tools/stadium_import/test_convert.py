@@ -174,6 +174,27 @@ class Written(unittest.TestCase):
                     at += 1
             self.assertEqual(at, len(words))
 
+    def test_every_vertex_of_a_lit_face_was_loaded_with_the_lights_on(self):
+        import re, emit
+        text = emit.model_c(C.convert(S.load(77)), 'ponyta')
+        lights = {i: 'gsSPClearGeometryMode(G_LIGHTING' not in line for i, line in
+                  re.findall(r'#define PONYTA_USE_TEX_(\d+) (.*)', text)}
+        self.assertIn('PONYTA_USE_TEX_1,', text)
+        on, lit, cache, faces = True, True, {}, 0           # its normals would be taken for its colour: green patches
+        for op in re.findall(r'(?:PONYTA_USE_TEX_\d+,|gsSPVertex\(.*\)|gsSP[12]Triangles?\(.*\)),?', text):
+            if op.startswith('PONYTA'):
+                tex = re.search(r'\d+', op)[0]
+                on, lit = lights[tex], tex != '1'
+            elif op.startswith('gsSPVertex'):
+                n, at = map(int, re.search(r', (\d+), (\d+)\)', op).groups())
+                cache.update({at + i: on for i in range(n)})
+            elif lit:
+                v = list(map(int, re.findall(r'\d+', op.split('(')[1])))
+                for i in v[:3] + v[4:7]:
+                    self.assertTrue(cache[i], op)
+                faces += 1
+        self.assertGreater(faces, 50)
+
 
 if __name__ == '__main__':
     unittest.main()

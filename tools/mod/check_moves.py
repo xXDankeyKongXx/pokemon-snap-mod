@@ -21,9 +21,13 @@ def symbols(path):
     return out
 
 
+GONE = {'func_80003530'}       # never called: addedLoad has its room (src/sys/dma.c)
+
+
 def moved(original, new, may_move):
     a, b = symbols(original), symbols(new)
-    return [(k, v, b.get(k)) for k, v in a.items() if b.get(k) != v and k[0] not in may_move and k[0] != 'padding']
+    return [(k, v, b.get(k)) for k, v in a.items() if b.get(k) != v and k[0] not in may_move and k[0] != 'padding'
+            and k[1] not in GONE]
 
 
 if __name__ == '__main__':
