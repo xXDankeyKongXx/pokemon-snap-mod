@@ -14,6 +14,7 @@
 #define PACE(advance, frames, speed) ((advance) * CUBONE_SCALE * 0.1f / (frames) * (speed)) // units a tick
 #define WALK_PACE PACE(CUBONE_WALK_ADVANCE, CUBONE_FRAMES_WALK, WALK_SPEED)
 #define RUN_PACE PACE(CUBONE_RUN_ADVANCE, CUBONE_FRAMES_RUN, RUN_SPEED)
+#define CALL_TICK(cubone) (20 + 25 * (cubone)) // of a juggle: not both at once
 #define LEAP_TICKS 17
 #define LEAP_HEIGHT 60.0f
 
@@ -246,6 +247,8 @@ POKEMON_FUNC(cuboneComeOver)
 }
 
 POKEMON_FUNC(cuboneWatch)
+    s32 ticks = 0;
+
     Pokemon_ForceAnimation(obj, randRange(2) == 0 ? &sJuggleAnim : &sIdleAnim); // also twice the same
     Pokemon_StartPathProc(obj, cuboneFaceVileplume);
     pokemon->transitionGraph = sAbout;
@@ -254,6 +257,9 @@ POKEMON_FUNC(cuboneWatch)
             Pokemon_SetState(obj, cuboneWalk);
         }
         pose(obj, itDances());
+        if (pokemon->animHeader == &sJuggleAnim && ++ticks == CALL_TICK(pokemon->behavior)) {
+            say(obj, pokemon->behavior == 0 ? PITCH_MOD_0 : PITCH_MOD_1);
+        }
         Pokemon_RunInteractions(obj);
         ohWait(1);
     }

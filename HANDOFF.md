@@ -16,6 +16,7 @@ voices from the anime. The ROM has to run in Project64.
 | **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
 | **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture while one juggles its bone: 1000. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
+| Since ROM 7, not in one yet | Cubone call out while they juggle. |
 
 All 11 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 

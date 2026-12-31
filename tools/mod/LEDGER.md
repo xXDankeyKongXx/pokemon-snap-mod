@@ -66,3 +66,4 @@ Learned: a sound's volume counts squared (half: -12 dB), and the hearing range c
 Learned: Vileplume asleep is not a Pokemon to the camera; so in the original game.
 Asked for: the bonus only while they juggle the bone. Now the Cubone itself has to juggle if it is the subject; with Vileplume as the subject, any Cubone in sight.
 Asked for: Oak says Cubone is performing with Vileplume. His own "Wow! Isn't this" does not fit it, so this picture has a sentence of its own (addedSpecialWow/What, src/added/photos.c), then "Their performance has a value of 1000pts!".
+Asked for: they call out while they juggle. Once a juggle each (CALL_TICK, cubone.c), so about every 3 s; in no numbered test ROM yet - cost if wrong: too much chatter.
