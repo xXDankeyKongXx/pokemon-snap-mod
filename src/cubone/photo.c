@@ -27,7 +27,8 @@ static PhotoClip sClips[] = {
 PhotoClips cubonePhotoRows[] = { { PokemonID_CUBONE, sClips, COUNT(sClips) } };
 PhotoModel cuboneModelRows[] = { { PokemonID_CUBONE, CUBONE_SCALE, cubone_model, NULL, renderModelTypeIFogged } };
 
-// A Cubone watching Vileplume dance, both to be seen: a special picture, whichever of them Oak takes for its subject
+// A Cubone juggling its bone while Vileplume dances, both to be seen: a special picture, whichever of them Oak takes for its
+// subject. If that is a Cubone, it is the one that has to juggle.
 #define DANCE_BONUS 1000 // Surfing Pikachu's; doubled by good framing, as every special
 #define SEEN 12          // of the score's 64x48 pixels: what it asks of a subject
 
@@ -37,7 +38,7 @@ extern u16 score_PokemonCount;
 extern s32 score_PixelCountUnobstructed[12];
 
 void cuboneScore(struct ScoreData* score) {
-    s32 watching = false;
+    s32 juggling = false;
     s32 dancing = false;
     PokemonPhotoData* one;
     s32 i;
@@ -51,14 +52,17 @@ void cuboneScore(struct ScoreData* score) {
         }
         one = &score_CurrentPhoto->pokemons[photo_PokemonIndexes[i]];
         if (one->pokemonID == PokemonID_CUBONE && one->specialID == SPECIAL_CUBONE) { // only while it dances (cubone.c)
-            watching = true;
+            juggling = true;
         } else if (one->pokemonID == PokemonID_VILEPLUME) {
             dancing = true;
         }
     }
+    if (score->pokemonInFocus == PokemonID_CUBONE) {
+        juggling = score->specialID == SPECIAL_CUBONE;
+    }
     score->specialID = 0; // neither has another; the game's own table gives 0 for ours
     score->specialBonus = 0;
-    if (watching && dancing) {
+    if (juggling && dancing) {
         score->specialID = SPECIAL_CUBONE;
         score->specialBonus = DANCE_BONUS;
         score->totalScore += score->isWellFramed ? 2 * DANCE_BONUS : DANCE_BONUS;

@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `main`. Cubone is finished; its test ROM is number 5.
+31 December 2026, branch `main`. Cubone is finished; its test ROM is number 6.
 
 ## The goal
 
@@ -14,8 +14,8 @@ voices from the anime. The ROM has to run in Project64.
 | **Krabby**, Beach | Done. Played again from the new memory block: heap, direct hit, eating, photo, report, save. |
 | **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 16 MB so far. |
 | **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
-| **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture: 1000. |
-| Test ROM 5, everything open | Cubone, and a quieter Ponyta. |
+| **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture while one juggles its bone: 1000. |
+| Test ROM 6, everything open | As 5, but the bonus only while Cubone juggles. |
 
 All 11 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
@@ -29,8 +29,8 @@ the accurate plugins). The saves used were partly made with `tools/mod/save.py`.
 
 Cubone: the flute kept playing, and stopped while they run in (they arrive and walk about all the same); a flute too short for
 Vileplume, and from the far side of the hill (they stay hidden); apple; Pester Ball near (stumbles) and direct (faints);
-photos of the dance with Cubone and with Vileplume as the subject (Special 1000, doubled in the middle of the frame), and of
-a Cubone walking about (none); the report; its cry in a recording; 624 KB free late in the River.
+photos of the dance with Cubone and with Vileplume as the subject (Special 1000 while it juggles, doubled in the middle
+of the frame; none while it only stands and watches), and of a Cubone walking about (none); the report; its cry in a recording; 624 KB free late in the River.
 
 The review found, and these are fixed: old entries left in the report's and gallery's lists after starting a new game (a
 crash; fixed but not replayed), hidden album photos lost with room free, the neigh cut off, Krabby's eating pose impossible

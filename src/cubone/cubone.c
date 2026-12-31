@@ -133,11 +133,11 @@ static s32 somethingToWatch(void) {
     return other != NULL && (itDances() || Pokemon_HearsPokeFlute(other));
 }
 
-// For a photo: watching the dance is a special picture (cuboneScore), and fine from behind
+// For a photo: juggling its bone to the dance is a special picture (cuboneScore). Watching is fine from behind
 static void pose(GObj* obj, s32 watching) {
     Pokemon* pokemon = GET_POKEMON(obj);
 
-    pokemon->specialPoseID = watching ? SPECIAL_CUBONE : 0;
+    pokemon->specialPoseID = watching && pokemon->animHeader == &sJuggleAnim ? SPECIAL_CUBONE : 0;
     pokemon->poseID = watching && pokemon->animHeader == &sIdleAnim ? 34 : 0; // "It sure is happy!"
 }
 

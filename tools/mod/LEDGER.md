@@ -64,3 +64,4 @@ Ruling: a watching Cubone's pose scores 800 or 1400 from any side: its best plac
 Ruling: a special picture of Cubone keeps Vileplume in the report's photo, not the other Cubone (room for two) - cost if wrong: the same-Pokemon bonus is missing when Oak compares it later.
 Learned: a sound's volume counts squared (half: -12 dB), and the hearing range changes the loudness at any distance. Ponyta: volume 110 to 70, range 30 to 22. Measure with a recording (EMU_AUDIO_DELAY=20).
 Learned: Vileplume asleep is not a Pokemon to the camera; so in the original game.
+Asked for: the bonus only while they juggle the bone. Now the Cubone itself has to juggle if it is the subject; with Vileplume as the subject, any Cubone in sight.
