@@ -73,6 +73,9 @@ extern PhotoData* addedGalleryList[];
 #define NUM_SPECIALS 14
 struct ScoreData;
 void addedScoreDone(struct ScoreData* score);
+struct UIElement;
+void addedSpecialWow(struct UIElement* text, s32 specialID, char* wow);
+void addedSpecialWhat(struct UIElement* text, s32 specialID, char* end);
 extern char* addedSpecialNames[NUM_SPECIALS];
 
 #endif

@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `main`. Cubone is finished; its test ROM is number 6.
+31 December 2026, branch `main`. Cubone is finished; its test ROM is number 7.
 
 ## The goal
 
@@ -15,7 +15,7 @@ voices from the anime. The ROM has to run in Project64.
 | **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 16 MB so far. |
 | **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
 | **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture while one juggles its bone: 1000. |
-| Test ROM 6, everything open | As 5, but the bonus only while Cubone juggles. |
+| Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
 
 All 11 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 

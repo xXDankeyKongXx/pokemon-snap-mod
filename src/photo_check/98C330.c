@@ -936,12 +936,9 @@ s32 func_801DE204_98DC74(Photo* photo) {
     if (photo->specialID != 0) {
         UIText_SetShadowOffset(1);
         UIText_SetSpacing(-1, 3);
-        UIElement_PrintText(D_802290DC_9D8B4C, "\\CWow! Isn't this \n");
-        UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 0, 255);
+        addedSpecialWow(D_802290DC_9D8B4C, photo->specialID, "\\CWow! Isn't this \n");
         auPlaySoundWithParams(0x60, 0x7FFF, 0x40, 0.7f, 0xA);
-        UIElement_PrintText(D_802290DC_9D8B4C, addedSpecialNames[photo->specialID]);
-        UIElement_SetColor(D_802290DC_9D8B4C, UI_FOREGROUND, 255, 255, 255, 255);
-        UIElement_PrintText(D_802290DC_9D8B4C, "!?!");
+        addedSpecialWhat(D_802290DC_9D8B4C, photo->specialID, "!?!");
         if (!D_801F3E34_9A38A4 && func_801DD05C_98CACC(D_802290DC_9D8B4C, 1) == B_BUTTON) {
             D_801F3E34_9A38A4 = true;
         }
@@ -1831,6 +1828,11 @@ s32 func_801DE204_98DC74(Photo* photo) {
     D_801F3E34_9A38A4 = false;
     return sp1EC;
 }
+
+GLOBAL_ASM(
+glabel addedPad_func_801E1FA8_991A18
+    .space 96
+)
 
 s32 func_801E1FA8_991A18(Photo* arg0, s32 arg1, s32 arg2) {
     SObj* sp5C;

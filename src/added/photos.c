@@ -3,6 +3,7 @@
 #include "added/added.h"
 #include "cubone/cubone.h"
 #include "photo_check/photo_check.h"
+#include "window/window.h"
 
 #define MODEL_ROWS 83 // D_800ADBEC's, without the 0 that ends it
 
@@ -54,8 +55,22 @@ char* addedSpecialNames[NUM_SPECIALS] = {
     "The Rare Pokεmon MEW",
     "Fighting MAGMAR",
     "JIGGLYPUFF TRIO on Stage",
-    "CUBONE watching a dance",
+    "Their performance",
 };
+
+// What Oak says to a special picture, before and after its sound (photo_check): his "Wow! Isn't this ...!?!" or a sentence of its own
+void addedSpecialWow(UIElement* text, s32 specialID, char* wow) {
+    UIElement_PrintText(text, specialID == SPECIAL_CUBONE ? "\\CWow! " : wow);
+}
+
+void addedSpecialWhat(UIElement* text, s32 specialID, char* end) {
+    s32 ours = specialID == SPECIAL_CUBONE;
+
+    UIElement_SetColor(text, UI_FOREGROUND, 255, 255, 0, 255);
+    UIElement_PrintText(text, ours ? "CUBONE is performing\nwith VILEPLUME" : addedSpecialNames[specialID]);
+    UIElement_SetColor(text, UI_FOREGROUND, 255, 255, 255, 255);
+    UIElement_PrintText(text, ours ? "!" : end);
+}
 
 // The end of every photo's scoring (app_render/score.c)
 void addedScoreDone(struct ScoreData* score) {

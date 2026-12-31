@@ -65,3 +65,4 @@ Ruling: a special picture of Cubone keeps Vileplume in the report's photo, not t
 Learned: a sound's volume counts squared (half: -12 dB), and the hearing range changes the loudness at any distance. Ponyta: volume 110 to 70, range 30 to 22. Measure with a recording (EMU_AUDIO_DELAY=20).
 Learned: Vileplume asleep is not a Pokemon to the camera; so in the original game.
 Asked for: the bonus only while they juggle the bone. Now the Cubone itself has to juggle if it is the subject; with Vileplume as the subject, any Cubone in sight.
+Asked for: Oak says Cubone is performing with Vileplume. His own "Wow! Isn't this" does not fit it, so this picture has a sentence of its own (addedSpecialWow/What, src/added/photos.c), then "Their performance has a value of 1000pts!".
