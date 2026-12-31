@@ -3,8 +3,9 @@
 
 #include "common.h"
 
-// The added Pokemon's voices from the anime, in the game's silent sounds (396 to 399 all point to one record of silence). A
-// course sets up its own ones as it opens, so those of different courses share a number.
+// The added Pokemon's voices (Abra's from Hey You, Pikachu!, the others' from the anime), in the game's silent sounds (396 to
+// 399 all point to one record of silence). A course sets up its own ones as it opens, so those of different courses share a
+// number.
 #define PONYTA_NEIGH 396 // its whole call
 #define CUBONE_CALL 397  // "Cubone!"
 #define ABRA_CALL 396    // "Abra!", in the Tunnel

@@ -70,5 +70,6 @@ Asked for: they call out while they juggle. Once a juggle each (CALL_TICK, cubon
 2026-12-31 Abra. Asked for: in the "Cave", it teleports in beside Pikachu when a Pester Ball is thrown at Pikachu after it summons Zapdos, inspects it, then hovers around. Zapdos and its Pikachu are only in the Tunnel, so it is there - cost if wrong: ask.
 Ruling: only a ball that strikes Pikachu calls it, not one that lands near, nor an apple - cost if wrong: pesteredAfterZapdos in abra.c.
 Ruling: struck by a ball or apple itself, it tumbles or faints and then teleports to another place near Pikachu - cost if wrong: abraFlinch, abraFaint.
-Ruling: the anime's voice, like the others; Hey You, Pikachu! has one too (clip 135) - cost if wrong: one clip.
+Asked for: Abra's voice from Hey You, Pikachu! (clip 135), not the anime's. Volume 105, which makes it as loud as the anime clip was at 120.
 Ruling: voices are put in for each course, as the four free sound numbers are used up; Abra shares 396 with Ponyta - cost if wrong: two such Pokemon in one course would say the same.
+Fixed: Abra's cry as it arrives and after its look was cut off by the next clip (sound category 0; now 1). The recordings before had only its cry when struck. Hearing range 14 to 20, as it hovers 11 to 18 m away - cost if wrong: two numbers in say(), abra.c.

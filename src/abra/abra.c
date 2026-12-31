@@ -66,8 +66,10 @@ static PokemonInitData sData = {
     { ABRA_SCALE, ABRA_SCALE, ABRA_SCALE }, { 0.0f, 125.0f * ABRA_SCALE, 0.0f }, 13.0f, POKEMON_FLAG_4, 0, 0, 0,
 };
 
+void Pokemon_CalcDistanceToPlayer(GObj* obj);
+
 static void say(GObj* obj, u8 pitch) {
-    EnvSound_PlaySoundInt(obj, 0, ABRA_CALL, pitch, 14);
+    EnvSound_PlaySoundInt(obj, 1, ABRA_CALL, pitch, 20); // 1: a new clip stops a sound of 0
 }
 
 static Vec3f* origin(void) {
@@ -264,6 +266,7 @@ static void appear(GObj* obj, Vec3f* at) {
     place(obj);
     GET_TRANSFORM(obj->data.dobj)->rot.v.y = heading(sPikachu.x - sAt.x, sPikachu.z - sAt.z);
     Pokemon_ForceAnimation(obj, &sIdleAnim);
+    Pokemon_CalcDistanceToPlayer(obj); // not kept up while it is hidden: it would be out of earshot
     say(obj, PITCH_MOD_0);
     blink(obj, true);
 }

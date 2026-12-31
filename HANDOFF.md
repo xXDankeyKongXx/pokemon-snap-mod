@@ -5,7 +5,7 @@
 ## The goal
 
 A Pokémon Snap ROM with the 88 Pokémon the original leaves out. Models and most animations come from Pokémon Stadium,
-voices from the anime. The ROM has to run in Project64.
+voices from the anime and Hey You, Pikachu!. The ROM has to run in Project64.
 
 ## Where it stands
 
@@ -62,7 +62,7 @@ need no asking and get no number.
 - **Pokémon Stadium (US) ROM** and the Stadium tools, `tools_pkm/`, which are not public:
   `export STADIUM_TOOLS=<folder>/tools_pkm`.
 - **The voice clips**, from the Modrinth pack `original-anime-cries-for-cobblemon` 1.0.0 (Krabby with volume 0.55; how loud each is played: `src/added/voice.c`). `tools/voice_import/voice.py` turns one into the game's format.
-- Another source of voices: **Hey You, Pikachu! (US)**, one standard sound bank (control 0x84F5F0, samples 0x860C80), 310 clips at
+- **Hey You, Pikachu! (US) ROM**, for Abra's voice: `tools/voice_import/hey_you.py <ROM> 135 abra.wav`, then `voice.py`. It holds one standard sound bank (control 0x84F5F0, samples 0x860C80), 310 clips at
   16 kHz; Pokémon are clips 115 to 247. Missing from Snap and in it: Caterpie, Dodrio, Venusaur, Abra, Oddish, Fearow.
 - `assets/krabby/`, `assets/ponyta/`, `assets/cubone/` and `assets/abra/` are generated from those and git-ignored. Make them with
   `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py` and `abra_files.py` (argument: the output folder), and `voice.py`.
@@ -93,6 +93,8 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
   `ninja.log`.
 - In the test ROM, items work only after `unlock.py`. Photo screens draw only with the accurate plugins (`EMU_GFX`,
   `EMU_RSP`).
+- Starting a clip stops the Pokémon's sounds of category 0. A cry that has to outlast it needs category 1 (Abra's). A hidden
+  Pokémon that appears needs `Pokemon_CalcDistanceToPlayer` before its first sound.
 - The game has only four unused sound numbers (396 to 399), all in use. Pokémon of different courses share them: each course's
   own `addedVoices(PokemonID_X)` puts in its own.
 - Emulator save states work only with the exact ROM that made them.

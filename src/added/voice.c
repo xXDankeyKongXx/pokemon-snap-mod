@@ -40,7 +40,7 @@ static Voice sVoices[] = {
     { PokemonID_KRABBY, KRABBY_CALL, krabby_voice_ROM_START, KRABBY_VOICE_BYTES, KRABBY_VOICE_TIME, 110, &sKrabbyBook },
     { PokemonID_PONYTA, PONYTA_NEIGH, ponyta_voice_ROM_START, PONYTA_VOICE_BYTES, PONYTA_VOICE_TIME, 70, &sPonytaBook },
     { PokemonID_CUBONE, CUBONE_CALL, cubone_voice_ROM_START, CUBONE_VOICE_BYTES, CUBONE_VOICE_TIME, 120, &sCuboneBook },
-    { PokemonID_ABRA, ABRA_CALL, abra_voice_ROM_START, ABRA_VOICE_BYTES, ABRA_VOICE_TIME, 120, &sAbraBook },
+    { PokemonID_ABRA, ABRA_CALL, abra_voice_ROM_START, ABRA_VOICE_BYTES, ABRA_VOICE_TIME, 105, &sAbraBook },
 };
 #define NUM_VOICES (sizeof(sVoices) / sizeof(sVoices[0]))
 
