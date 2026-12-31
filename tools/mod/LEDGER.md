@@ -73,3 +73,10 @@ Ruling: struck by a ball or apple itself, it tumbles or faints and then teleport
 Asked for: Abra's voice from Hey You, Pikachu! (clip 135), not the anime's. Volume 105, which makes it as loud as the anime clip was at 120.
 Ruling: voices are put in for each course, as the four free sound numbers are used up; Abra shares 396 with Ponyta - cost if wrong: two such Pokemon in one course would say the same.
 Fixed: Abra's cry as it arrives and after its look was cut off by the next clip (sound category 0; now 1). The recordings before had only its cry when struck. Hearing range 14 to 20, as it hovers 11 to 18 m away - cost if wrong: two numbers in say(), abra.c.
+2026-12-31 Beedrill. Asked for: Beedrill fly through the Metapod's part of the River as the car goes through it, at a middling speed.
+Ruling: three of them, at 4.5 m a second (the car does 1.3), towards the car and past, then by it again from behind and away - cost if wrong: NUM_BEEDRILL with sPlaces, FLY_SPEED, beedrillWay in beedrill.c.
+Ruling: they start once the car is past the rock that hides them (COME_AT); nothing the player does is needed - cost if wrong: one number.
+Ruling: a ball that strikes one brings it down for a while, a ball near or an apple only knocks it about; the others fly on - cost if wrong: sAbout in beedrill.c.
+Ruling: its voice is the anime's buzz, once every 0.65 s for each, in sound 396; Hey You, Pikachu! has no Beedrill - cost if wrong: the clip and its volume (voice.c).
+Learned: Beedrill's joints in Stadium keep their scale to themselves, which Snap's can't. The converter leaves it out: in the hover the body and abdomen no longer swell and shrink (the abdomen is up to 4 % of its size off); the dodge and the faint match Stadium's.
+Learned: its wings are the first see-through parts converted; they have to be drawn last (_drawn_order in convert.py).

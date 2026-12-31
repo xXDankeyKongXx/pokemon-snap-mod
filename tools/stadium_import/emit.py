@@ -35,6 +35,11 @@ def rgba16(img):
     return ['0x%04X%04X%04X%04X' % tuple(px[i:i + 4]) for i in range(0, len(px), 4)]
 
 
+def ia16(img):
+    px = [int(r) << 8 | int(a) for r, _g, _b, a in img.reshape(-1, 4)]
+    return ['0x%04X%04X%04X%04X' % tuple(px[i:i + 4]) for i in range(0, len(px), 4)]
+
+
 def log2(n):
     assert n & (n - 1) == 0
     return n.bit_length() - 1
@@ -75,8 +80,8 @@ def begin(colour=(255, 255, 255)):
 def load(sym, t):
     h, w = t.image.shape[:2]
     s, u = ['G_TX_WRAP' if x else 'G_TX_CLAMP' for x in t.wrap]
-    return 'gsDPLoadTextureBlock(%s, G_IM_FMT_RGBA, G_IM_SIZ_16b, %d, %d, 0, %s, %s, %d, %d, G_TX_NOLOD, G_TX_NOLOD)' % (
-        sym, w, h, s, u, log2(w), log2(h))
+    return 'gsDPLoadTextureBlock(%s, G_IM_FMT_%s, G_IM_SIZ_16b, %d, %d, 0, %s, %s, %d, %d, G_TX_NOLOD, G_TX_NOLOD)' % (
+        sym, 'IA' if t.clear else 'RGBA', w, h, s, u, log2(w), log2(h))
 
 
 def state(t):
@@ -84,18 +89,21 @@ def state(t):
     if t.fire:  # the lights stay on: they don't show on it, and vertices loaded meanwhile may be the body's
         return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)',
                 'gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2)']
+    if t.clear:
+        return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)',
+                'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_SURF2)']
     return ['gsDPPipeSync()', 'gsSPSetGeometryMode(G_LIGHTING | G_CULL_BACK)',
             'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_OPA_SURF2)']
 
 
 def model_c(m, name):
     o = ['#include "common.h"\n#include "sys/om.h"\n#include "sys/anim.h"\n\n']
-    states = any(t.fire for t in m.textures)
-    if states:
+    states = any(t.fire or t.clear for t in m.textures)
+    if any(t.fire for t in m.textures):
         o.append('extern Gfx %s_fire[];\n' % name)
     for i, t in enumerate(m.textures):
         if not t.fire:
-            o.append('static u64 %s_tex_%d[] = {\n%s};\n' % (name, i, rows(rgba16(t.image), 4)))
+            o.append('static u64 %s_tex_%d[] = {\n%s};\n' % (name, i, rows(ia16(t.image) if t.clear else rgba16(t.image), 4)))
     for i, t in enumerate(m.textures):
         o.append('#define %s_USE_TEX_%d %s%s\n' % (name.upper(), i, ', '.join(state(t)) + ', ' if states else '',
                  'gsSPDisplayList(%s_fire)' % name if t.fire else load('%s_tex_%d' % (name, i), t)))

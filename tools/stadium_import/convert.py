@@ -21,9 +21,9 @@ TURN = 2 * math.pi
 
 class Texture:
     """An image and how it is drawn. fire: cut out by its own alpha, both sides, unshaded, and moving (emit.py leaves its
-    pictures to the Pokemon's code); everything else is lit. wrap: repeats along s, t."""
-    def __init__(self, image, fire=False, wrap=(False, False)):
-        self.image, self.fire, self.wrap = image, fire, wrap
+    pictures to the Pokemon's code); everything else is lit. clear: seen through by its alpha, both sides. wrap: repeats along s, t."""
+    def __init__(self, image, fire=False, wrap=(False, False), clear=False):
+        self.image, self.fire, self.wrap, self.clear = image, fire, wrap, clear
 
 
 class Node:
@@ -120,13 +120,24 @@ class Model:
                 used.add(b)
                 b = s.bones[b].parent
         self.node_of = {}
-        for i, b in enumerate(s.bones):
-            if i not in used:
-                continue
-            assert b.kind == 'joint' and not b.flags & 1, 'only plain joints are handled'
+        # a joint of flag 1 keeps its scale to itself: the same as a plain one without any (_series)
+        clear = {c[0] for t in s.tris for c in t[0] if s.looks[t[1]]['layer'] == 5}
+        for i in self._drawn_order(used, clear):
+            b = s.bones[i]
+            assert b.kind == 'joint', 'only joints are handled'
             depth = self.nodes[self.node_of[b.parent]].depth + 1 if b.parent in self.node_of else 0
             self.node_of[i] = len(self.nodes)
             self.nodes.append(Node(depth, i, list(map(float, b.t)), radians(b.r), list(map(float, b.s)), b.chan))
+
+    def _drawn_order(self, used, last):
+        """Parents before children, as they are; but whatever carries one of the see-through joints (last) after the rest."""
+        kids = {}
+        for i in sorted(used):
+            kids.setdefault(self.s.bones[i].parent, []).append(i)
+        carries = lambda i: i in last or any(map(carries, kids.get(i, ())))
+        walk = lambda i: [i] + [x for k in sorted(kids.get(i, ()), key=lambda k: (carries(k), k)) for x in walk(k)]
+        tops = [i for i in sorted(used) if self.s.bones[i].parent not in used]
+        return [x for t in tops for x in walk(t)]
 
     def _textures(self):
         s, self.tex_of = self.s, {}
@@ -135,8 +146,8 @@ class Model:
             if img is None:                         # one colour: a small picture of it
                 img, tile = np.full((4, 4, 4), (*s.look_colour(k), 255), np.uint8), dict(cms=0, cmt=0)
             new = Texture(stadium_model.mirror_bake(img, tile), s.looks[k]['layer'] == 4,
-                          tuple(not tile[c] & 2 for c in ('cms', 'cmt')))
-            key = lambda t: (t.fire, t.wrap, t.image.shape, t.image.tobytes())
+                          tuple(not tile[c] & 2 for c in ('cms', 'cmt')), s.looks[k]['layer'] == 5)
+            key = lambda t: (t.fire, t.clear, t.wrap, t.image.shape, t.image.tobytes())
             for i, t in enumerate(self.textures):
                 if key(t) == key(new):
                     self.tex_of[k] = i
@@ -201,7 +212,8 @@ class Model:
         if an.loops():
             ch.append(ch[0])
         rot = smooth_angles([node.r] + [radians(c[1]) for c in ch])[1:]
-        return np.array([r + list(c[0]) + list(c[2]) for r, c in zip(rot, ch)], float)
+        alone = self.s.bones[node.bone].flags & 1
+        return np.array([r + list(c[0]) + ([1.0] * 3 if alone else list(c[2])) for r, c in zip(rot, ch)], float)
 
     def _reach(self):
         """How far from each joint anything it carries gets, in the rest pose."""

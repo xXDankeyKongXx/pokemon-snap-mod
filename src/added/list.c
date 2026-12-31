@@ -5,12 +5,14 @@
 #include "ponyta/ponyta.h"
 #include "cubone/cubone.h"
 #include "abra/abra.h"
+#include "beedrill/beedrill.h"
 
 AddedPokemon gAdded[ADDED_COUNT] = {
     { PokemonID_KRABBY, 1, krabbyPhotoRows, 2, krabbyModelRows, 2 },
     { PokemonID_PONYTA, 1, ponytaPhotoRows, 1, ponytaModelRows, 1 },
     { PokemonID_CUBONE, 1, cubonePhotoRows, 1, cuboneModelRows, 1 },
     { PokemonID_ABRA, 1, abraPhotoRows, 1, abraModelRows, 1 },
+    { PokemonID_BEEDRILL, 1, beedrillPhotoRows, 1, beedrillModelRows, 1 },
 };
 
 // Once, at boot (sys/dma.c): the segment is in memory, the game's own tables too

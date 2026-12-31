@@ -1,6 +1,7 @@
 #include "common.h"
 #include "app_level/app_level.h"
 #include "cubone/cubone.h"
+#include "beedrill/beedrill.h"
 #include "added/voice.h"
 #include "added/photos.h"
 #include "assets/cubone/frames.h"
@@ -380,10 +381,11 @@ static GObj* cuboneInit(s32 objID, u16 id, WorldBlock* block, WorldBlock* blockB
 #define RIVER_POKEMON 24
 #define RIVER_BLOCK 2 // Vileplume's
 
-PokemonDef cuboneRiverPokemon[RIVER_POKEMON + 2] = { { 0, NULL, NULL, NULL } };
+PokemonDef cuboneRiverPokemon[RIVER_POKEMON + 3] = { { 0, NULL, NULL, NULL } };
 
 static PokemonDef sOurs[] = {
     { PokemonID_CUBONE, cuboneInit, pokemonChangeBlockOnGround, pokemonRemoveOne },
+    { PokemonID_BEEDRILL, beedrillInit, pokemonChangeBlock, pokemonRemoveOne },
     { 0, NULL, NULL, NULL },
 };
 
@@ -398,10 +400,12 @@ void cubonePokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         }
         cuboneRiverPokemon[RIVER_POKEMON] = sOurs[0];
         cuboneRiverPokemon[RIVER_POKEMON + 1] = sOurs[1];
+        cuboneRiverPokemon[RIVER_POKEMON + 2] = sOurs[2];
     }
     addedVoices(PokemonID_CUBONE);
     addedMakeRoom();
     pokemonAdd(block, blockB, def);
+    beedrillAdd(block, blockB, &cuboneRiverPokemon[RIVER_POKEMON + 1]);
     if (block == NULL || block->index != RIVER_BLOCK) {
         return;
     }
