@@ -6,6 +6,7 @@
 #include "assets/cubone/voice.inc.c"
 #include "assets/abra/voice.inc.c"
 #include "assets/beedrill/voice.inc.c"
+#include "assets/venonat/voice.inc.c"
 
 // The samples stay on the cartridge and are read as they play.
 
@@ -20,6 +21,7 @@ extern u8 ponyta_voice_ROM_START[];
 extern u8 cubone_voice_ROM_START[];
 extern u8 abra_voice_ROM_START[];
 extern u8 beedrill_voice_ROM_START[];
+extern u8 venonat_voice_ROM_START[];
 extern ALInstrument* auSFXPlayer;
 
 static VoiceBook sKrabbyBook = { 2, 4, { KRABBY_VOICE_BOOK } };
@@ -27,6 +29,7 @@ static VoiceBook sPonytaBook = { 2, 4, { PONYTA_VOICE_BOOK } };
 static VoiceBook sCuboneBook = { 2, 4, { CUBONE_VOICE_BOOK } };
 static VoiceBook sAbraBook = { 2, 4, { ABRA_VOICE_BOOK } };
 static VoiceBook sBeedrillBook = { 2, 4, { BEEDRILL_VOICE_BOOK } };
+static VoiceBook sVenonatBook = { 2, 4, { VENONAT_VOICE_BOOK } };
 
 typedef struct Voice {
     s32 pokemonID;
@@ -45,6 +48,7 @@ static Voice sVoices[] = {
     { PokemonID_CUBONE, CUBONE_CALL, cubone_voice_ROM_START, CUBONE_VOICE_BYTES, CUBONE_VOICE_TIME, 120, &sCuboneBook },
     { PokemonID_ABRA, ABRA_CALL, abra_voice_ROM_START, ABRA_VOICE_BYTES, ABRA_VOICE_TIME, 105, &sAbraBook },
     { PokemonID_BEEDRILL, BEEDRILL_BUZZ, beedrill_voice_ROM_START, BEEDRILL_VOICE_BYTES, BEEDRILL_VOICE_TIME, 55, &sBeedrillBook }, // three at once
+    { PokemonID_VENONAT, VENONAT_CALL, venonat_voice_ROM_START, VENONAT_VOICE_BYTES, VENONAT_VOICE_TIME, 85, &sVenonatBook },
 };
 #define NUM_VOICES (sizeof(sVoices) / sizeof(sVoices[0]))
 

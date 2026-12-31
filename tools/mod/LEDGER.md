@@ -80,3 +80,9 @@ Ruling: a ball that strikes one brings it down for a while, a ball near or an ap
 Ruling: its voice is the anime's buzz, once every 0.65 s for each, in sound 396; Hey You, Pikachu! has no Beedrill - cost if wrong: the clip and its volume (voice.c).
 Learned: Beedrill's joints in Stadium keep their scale to themselves, which Snap's can't. The converter leaves it out: in the hover the body and abdomen no longer swell and shrink (the abdomen is up to 4 % of its size off); the dodge and the faint match Stadium's.
 Learned: its wings are the first see-through parts converted; they have to be drawn last (_drawn_order in convert.py).
+Asked for: struck by a Pester Ball, a Beedrill falls into the water. It splashes, sinks and is gone for that ride; over a bank it lies there and takes off again - cost if wrong: sink and beedrillFall in beedrill.c. This replaces the ruling that it takes off again.
+Ruling: a Beedrill's hit ball is 0.75 m instead of 0.53, so that its wings count too, and one that is stumbling can be struck - cost if wrong: one number, sTumbling.
+Asked for: with all three Beedrill hit, a Venonat comes out of the log a hidden Pikachu is in. That is the hollow log near the River's end.
+Ruling: hit means struck by the ball itself, each of the three, in the same ride; a ball near or an apple doesn't count - cost if wrong: sHit in beedrill.c.
+Ruling: it comes out as the car gets within 21 m, by the end the hidden Pikachu runs out of, then hops between four places on the grass and turns somersaults for the car - cost if wrong: COME_WITHIN, sPlaces in venonat.c.
+Fixed: the hit centres of Cubone (1.0 m up, it is 0.85 m tall) and Abra (1.25 m of 1.26) were at the top of them: now at the middle (found with Venonat's, 3 m up). Not struck again in the emulator since.

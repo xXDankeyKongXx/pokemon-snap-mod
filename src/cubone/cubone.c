@@ -2,6 +2,7 @@
 #include "app_level/app_level.h"
 #include "cubone/cubone.h"
 #include "beedrill/beedrill.h"
+#include "venonat/venonat.h"
 #include "added/voice.h"
 #include "added/photos.h"
 #include "assets/cubone/frames.h"
@@ -99,7 +100,7 @@ static PokemonAnimationSetup sSetup = { &sIdleAnim, cuboneHide, 0, { 0 }, NULL, 
 
 static PokemonInitData sData = {
     cubone_model, NULL, renderPokemonModelTypeIFogged, &sSetup,
-    { CUBONE_SCALE, CUBONE_SCALE, CUBONE_SCALE }, { 0.0f, 100.0f * CUBONE_SCALE, 0.0f }, 9.0f, POKEMON_FLAG_4, 0, 0, 0,
+    { CUBONE_SCALE, CUBONE_SCALE, CUBONE_SCALE }, { 0.0f, 42.0f * CUBONE_SCALE, 0.0f }, 9.0f, POKEMON_FLAG_4, 0, 0, 0,
 };
 
 static void say(GObj* obj, u8 pitch) {
@@ -381,11 +382,12 @@ static GObj* cuboneInit(s32 objID, u16 id, WorldBlock* block, WorldBlock* blockB
 #define RIVER_POKEMON 24
 #define RIVER_BLOCK 2 // Vileplume's
 
-PokemonDef cuboneRiverPokemon[RIVER_POKEMON + 3] = { { 0, NULL, NULL, NULL } };
+PokemonDef cuboneRiverPokemon[RIVER_POKEMON + 4] = { { 0, NULL, NULL, NULL } };
 
 static PokemonDef sOurs[] = {
     { PokemonID_CUBONE, cuboneInit, pokemonChangeBlockOnGround, pokemonRemoveOne },
     { PokemonID_BEEDRILL, beedrillInit, pokemonChangeBlock, pokemonRemoveOne },
+    { PokemonID_VENONAT, venonatInit, pokemonChangeBlock, pokemonRemoveOne },
     { 0, NULL, NULL, NULL },
 };
 
@@ -401,11 +403,13 @@ void cubonePokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         cuboneRiverPokemon[RIVER_POKEMON] = sOurs[0];
         cuboneRiverPokemon[RIVER_POKEMON + 1] = sOurs[1];
         cuboneRiverPokemon[RIVER_POKEMON + 2] = sOurs[2];
+        cuboneRiverPokemon[RIVER_POKEMON + 3] = sOurs[3];
     }
     addedVoices(PokemonID_CUBONE);
     addedMakeRoom();
     pokemonAdd(block, blockB, def);
     beedrillAdd(block, blockB, &cuboneRiverPokemon[RIVER_POKEMON + 1]);
+    venonatAdd(block, blockB, &cuboneRiverPokemon[RIVER_POKEMON + 2]);
     if (block == NULL || block->index != RIVER_BLOCK) {
         return;
     }

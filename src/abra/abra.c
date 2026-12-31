@@ -63,7 +63,7 @@ static PokemonAnimationSetup sSetup = { &sIdleAnim, abraHide, 0, { 0 }, NULL, NU
 
 static PokemonInitData sData = {
     abra_model, NULL, renderPokemonModelTypeIFogged, &sSetup,
-    { ABRA_SCALE, ABRA_SCALE, ABRA_SCALE }, { 0.0f, 125.0f * ABRA_SCALE, 0.0f }, 13.0f, POKEMON_FLAG_4, 0, 0, 0,
+    { ABRA_SCALE, ABRA_SCALE, ABRA_SCALE }, { 0.0f, 58.0f * ABRA_SCALE, 0.0f }, 13.0f, POKEMON_FLAG_4, 0, 0, 0,
 };
 
 void Pokemon_CalcDistanceToPlayer(GObj* obj);

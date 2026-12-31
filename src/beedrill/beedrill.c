@@ -14,6 +14,8 @@
 #define FLY_SPEED 0.15f    // metres a tick: 4.5 a second, over three times the car's
 #define BUZZ_TICKS 19      // a buzz is 0.65 s: the next one as it ends
 #define SWAY 0.35f         // metres
+#define SINK 5.0f         // units a tick, once in the water
+#define SUNK 170.0f       // units: nothing of it is left to see
 #define TUMBLE 0.25f       // of its speed, while it is struck
 
 extern UnkEC64Arg3 beedrill_model[];
@@ -24,6 +26,7 @@ extern AnimCmd* beedrill_faint[];
 f32 Pokemon_GetGroundAt(f32 x, f32 z);
 void Pokemon_CalcDistanceToPlayer(GObj* obj);
 void EnvSound_StopSounds(GObj* obj);
+GObj* func_8035E1D4_4FE5E4(GObj* obj); // the splash a Magikarp makes
 
 void beedrillWait(GObj* obj);
 void beedrillFly(GObj* obj);
@@ -66,8 +69,10 @@ static Vec3f sPlaces[NUM_BEEDRILL] = { { 0.0f, 0.15f, 0.0f }, { -1.1f, -0.25f, 1
 static f32 sAlong[NUM_BEEDRILL] = { 0 }; // which stretch of the way, and how far along it
 static f32 sSpeed[NUM_BEEDRILL] = { 0 };
 static f32 sDown[NUM_BEEDRILL] = { 0 }; // 0: at its height; 1: on the ground
+static s32 sHit[NUM_BEEDRILL] = { 0 }; // by a Pester Ball itself, this time round
 static s32 sTicks[NUM_BEEDRILL] = { 0 };
 static f32 sFalls[NUM_BEEDRILL] = { 0 };
+static f32 sSunk[NUM_BEEDRILL] = { 0 }; // units below the water
 
 static InteractionHandler sAbout[] = {
     { POKEMON_CMD_9, beedrillFall, 0.0f, NULL },
@@ -76,11 +81,16 @@ static InteractionHandler sAbout[] = {
     { POKEMON_CMD_58, NULL, 0.0f, NULL },
 };
 
+static InteractionHandler sTumbling[] = {
+    { POKEMON_CMD_9, beedrillFall, 0.0f, NULL },
+    { POKEMON_CMD_58, NULL, 0.0f, NULL },
+};
+
 static PokemonAnimationSetup sSetup = { &sFlyAnim, beedrillWait, 0, { 0 }, NULL, NULL };
 
 static PokemonInitData sData = {
     beedrill_model, NULL, renderPokemonModelTypeIFogged, &sSetup,
-    { BEEDRILL_SCALE, BEEDRILL_SCALE, BEEDRILL_SCALE }, { 0.0f, 0.0f, 0.0f }, 24.0f, POKEMON_FLAG_4, 0, 0, 0,
+    { BEEDRILL_SCALE, BEEDRILL_SCALE, BEEDRILL_SCALE }, { 0.0f, 0.0f, 0.0f }, 34.0f, POKEMON_FLAG_4, 0, 0, 0,
 };
 
 static Vec3f* origin(void) {
@@ -144,6 +154,27 @@ static s32 place(GObj* obj, s32 turns) {
     return true;
 }
 
+static s32 overWater(GObj* obj) {
+    PokemonTransform* transform = GET_TRANSFORM(obj->data.dobj);
+    GroundResult ground;
+
+    return getGroundAt(transform->pos.v.x, transform->pos.v.z, &ground) && ground.surfaceType == SURFACE_TYPE_337FB2;
+}
+
+// Into the water and under
+static void sink(GObj* obj) {
+    PokemonTransform* transform = GET_TRANSFORM(obj->data.dobj);
+    s32 i = GET_POKEMON(obj)->behavior;
+
+    func_8035E1D4_4FE5E4(obj);
+    EnvSound_PlaySound(obj, 1, SOUND_ID_26);
+    while (sSunk[i] < SUNK) {
+        sSunk[i] += SINK;
+        transform->pos.v.y -= SINK;
+        ohWait(1);
+    }
+}
+
 // All its moving about, and its buzzing
 POKEMON_FUNC(beedrillMove)
     s32 i = pokemon->behavior;
@@ -161,15 +192,20 @@ POKEMON_FUNC(beedrillMove)
             sSpeed[i] += (FLY_SPEED * (struck ? TUMBLE : 1.0f) - sSpeed[i]) * 0.1f;
         }
         if (!place(obj, !struck)) {
-            Pokemon_SetState(obj, beedrillGone);
-            pokemon->pathProc = NULL;
-            omEndProcess(NULL);
+            break;
+        }
+        if (sDown[i] >= 1.0f && overWater(obj)) {
+            sink(obj);
+            break;
         }
         if (!struck && (sTicks[i] + 7 * i) % BUZZ_TICKS == 0) {
             EnvSound_PlaySoundInt(obj, 1, BEEDRILL_BUZZ, PITCH_MOD_0, 14);
         }
         ohWait(1);
     }
+    Pokemon_SetState(obj, beedrillGone);
+    pokemon->pathProc = NULL;
+    omEndProcess(NULL);
 }
 
 POKEMON_FUNC(beedrillWait)
@@ -178,6 +214,7 @@ POKEMON_FUNC(beedrillWait)
     Vec3f ahead;
 
     HIDE_POKEMON();
+    sHit[i] = false;
     while (getCurrentWorldBlock()->index != METAPOD_BLOCK ||
            GET_TRANSFORM(gPlayerDObj)->pos.v.x / 100.0f + origin()->x > COME_AT) {
         ohWait(1);
@@ -187,6 +224,7 @@ POKEMON_FUNC(beedrillWait)
     sSpeed[i] = FLY_SPEED;
     sDown[i] = 0.0f;
     sTicks[i] = 0;
+    sSunk[i] = 0.0f;
     onWay(0.0f, &at, &ahead);
     rotation->v.y = atan2f(ahead.x, ahead.z);
     if (rotation->v.y < 0.0f) {
@@ -205,7 +243,7 @@ POKEMON_FUNC(beedrillFly)
     Pokemon_WaitForFlag(obj, 0);
 }
 
-// It has flown off: past the last place, far up the river
+// It has flown off, past the last place, far up the river; or it is under the water
 POKEMON_FUNC(beedrillGone)
     pokemon->transitionGraph = NULL;
     EnvSound_StopSounds(obj);
@@ -217,21 +255,27 @@ POKEMON_FUNC(beedrillGone)
 
 // Struck nearby, or by an apple: knocked about, and on
 POKEMON_FUNC(beedrillTumble)
-    pokemon->transitionGraph = NULL;
+    pokemon->transitionGraph = sTumbling;
     Pokemon_ForceAnimation(obj, &sHurtAnim);
     EnvSound_PlaySoundInt(obj, 1, BEEDRILL_BUZZ, PITCH_MOD_1, 14);
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     Pokemon_SetState(obj, beedrillFly);
 }
 
-// Struck itself: down it goes; after a while it is up and off after the others
+// Struck itself: down it goes, into the water (beedrillMove). Over a bank it lies there, and after a while is up and off again
 POKEMON_FUNC(beedrillFall)
     pokemon->transitionGraph = NULL;
+    sHit[pokemon->behavior] = true;
     Pokemon_ForceAnimation(obj, &sFaintAnim);
     EnvSound_PlaySoundInt(obj, 1, BEEDRILL_BUZZ, PITCH_MOD_4, 14);
     Pokemon_WaitForFlag(obj, POKEMON_PROCESS_FLAG_ANIMATION_ENDED);
     ohWait(45);
     Pokemon_SetState(obj, beedrillFly);
+}
+
+// For Venonat, which comes out then
+s32 beedrillAllHit(void) {
+    return sHit[0] && sHit[1] && sHit[2];
 }
 
 GObj* beedrillInit(s32 objID, u16 id, WorldBlock* block, WorldBlock* blockB, ObjectSpawn* spawn) {

@@ -10,6 +10,7 @@
 #define CUBONE_CALL 397  // "Cubone!"
 #define ABRA_CALL 396    // "Abra!", in the Tunnel
 #define BEEDRILL_BUZZ 396 // its wings, in the River with Cubone
+#define VENONAT_CALL 398 // in the River too
 #define KRABBY_WORD 398  // "Krabby!"
 #define KRABBY_CALL 399  // the whole clip
 

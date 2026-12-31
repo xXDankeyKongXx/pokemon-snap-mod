@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-31 December 2026, branch `main`. Cubone is finished (test ROM 7); Abra and Beedrill are finished, in no numbered test ROM yet.
+31 December 2026, branch `main`. Cubone is finished (test ROM 7); Abra, Beedrill and Venonat are finished, in no numbered test ROM yet.
 
 ## The goal
 
@@ -12,15 +12,16 @@ voices from the anime and Hey You, Pikachu!. The ROM has to run in Project64.
 | | State |
 |---|---|
 | **Krabby**, Beach | Done. Played again from the new memory block: heap, direct hit, eating, photo, report, save. |
-| **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 16 MB so far. |
+| **Room for more** (Expansion Pak memory, save space) | Built. No address of the original game moved. The ROM is 32 MB since Venonat (16 before): it is filled up to the next size a cartridge has. |
 | **Ponyta**, Volcano | Done: runs, rears, stumbles, neighs, is photographed, scored, reported and saved. |
 | **Cubone**, River | Done: two come over the hill behind Vileplume when the flute reaches it, watch, then walk about. Special picture while one juggles its bone: 1000. |
 | **Abra**, Tunnel | Done: comes in beside Pikachu when a Pester Ball strikes it once Zapdos is out, looks it over from three sides, then hovers about. |
-| **Beedrill**, River | Done: three fly through under the Metapod as the car gets there, towards it and past, then by it again from behind and away. |
+| **Beedrill**, River | Done: three fly through under the Metapod as the car gets there, towards it and past, then by it again from behind and away. Struck by a Pester Ball, one falls into the water and is gone. |
+| **Venonat**, River | Done: with all three Beedrill struck, it comes out of the hollow log Pikachu hides in, near the end, and hops and somersaults before it. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
-| Since ROM 7, not in one yet | Cubone call out while they juggle; Abra; Beedrill. |
+| Since ROM 7, not in one yet | Cubone call out while they juggle; Abra; Beedrill; Venonat. |
 
-All 13 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
+All 15 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
 ## Seen in the emulator
 
@@ -40,9 +41,13 @@ it; the three looks; hovering round Pikachu until the car has gone; Pester Ball 
 (faints, then teleports); photos, Oak's score, the album page (Course: Tunnel); its cry in a recording; 686 KB free. Each
 course has its own voices in the sound list.
 
-Beedrill: both passes from a ride out of the boot; Pester Ball near and direct (falls, lies there, takes off again) and apple, the
+Beedrill: both passes from a ride out of the boot; Pester Ball near and direct (falls into the water, a splash, gone) and apple, the
 swarm put at the ball's height in a save state to be hit; photo, "NEW", Oak's score; its buzz on both passes in a recording;
 dashing through; Retry (they come again); the ride to the end; 585 KB free while they fly.
+
+Venonat: comes out after three real hits in one ride (the swarm put at the ball's height, one behind the other), stays in with only two; hops, somersault; Pester
+Ball near and direct, apple near and direct (it was put before the car in a save state for the ball); photo and Oak's score; its cry in a
+recording; 580 KB free. Three hits on their real way have not been played: they fly high and fast, so it takes good aim.
 
 The review found, and these are fixed: old entries left in the report's and gallery's lists after starting a new game (a
 crash; fixed but not replayed), hidden album photos lost with room free, the neigh cut off, Krabby's eating pose impossible
@@ -52,8 +57,8 @@ to photograph, the gallery's last page one or two short. Also fixed: Oak's lab c
 
 - Run it on Project64.
 - With all 54 album places full, an old save's six photos past them stay hidden and go one by one as species that keep
-  their photo there are added (now Ponyta's, Cubone's, Abra's and Beedrill's, all in place 60).
-- The next of the 83 missing Pokémon.
+  their photo there are added (now Ponyta's, Cubone's, Abra's, Beedrill's and Venonat's, all in place 60).
+- The next of the 82 missing Pokémon.
 
 The user should be told with the ROM: set Project64's memory to 8 MB, and back up the Snap save first. The album holds 54
 pictures instead of 60, because its last page stores the added Pokémon's report photos.
@@ -69,8 +74,8 @@ need no asking and get no number.
 - **The voice clips**, from the Modrinth pack `original-anime-cries-for-cobblemon` 1.0.0 (Krabby with volume 0.55; how loud each is played: `src/added/voice.c`). `tools/voice_import/voice.py` turns one into the game's format.
 - **Hey You, Pikachu! (US) ROM**, for Abra's voice: `tools/voice_import/hey_you.py <ROM> 135 abra.wav`, then `voice.py`. It holds one standard sound bank (control 0x84F5F0, samples 0x860C80), 310 clips at
   16 kHz; Pokémon are clips 115 to 247. Missing from Snap and in it: Caterpie, Dodrio, Venusaur, Abra, Oddish, Fearow.
-- `assets/krabby/`, `assets/ponyta/`, `assets/cubone/`, `assets/abra/` and `assets/beedrill/` are generated from those and git-ignored. Make them with
-  `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py`, `abra_files.py` and `beedrill_files.py` (argument: the output folder), and `voice.py`.
+- `assets/krabby/`, `assets/ponyta/`, `assets/cubone/`, `assets/abra/`, `assets/beedrill/` and `assets/venonat/` are generated from those and git-ignored. Make them with
+  `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py`, `abra_files.py`, `beedrill_files.py` and `venonat_files.py` (argument: the output folder), and `voice.py`.
 - `uv`, `ninja`, MIPS binutils, `pigment64` (cargo), and once `uv run configure.py --setup`. For the emulator checks: mupen64plus with the angrylion-plus and cxd4 plugins.
 
 ## Building
@@ -102,6 +107,7 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
   Pokémon that appears needs `Pokemon_CalcDistanceToPlayer` before its first sound.
 - The game has only four unused sound numbers (396 to 399), all in use. Pokémon of different courses share them: each course's
   own `addedVoices(PokemonID_X)` puts in its own.
+- In a PokemonInitData the hit centre is divided by the scale and then used as plain units (100 a metre): write metres * 100 * scale.
 - Emulator save states work only with the exact ROM that made them.
 
 ## Where things are
@@ -111,6 +117,7 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
 - `src/cubone/cubone.c`: behaviour. `sWays` holds the places each goes to, in the level's metres; `photo.c` has the bonus
 - `src/abra/abra.c`: behaviour. `pesteredAfterZapdos` is what calls it, `LOOKS` how many sides it looks from
 - `src/beedrill/beedrill.c`: behaviour. `beedrillWay` is their way in the level's metres, `COME_AT` where the car calls them, `FLY_SPEED` how fast; the River's own list is made in `cubone.c`
+- `src/venonat/venonat.c`: behaviour. `beedrillAllHit` calls it, `sOut` is its way out of the log, `sPlaces` where it hops about
 - `src/krabby/`: Krabby and his sand heaps
 - `src/sys/dma.c`, `addedLoad`: loads the new block, or asks for the Expansion Pak
 - `tools/stadium_import/`: Stadium model and animation converter, the hand-made gallop and waddle, and their tests

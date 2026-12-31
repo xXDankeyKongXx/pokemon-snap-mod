@@ -14,7 +14,7 @@ extern u8 added_VRAM_END[];
 extern u8 added_BSS_END[];
 
 // The order is the save's: only ever add at the end
-enum { ADDED_KRABBY, ADDED_PONYTA, ADDED_CUBONE, ADDED_ABRA, ADDED_BEEDRILL, ADDED_COUNT };
+enum { ADDED_KRABBY, ADDED_PONYTA, ADDED_CUBONE, ADDED_ABRA, ADDED_BEEDRILL, ADDED_VENONAT, ADDED_COUNT };
 
 typedef struct AddedPokemon {
     /* 0x00 */ s32 pokemonID;

@@ -353,6 +353,7 @@ enum PokemonIds {
     PokemonID_JIGGLYPUFF = 39,
     PokemonID_ZUBAT = 41,
     PokemonID_VILEPLUME = 45,
+    PokemonID_VENONAT = 48,
     PokemonID_DIGLETT = 50,
     PokemonID_DUGTRIO = 51,
     PokemonID_MEOWTH = 52,
