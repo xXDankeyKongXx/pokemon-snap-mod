@@ -98,3 +98,11 @@ Ruling: what calls it is what makes the Meowth dance in the original: both Pidge
 Ruling: it comes as the car gets within 7.5 m of the Meowth, where the rock at the bend no longer hides it, and gusts twice - cost if wrong: COME_WITHIN, GUSTS in pidgeotto.c.
 Ruling: the Meowth stays down, as after the Pidgey's gust. Pidgeotto then hovers there, and struck it comes up again - cost if wrong: blow(), struck().
 Ruling: the bonus is 1000 (the Pidgey's own is 500), for Pidgeotto as the subject, from its wings spread until the wind is over: 2.3 s of each gust - cost if wrong: GUST_BONUS, GUST_FROM, GUST_TO.
+2027-01-01 Raichu. Asked for: in the Tunnel, have Pikachu follow Diglett until it turns into Dugtrio, then a Pester Ball at Pikachu makes it evolve into Raichu; Dugtrio turns to face it; Raichu walks around after.
+Ruling: "Cave" was taken as the Tunnel, where the Diglett are - cost if wrong: none seen.
+Ruling: it counts from the moment a Dugtrio has come up, and stays so when it goes down again; an apple doesn't evolve Pikachu - cost if wrong: raichuHide.
+Ruling: every Dugtrio that is up watches Raichu from then on, staying up; with none up the nearest comes up - cost if wrong: raichuDugtrio.
+Ruling: its walk is out of Stadium's clip where it is knocked about and walks back, slowed to 0.55 - cost if wrong: WALK_SPEED.
+Ruling: it walks only where the car sees it, and never on the track ahead: the car stops for what is there - cost if wrong: goodPlace, clear.
+Ruling: no bonus for it: none was asked for - cost if wrong: photo.c.
+Fixed: Pidgeotto's place to hit was at its feet; it is now in the middle of its body.

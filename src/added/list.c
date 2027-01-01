@@ -9,6 +9,7 @@
 #include "venonat/venonat.h"
 #include "tentacruel/tentacruel.h"
 #include "pidgeotto/pidgeotto.h"
+#include "raichu/raichu.h"
 
 AddedPokemon gAdded[ADDED_COUNT] = {
     { PokemonID_KRABBY, 1, krabbyPhotoRows, 2, krabbyModelRows, 2 },
@@ -19,6 +20,7 @@ AddedPokemon gAdded[ADDED_COUNT] = {
     { PokemonID_VENONAT, 1, venonatPhotoRows, 1, venonatModelRows, 1 },
     { PokemonID_TENTACRUEL, 1, tentacruelPhotoRows, 2, tentacruelModelRows, 2 },
     { PokemonID_PIDGEOTTO, 1, pidgeottoPhotoRows, 1, pidgeottoModelRows, 1 },
+    { PokemonID_RAICHU, 1, raichuPhotoRows, 1, raichuModelRows, 1 },
 };
 
 // Once, at boot (sys/dma.c): the segment is in memory, the game's own tables too

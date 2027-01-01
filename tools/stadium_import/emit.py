@@ -89,6 +89,9 @@ def state(t):
     if t.fire:  # the lights stay on: they don't show on it, and vertices loaded meanwhile may be the body's
         return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)',
                 'gsDPSetCombineMode(G_CC_DECALRGBA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2)']
+    if t.cut:
+        return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)', 'gsSPSetGeometryMode(G_LIGHTING)',
+                'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_TEX_EDGE2)']
     if t.clear:
         return ['gsDPPipeSync()', 'gsSPClearGeometryMode(G_CULL_BACK)',
                 'gsDPSetCombineMode(G_CC_MODULATEIDECALA, G_CC_PASS2)', 'gsDPSetRenderMode(G_RM_FOG_SHADE_A, G_RM_AA_ZB_XLU_SURF2)']
@@ -98,7 +101,7 @@ def state(t):
 
 def model_c(m, name):
     o = ['#include "common.h"\n#include "sys/om.h"\n#include "sys/anim.h"\n\n']
-    states = any(t.fire or t.clear for t in m.textures)
+    states = any(t.fire or t.clear or t.cut for t in m.textures)
     if any(t.fire for t in m.textures):
         o.append('extern Gfx %s_fire[];\n' % name)
     for i, t in enumerate(m.textures):

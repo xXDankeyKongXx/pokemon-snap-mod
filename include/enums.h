@@ -348,6 +348,7 @@ enum PokemonIds {
     PokemonID_PIDGEY = 16,
     PokemonID_PIDGEOTTO = 17,
     PokemonID_PIKACHU = 25,
+    PokemonID_RAICHU = 26,
     PokemonID_SANDSHREW = 27,
     PokemonID_SANDSLASH = 28,
     PokemonID_VULPIX = 37,

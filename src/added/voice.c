@@ -9,6 +9,7 @@
 #include "assets/venonat/voice.inc.c"
 #include "assets/tentacruel/voice.inc.c"
 #include "assets/pidgeotto/voice.inc.c"
+#include "assets/raichu/voice.inc.c"
 
 // The samples stay on the cartridge and are read as they play.
 
@@ -26,6 +27,7 @@ extern u8 beedrill_voice_ROM_START[];
 extern u8 venonat_voice_ROM_START[];
 extern u8 tentacruel_voice_ROM_START[];
 extern u8 pidgeotto_voice_ROM_START[];
+extern u8 raichu_voice_ROM_START[];
 extern ALInstrument* auSFXPlayer;
 
 static VoiceBook sKrabbyBook = { 2, 4, { KRABBY_VOICE_BOOK } };
@@ -36,6 +38,7 @@ static VoiceBook sBeedrillBook = { 2, 4, { BEEDRILL_VOICE_BOOK } };
 static VoiceBook sVenonatBook = { 2, 4, { VENONAT_VOICE_BOOK } };
 static VoiceBook sTentacruelBook = { 2, 4, { TENTACRUEL_VOICE_BOOK } };
 static VoiceBook sPidgeottoBook = { 2, 4, { PIDGEOTTO_VOICE_BOOK } };
+static VoiceBook sRaichuBook = { 2, 4, { RAICHU_VOICE_BOOK } };
 
 typedef struct Voice {
     s32 pokemonID;
@@ -57,6 +60,7 @@ static Voice sVoices[] = {
     { PokemonID_VENONAT, VENONAT_CALL, venonat_voice_ROM_START, VENONAT_VOICE_BYTES, VENONAT_VOICE_TIME, 85, &sVenonatBook },
     { PokemonID_TENTACRUEL, TENTACRUEL_CALL, tentacruel_voice_ROM_START, TENTACRUEL_VOICE_BYTES, TENTACRUEL_VOICE_TIME, 127, &sTentacruelBook },
     { PokemonID_PIDGEOTTO, PIDGEOTTO_CALL, pidgeotto_voice_ROM_START, PIDGEOTTO_VOICE_BYTES, PIDGEOTTO_VOICE_TIME, 127, &sPidgeottoBook },
+    { PokemonID_RAICHU, RAICHU_CALL, raichu_voice_ROM_START, RAICHU_VOICE_BYTES, RAICHU_VOICE_TIME, 110, &sRaichuBook },
 };
 #define NUM_VOICES (sizeof(sVoices) / sizeof(sVoices[0]))
 

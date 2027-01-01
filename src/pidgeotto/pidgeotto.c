@@ -78,7 +78,7 @@ static PokemonAnimationSetup sSetup = { &sFlyAnim, pidgeottoHide, 0, { 0 }, NULL
 
 static PokemonInitData sData = {
     pidgeotto_model, NULL, renderPokemonModelTypeIFogged, &sSetup,
-    { PIDGEOTTO_SCALE, PIDGEOTTO_SCALE, PIDGEOTTO_SCALE }, { 0.0f, 85.0f * PIDGEOTTO_SCALE, 0.0f }, 33.0f, POKEMON_FLAG_4, 0, 0, 0,
+    { PIDGEOTTO_SCALE, PIDGEOTTO_SCALE, PIDGEOTTO_SCALE }, { 0.0f, 170.0f * PIDGEOTTO_SCALE, 0.0f }, 33.0f, POKEMON_FLAG_4, 0, 0, 0,
 };
 
 static void say(GObj* obj, u8 pitch) {

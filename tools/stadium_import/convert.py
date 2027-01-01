@@ -21,9 +21,11 @@ TURN = 2 * math.pi
 
 class Texture:
     """An image and how it is drawn. fire: cut out by its own alpha, both sides, unshaded, and moving (emit.py leaves its
-    pictures to the Pokemon's code); everything else is lit. clear: seen through by its alpha, both sides. wrap: repeats along s, t."""
+    pictures to the Pokemon's code); everything else is lit. clear: seen through by its alpha, both sides. cut (set by
+    a Pokemon's script in place of fire): cut out by its alpha, both sides, but lit and still. wrap: repeats along s, t."""
     def __init__(self, image, fire=False, wrap=(False, False), clear=False):
         self.image, self.fire, self.wrap, self.clear = image, fire, wrap, clear
+        self.cut = False
 
 
 class Node:

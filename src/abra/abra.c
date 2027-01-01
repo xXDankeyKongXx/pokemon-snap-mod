@@ -1,6 +1,7 @@
 #include "common.h"
 #include "app_level/app_level.h"
 #include "abra/abra.h"
+#include "raichu/raichu.h"
 #include "added/voice.h"
 #include "added/photos.h"
 #include "assets/abra/frames.h"
@@ -107,14 +108,11 @@ static GObj* pikachu(void) {
     return NULL;
 }
 
-// Zapdos has come (Pikachu keeps the flag from then on), Pikachu is hurt, and it was a Pester Ball: a hit names no sender,
-// but the burst ball is there for two seconds yet
-static s32 pesteredAfterZapdos(void) {
-    GObj* other = pikachu();
+// A Pikachu is hurt, and it was a Pester Ball: a hit names no sender, but the burst ball is there for two seconds yet
+s32 pikachuPestered(GObj* other) {
     GObj* item;
 
-    if (other == NULL || !(GET_POKEMON(other)->processFlags & POKEMON_PROCESS_FLAG_2000) ||
-        GET_POKEMON(other)->animHeader != &D_802EEE20_5EBEF0) {
+    if (GET_POKEMON(other)->animHeader != &D_802EEE20_5EBEF0) {
         return false;
     }
     for (item = omGObjListHead[LINK_ITEM]; item != NULL; item = item->next) {
@@ -124,6 +122,13 @@ static s32 pesteredAfterZapdos(void) {
         }
     }
     return false;
+}
+
+// Zapdos has come: Pikachu keeps the flag from then on
+static s32 pesteredAfterZapdos(void) {
+    GObj* other = pikachu();
+
+    return other != NULL && (GET_POKEMON(other)->processFlags & POKEMON_PROCESS_FLAG_2000) && pikachuPestered(other);
 }
 
 // Nothing but level ground from one place to the other, and the car not there
@@ -387,10 +392,11 @@ static GObj* abraInit(s32 objID, u16 id, WorldBlock* block, WorldBlock* blockB, 
 #define TUNNEL_POKEMON 21
 #define TUNNEL_BLOCK 2 // Pikachu's
 
-PokemonDef abraTunnelPokemon[TUNNEL_POKEMON + 2] = { { 0, NULL, NULL, NULL } };
+PokemonDef abraTunnelPokemon[TUNNEL_POKEMON + 3] = { { 0, NULL, NULL, NULL } };
 
 static PokemonDef sOurs[] = {
     { PokemonID_ABRA, abraInit, pokemonChangeBlock, pokemonRemoveOne },
+    { PokemonID_RAICHU, raichuInit, pokemonChangeBlock, pokemonRemoveOne },
     { 0, NULL, NULL, NULL },
 };
 
@@ -405,10 +411,12 @@ void abraPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         }
         abraTunnelPokemon[TUNNEL_POKEMON] = sOurs[0];
         abraTunnelPokemon[TUNNEL_POKEMON + 1] = sOurs[1];
+        abraTunnelPokemon[TUNNEL_POKEMON + 2] = sOurs[2];
     }
     addedVoices(PokemonID_ABRA);
     addedMakeRoom();
     pokemonAdd(block, blockB, def);
+    raichuAdd(block, blockB, &abraTunnelPokemon[TUNNEL_POKEMON + 1]);
     if (block != NULL && block->index == TUNNEL_BLOCK) {
         pokemonAddOne(block, blockB, &spawn, &abraTunnelPokemon[TUNNEL_POKEMON]);
     }
