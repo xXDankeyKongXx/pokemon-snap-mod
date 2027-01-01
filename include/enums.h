@@ -365,6 +365,7 @@ enum PokemonIds {
     PokemonID_ABRA = 63,
     PokemonID_WEEPINBELL = 70,
     PokemonID_VICTREEBEL = 71,
+    PokemonID_TENTACRUEL = 73,
     PokemonID_GEODUDE = 74,
     PokemonID_GRAVELER = 75,
     PokemonID_PONYTA = 77,

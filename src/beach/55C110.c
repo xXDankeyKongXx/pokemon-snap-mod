@@ -7,6 +7,7 @@
 #include "app_render/app_render.h"
 #include "app_render/effect.h"
 #include "krabby/krabby.h"
+#include "tentacruel/tentacruel.h"
 
 void beachSpawnMagikarpAtGObj(GObj* obj) {
     DObj* a0;
@@ -156,7 +157,7 @@ void func_beach_802C45C0(void) {
     if (func_8009A8E4() != 0) {
         setIdleScript(func_800A73C0((u32) idle_script_beach_ROM_START, (u32) idle_script_beach_ROM_END));
     }
-    initUI(func_beach_802C4440, func_beach_802C4800, NULL, 0, func_beach_802C416C);
+    initUI(func_beach_802C4440, func_beach_802C4800, NULL, 0, whirlpoolItem);
 
     setEndLevelCallback(func_beach_802C43CC);
     setPauseCallback(func_beach_802C4438);
@@ -174,7 +175,7 @@ s32 func_beach_802C4740(s32 sceneID) {
     D_beach_802CC038.gtlSetup.heapSize = (uintptr_t) beach_code_VRAM - (uintptr_t) beach_assets_VRAM_END;
     gtlSetIntervals(1, 2);
     gtlDisableNearClipping(1);
-    omSetupScene(&D_beach_802CC038);
+    beachSetupScene(&D_beach_802CC038);
 
     switch (D_beach_802CC018) {
         case 6:

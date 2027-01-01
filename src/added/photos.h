@@ -31,7 +31,8 @@ typedef struct PhotoClips { // a row of D_800AD4B8
 #define PHOTO_SLOTS 69      // the save's: 63 species and 6 PKMN Signs. The added Pokemon's follow
 #define REPORT_SPECIES 63   // the original report's
 #define MOUND_ID 152        // the first number past the Pokedex
-#define LAST_PHOTO_ID MOUND_ID
+#define WHIRLPOOL_ID 153    // Tentacruel's
+#define LAST_PHOTO_ID WHIRLPOOL_ID
 #define MAX_ADDED_ROWS 16   // clip and model rows of the added Pokemon
 
 

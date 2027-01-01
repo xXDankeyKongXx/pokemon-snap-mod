@@ -143,6 +143,9 @@ class Model:
         s, self.tex_of = self.s, {}
         for k in dict.fromkeys(look for _c, look, _g in s.tris):
             img, tile = s.look_image(k), s.looks[k]['tile']
+            if img is not None and not (tile['cms'] | tile['cmt']) & 1:    # a picture of 10 by 10: on to the next power of two
+                full = [(0, (1 << (n - 1).bit_length()) - n if tile[c] & 2 else 0) for n, c in zip(img.shape, ('cmt', 'cms'))]
+                img = np.pad(img, full + [(0, 0)], 'edge')
             if img is None:                         # one colour: a small picture of it
                 img, tile = np.full((4, 4, 4), (*s.look_colour(k), 255), np.uint8), dict(cms=0, cmt=0)
             new = Texture(stadium_model.mirror_bake(img, tile), s.looks[k]['layer'] == 4,

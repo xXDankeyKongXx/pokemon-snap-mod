@@ -86,3 +86,10 @@ Asked for: with all three Beedrill hit, a Venonat comes out of the log a hidden 
 Ruling: hit means struck by the ball itself, each of the three, in the same ride; a ball near or an apple doesn't count - cost if wrong: sHit in beedrill.c.
 Ruling: it comes out as the car gets within 21 m, by the end the hidden Pikachu runs out of, then hops between four places on the grass and turns somersaults for the car - cost if wrong: COME_WITHIN, sPlaces in venonat.c.
 Fixed: the hit centres of Cubone (1.0 m up, it is 0.85 m tall) and Abra (1.25 m of 1.26) were at the top of them: now at the middle (found with Venonat's, 3 m up). Cubone struck since: it falls. Abra only by a ball near it.
+2027-01-01 Tentacruel. Asked for: a whirlpool in the small pool by the Beach's gate; three Pester Balls into it, and a Tentacruel bursts out, decently large.
+Ruling: it is 4.3 m tall (the Pokedex has 1.6), and floats there from then on, its face to the car - cost if wrong: TENTACRUEL_SCALE.
+Ruling: the car waits 6 s after each ball that lands in the whirlpool, and 11 s after the third; the gate waits too. The pool is in sight for five seconds, a ball takes 1.5 s - cost if wrong: HOLD_BALL, HOLD_SHOW in tentacruel.c.
+Ruling: a ball counts within 3.2 m of the middle, once, however often it bounces; apples don't - cost if wrong: REACH.
+Ruling: struck, it stumbles or faints and then floats on; it doesn't go under - cost if wrong: struck() in tentacruel.c.
+Learned: the whirlpool can't be a hole: the pool is drawn solid. It is a disc with a raised rim; under 10 cm over the water it flickers.
+Fixed: the picture hung with six splashes at once (the Beach's list for see-through things was full). Splashes made fewer and the list larger.

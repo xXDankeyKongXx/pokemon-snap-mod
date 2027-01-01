@@ -1,6 +1,7 @@
 #include "common.h"
 #include "app_level/app_level.h"
 #include "krabby/krabby.h"
+#include "tentacruel/tentacruel.h"
 #include "added/voice.h"
 #include "assets/krabby/frames.h"
 
@@ -310,12 +311,16 @@ static void krabbyRemove(GObj* obj) {
 // The Beach's own table (beachPokemonData, 16 species) with ours after it
 #define BEACH_POKEMON 16
 #define KRABBY_ROW BEACH_POKEMON
+#define TENTACRUEL_ROW (BEACH_POKEMON + 2)
+#define NUM_OURS 5 // with the 0 that ends it
 
-PokemonDef krabbyBeachPokemon[BEACH_POKEMON + 3] = { { 0, NULL, NULL, NULL } };
+PokemonDef krabbyBeachPokemon[BEACH_POKEMON + NUM_OURS] = { { 0, NULL, NULL, NULL } };
 
 static PokemonDef sOurs[] = {
     { PokemonID_KRABBY, krabbyInit, pokemonChangeBlockOnGround, krabbyRemove },
     { MOUND_ID, moundInit, pokemonChangeBlockOnGround, pokemonRemoveOne },
+    { PokemonID_TENTACRUEL, tentacruelInit, pokemonChangeBlock, pokemonRemoveOne },
+    { WHIRLPOOL_ID, whirlpoolInit, pokemonChangeBlock, whirlpoolRemove },
     { 0, NULL, NULL, NULL },
 };
 
@@ -334,12 +339,13 @@ void krabbyPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
         for (i = 0; i < BEACH_POKEMON; i++) {
             krabbyBeachPokemon[i] = beachPokemonData[i];
         }
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < NUM_OURS; i++) {
             krabbyBeachPokemon[BEACH_POKEMON + i] = sOurs[i];
         }
     }
     addedVoices(PokemonID_KRABBY);
     pokemonAdd(block, blockB, def);
+    tentacruelAdd(block, blockB, &krabbyBeachPokemon[TENTACRUEL_ROW]);
     if (block == NULL || block->index != 0) {
         return;
     }

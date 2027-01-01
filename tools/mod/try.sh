@@ -6,7 +6,7 @@ mkdir "$2" || exit 1
 mkdir "$2/st"
 if [ -z "$NOBUILD" ]; then
   timeout 100 ./tools/build.sh test > "$2/build.txt" 2>&1; grep -i "error" test-build/ninja.log | grep -v "error.c"
-  grep "\(krabby\|added\|ponyta\|cubone\|abra\|beedrill\|venonat\).*No prototype" test-build/ninja.log && exit 1   # floats would arrive as garbage
+  grep "\(krabby\|added\|ponyta\|cubone\|abra\|beedrill\|venonat\|tentacruel\).*No prototype" test-build/ninja.log && exit 1   # floats would arrive as garbage
   python3 tools/check_moves.py test-build/build/pokemonsnap.map | tail -1
   python3 tools/unlock.py test-build/build/pokemonsnap.z64 test-build/build/pokemonsnap.map test-build/build/unlocked.z64
   python3 tools/finish_rom.py test-build/build/unlocked.z64 test-build/beach-test.z64
