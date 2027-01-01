@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-1 January 2027, branch `main`. Tentacruel and Pidgeotto are finished, but in no test ROM yet; the rest is in test ROM 8.
+1 January 2027, branch `main`. Everything below is in test ROM 9.
 
 ## The goal
 
@@ -22,6 +22,7 @@ voices from the anime and Hey You, Pikachu!. The ROM has to run in Project64.
 | **Pidgeotto**, Beach | Done: with both Pidgey near the end knocked out, the Meowth they were after dances, and a Pidgeotto comes down and blows it over with Gust, twice. Special picture during the gust: 1000. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
 | Test ROM 8, everything open | Cubone call out while they juggle; Abra; Beedrill; Venonat. 32 MB. |
+| Test ROM 9, everything open | Tentacruel and its whirlpool; Pidgeotto and its special picture. 32 MB. |
 
 All 19 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
