@@ -12,6 +12,7 @@
 #define BEEDRILL_BUZZ 396 // its wings, in the River with Cubone
 #define VENONAT_CALL 398 // in the River too
 #define TENTACRUEL_CALL 396 // on the Beach with Krabby
+#define PIDGEOTTO_CALL 397  // as well
 #define KRABBY_WORD 398  // "Krabby!"
 #define KRABBY_CALL 399  // the whole clip
 

@@ -1,6 +1,6 @@
 # Handoff: Pokémon Snap with added Pokémon
 
-1 January 2027, branch `main`. Tentacruel is finished, but in no test ROM yet; the rest is in test ROM 8.
+1 January 2027, branch `main`. Tentacruel and Pidgeotto are finished, but in no test ROM yet; the rest is in test ROM 8.
 
 ## The goal
 
@@ -19,10 +19,11 @@ voices from the anime and Hey You, Pikachu!. The ROM has to run in Project64.
 | **Beedrill**, River | Done: three fly through under the Metapod as the car gets there, towards it and past, then by it again from behind and away. Struck by a Pester Ball, one falls into the water and is gone. |
 | **Venonat**, River | Done: with all three Beedrill struck, it comes out of the hollow log Pikachu hides in, near the end, and hops and somersaults before it. |
 | **Tentacruel**, Beach | Done: a whirlpool turns in the pool beside the gate. Three Pester Balls into it, and a Tentacruel 4.3 m tall bursts out and floats there. The car waits meanwhile. |
+| **Pidgeotto**, Beach | Done: with both Pidgey near the end knocked out, the Meowth they were after dances, and a Pidgeotto comes down and blows it over with Gust, twice. Special picture during the gust: 1000. |
 | Test ROM 7, everything open | Oak: "CUBONE is performing with VILEPLUME!" |
 | Test ROM 8, everything open | Cubone call out while they juggle; Abra; Beedrill; Venonat. 32 MB. |
 
-All 17 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
+All 19 host test files and the save test pass. Nothing has been run on Project64 or a real N64.
 
 ## Seen in the emulator
 
@@ -54,6 +55,11 @@ Tentacruel: one ball and two (nothing but a splash, and the car goes on), three 
 photo, "NEW", "This is a fighting pose"; its cry in a recording; Retry while the car is held; balls thrown all the way to the end;
 the gate's ending, with and without it; 466 KB free.
 
+Pidgeotto: both Pidgey struck on their real way in four rides with seven aims tried; missed, they blow the Meowth over as ever and it stays hidden.
+Its way down, both gusts, the Meowth knocked over; Pester Ball (faints, falls, comes up again) and apple (knocked about); photo, "NEW",
+"Wow! Isn't this Gust-using PIDGEOTTO!?!", 1000, doubled in the middle of the frame; none for the Meowth, nor for Pidgeotto before it gusts; its cry in a recording;
+Retry during the gust; the ride to the end; Tentacruel called with it there; 466 KB free.
+
 The review found, and these are fixed: old entries left in the report's and gallery's lists after starting a new game (a
 crash; fixed but not replayed), hidden album photos lost with room free, the neigh cut off, Krabby's eating pose impossible
 to photograph, the gallery's last page one or two short. Also fixed: Oak's lab counted 60 album places.
@@ -62,8 +68,8 @@ to photograph, the gallery's last page one or two short. Also fixed: Oak's lab c
 
 - Run it on Project64.
 - With all 54 album places full, an old save's six photos past them stay hidden and go one by one as species that keep
-  their photo there are added (now Ponyta's, Cubone's, Abra's, Beedrill's, Venonat's and Tentacruel's, all in place 60).
-- The next of the 81 missing Pokémon.
+  their photo there are added (now Ponyta's, Cubone's, Abra's, Beedrill's, Venonat's, Tentacruel's and Pidgeotto's, all in place 60).
+- The next of the 80 missing Pokémon.
 
 The user should be told with the ROM: set Project64's memory to 8 MB, and back up the Snap save first. The album holds 54
 pictures instead of 60, because its last page stores the added Pokémon's report photos.
@@ -79,8 +85,8 @@ need no asking and get no number.
 - **The voice clips**, from the Modrinth pack `original-anime-cries-for-cobblemon` 1.0.0 (Krabby with volume 0.55; how loud each is played: `src/added/voice.c`). `tools/voice_import/voice.py` turns one into the game's format.
 - **Hey You, Pikachu! (US) ROM**, for Abra's voice: `tools/voice_import/hey_you.py <ROM> 135 abra.wav`, then `voice.py`. It holds one standard sound bank (control 0x84F5F0, samples 0x860C80), 310 clips at
   16 kHz; Pokémon are clips 115 to 247. Missing from Snap and in it: Caterpie, Dodrio, Venusaur, Abra, Oddish, Fearow.
-- `assets/krabby/`, `assets/ponyta/`, `assets/cubone/`, `assets/abra/`, `assets/beedrill/`, `assets/venonat/` and `assets/tentacruel/` are generated from those and git-ignored. Make them with
-  `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py`, `abra_files.py`, `beedrill_files.py`, `venonat_files.py` and `tentacruel_files.py` (argument: the output folder), and `voice.py`.
+- `assets/krabby/`, `assets/ponyta/`, `assets/cubone/`, `assets/abra/`, `assets/beedrill/`, `assets/venonat/`, `assets/tentacruel/` and `assets/pidgeotto/` are generated from those and git-ignored. Make them with
+  `tools/stadium_import/krabby_files.py`, `ponyta_files.py`, `cubone_files.py`, `abra_files.py`, `beedrill_files.py`, `venonat_files.py`, `tentacruel_files.py` and `pidgeotto_files.py` (argument: the output folder), and `voice.py`.
 - `uv`, `ninja`, MIPS binutils, `pigment64` (cargo), and once `uv run configure.py --setup`. For the emulator checks: mupen64plus with the angrylion-plus and cxd4 plugins.
 
 ## Building
@@ -126,6 +132,7 @@ error is real. `baseline/original.map` is the map file of an unmodified build of
 - `src/beedrill/beedrill.c`: behaviour. `beedrillWay` is their way in the level's metres, `COME_AT` where the car calls them, `FLY_SPEED` how fast; the River's own list is made in `cubone.c`
 - `src/venonat/venonat.c`: behaviour. `beedrillAllHit` calls it, `sOut` is its way out of the log, `sPlaces` where it hops about
 - `src/tentacruel/tentacruel.c`: behaviour, the whirlpool, and the car's waiting. `BALLS`, `REACH`, `HOLD_BALL`, `HOLD_SHOW`; `TENTACRUEL_SCALE` (tentacruel.h) is its size
+- `src/pidgeotto/pidgeotto.c`: behaviour. `COME_WITHIN` is how near the car calls it, `FROM_`, `HOVER_` its way down, `GUSTS`; `photo.c` has the bonus
 - `src/krabby/`: Krabby and his sand heaps
 - `src/sys/dma.c`, `addedLoad`: loads the new block, or asks for the Expansion Pak
 - `tools/stadium_import/`: Stadium model and animation converter, the hand-made gallop and waddle, and their tests

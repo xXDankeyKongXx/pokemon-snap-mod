@@ -2,6 +2,7 @@
 #include "app_level/app_level.h"
 #include "krabby/krabby.h"
 #include "tentacruel/tentacruel.h"
+#include "pidgeotto/pidgeotto.h"
 #include "added/voice.h"
 #include "assets/krabby/frames.h"
 
@@ -312,7 +313,8 @@ static void krabbyRemove(GObj* obj) {
 #define BEACH_POKEMON 16
 #define KRABBY_ROW BEACH_POKEMON
 #define TENTACRUEL_ROW (BEACH_POKEMON + 2)
-#define NUM_OURS 5 // with the 0 that ends it
+#define PIDGEOTTO_ROW (BEACH_POKEMON + 4)
+#define NUM_OURS 6 // with the 0 that ends it
 
 PokemonDef krabbyBeachPokemon[BEACH_POKEMON + NUM_OURS] = { { 0, NULL, NULL, NULL } };
 
@@ -321,6 +323,7 @@ static PokemonDef sOurs[] = {
     { MOUND_ID, moundInit, pokemonChangeBlockOnGround, pokemonRemoveOne },
     { PokemonID_TENTACRUEL, tentacruelInit, pokemonChangeBlock, pokemonRemoveOne },
     { WHIRLPOOL_ID, whirlpoolInit, pokemonChangeBlock, whirlpoolRemove },
+    { PokemonID_PIDGEOTTO, pidgeottoInit, pokemonChangeBlock, pokemonRemoveOne },
     { 0, NULL, NULL, NULL },
 };
 
@@ -346,6 +349,7 @@ void krabbyPokemonAdd(WorldBlock* block, WorldBlock* blockB, PokemonDef* def) {
     addedVoices(PokemonID_KRABBY);
     pokemonAdd(block, blockB, def);
     tentacruelAdd(block, blockB, &krabbyBeachPokemon[TENTACRUEL_ROW]);
+    pidgeottoAdd(block, blockB, &krabbyBeachPokemon[PIDGEOTTO_ROW]);
     if (block == NULL || block->index != 0) {
         return;
     }

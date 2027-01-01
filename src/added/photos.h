@@ -71,7 +71,8 @@ extern PhotoData* addedGalleryList[];
 
 // Oak's special pictures: his own 12, then ours
 #define SPECIAL_CUBONE 13
-#define NUM_SPECIALS 14
+#define SPECIAL_PIDGEOTTO 14
+#define NUM_SPECIALS 15
 struct ScoreData;
 void addedScoreDone(struct ScoreData* score);
 struct UIElement;

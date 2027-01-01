@@ -346,6 +346,7 @@ enum PokemonIds {
     PokemonID_KAKUNA = 14,
     PokemonID_BEEDRILL = 15,
     PokemonID_PIDGEY = 16,
+    PokemonID_PIDGEOTTO = 17,
     PokemonID_PIKACHU = 25,
     PokemonID_SANDSHREW = 27,
     PokemonID_SANDSLASH = 28,

@@ -2,6 +2,7 @@
 
 #include "added/added.h"
 #include "cubone/cubone.h"
+#include "pidgeotto/pidgeotto.h"
 #include "photo_check/photo_check.h"
 #include "window/window.h"
 
@@ -56,6 +57,7 @@ char* addedSpecialNames[NUM_SPECIALS] = {
     "Fighting MAGMAR",
     "JIGGLYPUFF TRIO on Stage",
     "Their performance",
+    "Gust-using PIDGEOTTO",
 };
 
 // What Oak says to a special picture, before and after its sound (photo_check): his "Wow! Isn't this ...!?!" or a sentence of its own
@@ -75,6 +77,7 @@ void addedSpecialWhat(UIElement* text, s32 specialID, char* end) {
 // The end of every photo's scoring (app_render/score.c)
 void addedScoreDone(struct ScoreData* score) {
     cuboneScore(score);
+    pidgeottoScore(score);
 }
 
 // A species' row of clips

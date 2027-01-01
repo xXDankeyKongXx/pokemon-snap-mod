@@ -93,3 +93,8 @@ Ruling: a ball counts within 3.2 m of the middle, once, however often it bounces
 Ruling: struck, it stumbles or faints and then floats on; it doesn't go under - cost if wrong: struck() in tentacruel.c.
 Learned: the whirlpool can't be a hole: the pool is drawn solid. It is a disc with a raised rim; under 10 cm over the water it flickers.
 Fixed: the picture hung with six splashes at once (the Beach's list for see-through things was full). Splashes made fewer and the list larger.
+2027-01-01 Pidgeotto. Asked for: with the Pester Ball used on both Pidgey that fly at the Meowth near the Beach's end, a Pidgeotto comes down on it as it celebrates and uses Gust; a bonus for a picture of it in the middle of that.
+Ruling: what calls it is what makes the Meowth dance in the original: both Pidgey struck, by ball or by apple - cost if wrong: the apple's hit told apart in func_beach_802C8AAC.
+Ruling: it comes as the car gets within 7.5 m of the Meowth, where the rock at the bend no longer hides it, and gusts twice - cost if wrong: COME_WITHIN, GUSTS in pidgeotto.c.
+Ruling: the Meowth stays down, as after the Pidgey's gust. Pidgeotto then hovers there, and struck it comes up again - cost if wrong: blow(), struck().
+Ruling: the bonus is 1000 (the Pidgey's own is 500), for Pidgeotto as the subject, from its wings spread until the wind is over: 2.3 s of each gust - cost if wrong: GUST_BONUS, GUST_FROM, GUST_TO.
