@@ -4,6 +4,7 @@
 #include "app_level/app_level.h"
 #include "app_render/app_render.h"
 #include "cave.h"
+#include "spearow/spearow.h"
 #include "app_render/effect.h"
 
 // .bss
@@ -11,7 +12,6 @@ u8 D_8033E130_6C05E0[0x8];
 SomeBits D_8033E138_6C05E8;
 
 extern EnvSoundData D_802C6150_648600;
-extern PokemonDef D_802C6234_6486E4;
 extern u16 D_802C6354_648804;
 extern PokemonDef D_802C6358_648808;
 extern RandomState2 D_802C6368_648818[2];
@@ -80,15 +80,15 @@ void func_802BDDCC_64027C(GObj* obj, GroundResult* groundResult) {
 }
 
 void func_802BDF34_6403E4(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonAdd(arg0, arg1, &D_802C6234_6486E4);
+    spearowPokemonAdd(arg0, arg1, spearowCavePokemon);
 }
 
 void func_802BDF58_640408(WorldBlock* arg0, WorldBlock* arg1) {
-    pokemonsChangeBlock(arg0, arg1, &D_802C6234_6486E4);
+    pokemonsChangeBlock(arg0, arg1, spearowCavePokemon);
 }
 
 void func_802BDF7C_64042C(WorldBlock* arg0) {
-    pokemonRemove(arg0, &D_802C6234_6486E4);
+    pokemonRemove(arg0, spearowCavePokemon);
 }
 
 void func_802BDFA0_640450(void) {

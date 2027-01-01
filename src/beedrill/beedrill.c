@@ -158,7 +158,8 @@ static s32 overWater(GObj* obj) {
     PokemonTransform* transform = GET_TRANSFORM(obj->data.dobj);
     GroundResult ground;
 
-    return getGroundAt(transform->pos.v.x, transform->pos.v.z, &ground) && ground.surfaceType == SURFACE_TYPE_337FB2;
+    return getGroundAt(transform->pos.v.x, transform->pos.v.z, &ground) &&
+           (ground.surfaceType == SURFACE_TYPE_337FB2 || ground.surfaceType == SURFACE_TYPE_007F66); // the second is the deep one
 }
 
 // Into the water and under

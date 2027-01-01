@@ -106,3 +106,8 @@ Ruling: its walk is out of Stadium's clip where it is knocked about and walks ba
 Ruling: it walks only where the car sees it, and never on the track ahead: the car stops for what is there - cost if wrong: goodPlace, clear.
 Ruling: no bonus for it: none was asked for - cost if wrong: photo.c.
 Fixed: Pidgeotto's place to hit was at its feet; it is now in the middle of its body.
+2027-01-01 Spearow. Asked for: in the Cave, three come down with the player as they descend the waterfall, and fly off into the cave out of view.
+Ruling: they wheel in front of the car on the way down, so they can be pictured from every side, and go off down the side tunnel the Zubat use, whose bend hides them - cost if wrong: inCircle, spearowWay.
+Ruling: they leave one after the other from a car height of 22.5 m, where the cave has come into view - cost if wrong: LEAVE_AT.
+Ruling: size as the Beach's Pidgey, 0.65 m; no bonus for it: none was asked for - cost if wrong: SPEAROW_SCALE, photo.c.
+Ruling: struck itself, one falls; on a bank it gets up and follows the others, in the water it is gone - cost if wrong: spearowMove.
